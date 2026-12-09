@@ -1482,9 +1482,10 @@ details.exercise .answer b { display: block; margin-bottom: 2px; font-size: 9px;
   border: 1px solid var(--line);
   background: #fff;
   color: var(--ink);
-  border-radius: 8px;
-  padding: 5px 9px;
-  font-size: 12.5px;
+  border-radius: 10px;
+  min-height: 42px;
+  padding: 10px 14px;
+  font-size: 13px;
   cursor: pointer;
   touch-action: manipulation;
 }
@@ -5729,7 +5730,9 @@ window.__DIEN_DATA__ = {
        "unit": "Ω"
       }
      ],
-     "note": "Áp dụng cho đoạn mạch thuần trở ở cả DC và AC."
+     "note": "Áp dụng cho đoạn mạch thuần trở ở cả DC và AC.",
+     "group": "Thường dùng",
+     "ref": "U = I·R"
     },
     {
      "title": "Công suất điện",
@@ -5741,57 +5744,114 @@ window.__DIEN_DATA__ = {
        "unit": "W"
       }
      ],
-     "note": "Với mạch xoay chiều có hệ số công suất cosφ: P = U·I·cosφ."
+     "note": "Với mạch xoay chiều có hệ số công suất cosφ: P = U·I·cosφ.",
+     "group": "Thường dùng",
+     "ref": "P = U·I"
     },
     {
      "title": "Điện trở nối tiếp",
      "formula": "R_tđ = R₁ + R₂ + … + Rₙ",
      "vars": [],
-     "note": "Cùng dòng điện chạy qua: I = I₁ = I₂; U = U₁ + U₂."
+     "note": "Cùng dòng điện chạy qua: I = I₁ = I₂; U = U₁ + U₂.",
+     "group": "Điện trở"
     },
     {
      "title": "Điện trở song song",
      "formula": "1/R_tđ = 1/R₁ + 1/R₂ + … + 1/Rₙ",
      "vars": [],
-     "note": "Cùng điện áp: U = U₁ = U₂; I = I₁ + I₂. Hai điện trở: R_tđ = R₁·R₂ / (R₁ + R₂)."
+     "note": "Cùng điện áp: U = U₁ = U₂; I = I₁ + I₂. Hai điện trở: R_tđ = R₁·R₂ / (R₁ + R₂).",
+     "group": "Điện trở"
     },
     {
      "title": "Định luật Kirchhoff",
      "formula": "Σ I_vao = Σ I_ra  ·  Σ U_vòng = 0",
      "vars": [],
-     "note": "K1 cho nút (bảo toàn điện tích), K2 cho vòng kín (bảo toàn năng lượng)."
+     "note": "K1 cho nút (bảo toàn điện tích), K2 cho vòng kín (bảo toàn năng lượng).",
+     "group": "Định luật mạch",
+     "ref": "KCL · KVL"
     }
    ],
    "ky_hieu": [
     {
-     "symbol": "U",
-     "name": "Hiệu điện thế",
-     "standard": "SI",
-     "note": "Đơn vị V (vôn)."
-    },
-    {
-     "symbol": "I",
-     "name": "Cường độ dòng điện",
-     "standard": "SI",
-     "note": "Đơn vị A (ampe)."
-    },
-    {
-     "symbol": "R",
+     "symbol": "res_schem",
      "name": "Điện trở",
-     "standard": "SI",
-     "note": "Đơn vị Ω (ôm)."
+     "diagram": "nguyen_li",
+     "part": "dung_cu",
+     "sheet": "mau_mach",
+     "standard": "IEC 60617",
+     "note": "Ký hiệu IEC hình chữ nhật. Điện trở R tính bằng Ω (ôm); nối tiếp cộng trị số, song song cộng nghịch đảo."
     },
     {
-     "symbol": "P",
-     "name": "Công suất",
-     "standard": "SI",
-     "note": "Đơn vị W (oát)."
+     "symbol": "capacitor_schem",
+     "name": "Tụ điện",
+     "diagram": "nguyen_li",
+     "part": "dung_cu",
+     "sheet": "mau_mach",
+     "standard": "IEC 60617",
+     "note": "Hai bản cực song song. Điện dung C tính bằng F (fara); tụ chặn dòng một chiều."
     },
     {
-     "symbol": "E",
-     "name": "Suất điện động",
-     "standard": "SI",
-     "note": "Đơn vị V; khác U ở chỗ E là nguồn."
+     "symbol": "inductor",
+     "name": "Cuộn cảm",
+     "diagram": "nguyen_li",
+     "part": "dung_cu",
+     "sheet": "mau_mach",
+     "standard": "IEC 60617",
+     "note": "Dây quấn quanh lõi có thể có hoặc không có lõi sắt. Hệ số tự cảm L tính bằng H (henry)."
+    },
+    {
+     "symbol": "ac_source",
+     "name": "Nguồn điện xoay chiều",
+     "diagram": "nguyen_li",
+     "part": "dung_cu",
+     "sheet": "mau_mach",
+     "standard": "IEC 60617",
+     "note": "Vòng tròn có sóng sin bên trong; ghi trị hiệu dụng, ví dụ 220 V ~ 50 Hz."
+    },
+    {
+     "symbol": "dc_source",
+     "name": "Nguồn điện một chiều (pin / ắc quy)",
+     "diagram": "nguyen_li",
+     "part": "dung_cu",
+     "sheet": "mau_mach",
+     "standard": "IEC 60617",
+     "note": "Bản dài là cực dương (+), bản ngắn là cực âm (−). Suất điện động E tính bằng V."
+    },
+    {
+     "symbol": "ammeter",
+     "name": "Ampe kế",
+     "diagram": "nguyen_li",
+     "part": "dung_cu",
+     "sheet": "do_luong",
+     "standard": "IEC 60617",
+     "note": "Đo dòng điện, mắc nối tiếp trong mạch. Ký hiệu chữ A trong vòng tròn; đơn vị A."
+    },
+    {
+     "symbol": "voltmeter",
+     "name": "Vôn kế",
+     "diagram": "nguyen_li",
+     "part": "dung_cu",
+     "sheet": "do_luong",
+     "standard": "IEC 60617",
+     "note": "Đo điện áp, mắc song song với phần tử cần đo. Ký hiệu chữ V trong vòng tròn; đơn vị V."
+    },
+    {
+     "symbol": "lamp",
+     "name": "Bóng đèn",
+     "diagram": "nguyen_li",
+     "part": "dung_cu",
+     "sheet": "chieu_sang",
+     "standard": "IEC 60617",
+     "note": "Vòng tròn có chữ X — tải thuần trở hay gặp khi vẽ mạch chiếu sáng."
+    },
+    {
+     "symbol": "switch",
+     "name": "Công tắc",
+     "diagram": "nguyen_li",
+     "part": "dung_cu",
+     "sheet": "chieu_sang",
+     "standard": "IEC 60617",
+     "note": "Đóng cắt một cực. Trong mạch chiếu sáng luôn đặt công tắc trên dây pha L."
     }
    ],
    "bai_tap": [
@@ -5959,7 +6019,9 @@ window.__DIEN_DATA__ = {
        "unit": "A"
       }
      ],
-     "note": "Bảo vệ dây khỏi quá tải: dòng cắt của thiết bị không vượt quá khả năng chịu dòng của dây."
+     "note": "Bảo vệ dây khỏi quá tải: dòng cắt của thiết bị không vượt quá khả năng chịu dòng của dây.",
+     "group": "Thiết bị bảo vệ",
+     "ref": "IEC 60364"
     },
     {
      "title": "Sụt áp đường dây một pha",
@@ -5981,27 +6043,92 @@ window.__DIEN_DATA__ = {
        "unit": "mm²"
       }
      ],
-     "note": "Sụt áp cho phép thường ≤ 5% (chiếu sáng ≤ 3%) theo TCVN 7447."
+     "note": "Sụt áp cho phép thường ≤ 5% (chiếu sáng ≤ 3%) theo TCVN 7447.",
+     "group": "Thường dùng",
+     "ref": "ΔU ≤ 5%"
     }
    ],
    "ky_hieu": [
     {
-     "symbol": "MCB",
-     "name": "Aptomat bảo vệ quá tải – ngắn mạch",
+     "symbol": "mcb",
+     "name": "Aptomat MCB",
+     "diagram": "nguyen_li",
+     "part": "dung_cu",
+     "sheet": "bao_ve",
      "standard": "IEC 60898",
-     "note": "Chỉ bảo vệ dây, không bảo vệ người."
+     "note": "Chỉ bảo vệ dây, không bảo vệ người. Cắt quá tải bằng lưỡng kim và ngắn mạch bằng điện từ."
     },
     {
-     "symbol": "RCBO",
-     "name": "Aptomat có chống dòng rò",
+     "symbol": "mcb_wire",
+     "name": "MCB 2P — đấu L/N",
+     "diagram": "noi_day",
+     "part": "dung_cu",
+     "sheet": "bao_ve",
+     "standard": "IEC 60898",
+     "note": "Số ghi ở hai đầu là cực vào (1,3) và ra (2,4). Chọn dòng định mức theo điều kiện I_b ≤ I_n ≤ I_z."
+    },
+    {
+     "symbol": "mcb_sld",
+     "name": "MCB 3P — một nét",
+     "diagram": "don_tuyen",
+     "part": "dung_cu",
+     "sheet": "bao_ve",
+     "standard": "IEC 60898",
+     "note": "Khối vuông có gạch chéo trên một nét đường dây là cách vẽ tắt aptomat ba pha trong sơ đồ đơn tuyến."
+    },
+    {
+     "symbol": "rcd",
+     "name": "RCBO / RCD",
+     "diagram": "nguyen_li",
+     "part": "dung_cu",
+     "sheet": "bao_ve",
      "standard": "IEC 61009",
-     "note": "Kết hợp MCB + RCD, dùng cho mạch ổ cắm."
+     "note": "Kết hợp MCB + RCD, dùng cho mạch ổ cắm. So sánh dòng đi vào và đi ra; nút TEST kiểm tra cơ cấu cắt."
     },
     {
-     "symbol": "PE",
-     "name": "Dây tiếp địa bảo vệ",
+     "symbol": "rcd_wire",
+     "name": "RCBO 2P — đấu L/N",
+     "diagram": "noi_day",
+     "part": "dung_cu",
+     "sheet": "bao_ve",
+     "standard": "IEC 61009",
+     "note": "Dòng rò định mức IΔn thường 30 mA cho mạch ổ cắm trong nhà."
+    },
+    {
+     "symbol": "rcd_sld",
+     "name": "RCD 4P — một nét",
+     "diagram": "don_tuyen",
+     "part": "dung_cu",
+     "sheet": "bao_ve",
+     "standard": "IEC 61009",
+     "note": "Vòng tròn trên nét đường dây biểu diễn biến dòng phát hiện dòng rò ba pha."
+    },
+    {
+     "symbol": "cond_pe",
+     "name": "Dây bảo vệ PE",
+     "diagram": "nguyen_li",
+     "part": "dung_cu",
+     "sheet": "day_dan",
      "standard": "IEC 60445",
-     "note": "Xanh lá sọc vàng, không được cắt trong mạch."
+     "note": "Xanh lá sọc vàng, không được cắt trong mạch. Nối vỏ kim loại thiết bị xuống đất."
+    },
+    {
+     "symbol": "cond_pe",
+     "name": "Dây bảo vệ PE",
+     "diagram": "noi_day",
+     "part": "dung_cu",
+     "sheet": "day_dan",
+     "standard": "IEC 60445",
+     "note": "Xanh lá sọc vàng, không được cắt trong mạch. Nối vỏ kim loại thiết bị xuống đất."
+    },
+    {
+     "symbol": "cond_pe",
+     "name": "Bảo vệ PE",
+     "diagram": "don_tuyen",
+     "part": "dung_cu",
+     "sheet": "day_dan",
+     "standard": "IEC 60445",
+     "note": "Một nét xanh lá–vàng trong sơ đồ đơn tuyến; luôn đi kèm đường nguồn."
     }
    ],
    "bai_tap": [
@@ -14375,6 +14502,34 @@ window.__DIEN_DATA__ = {
     generator: S(C(50, 34, 20, "s") + T(50, 32, "G", "t tag") + P("M40 42 q5-8 10 0 q5 8 10 0", "s thin") + L(50, 6, 50, 14, "s") + L(50, 54, 50, 70, "s")),
     heater: S(L(50, 6, 50, 20, "s") + R(36, 20, 28, 36, "s") + P("M42 30 h5 l3-7 5 14 4-7 h5 M42 42 h5 l3-7 5 14 4-7 h5", "s thin") + L(50, 56, 50, 70, "s")),
     kwh: S(C(50, 34, 22, "s") + T(50, 32, "kWh", "t tag") + L(50, 6, 50, 12, "s") + L(50, 56, 50, 70, "s")),
+    res_schem: S(L(50, 6, 50, 20, "s") + R(38, 20, 24, 36, "s") + L(50, 56, 50, 70, "s")),
+    capacitor_schem: S(
+      L(50, 6, 50, 30, "s") +
+        L(32, 30, 68, 30, "s") +
+        L(32, 42, 68, 42, "s") +
+        L(50, 42, 50, 70, "s")
+    ),
+    inductor: S(
+      L(50, 6, 50, 24, "s") +
+        P("M50 24 A9 9 0 0 1 50 42 A9 9 0 0 1 50 60", "s") +
+        L(50, 60, 50, 70, "s")
+    ),
+    ac_source: S(
+      L(50, 6, 50, 18, "s") +
+        C(50, 38, 20, "s") +
+        P("M38 38 q6-9 12 0 q6 9 12 0", "s thin") +
+        L(50, 58, 50, 70, "s")
+    ),
+    dc_source: S(
+      L(50, 6, 50, 30, "s bold") +
+        L(32, 30, 68, 30, "s bold") +
+        L(42, 42, 58, 42, "s bold") +
+        L(50, 42, 50, 70, "s") +
+        T(74, 30, "+", "t small") +
+        T(74, 42, "−", "t small")
+    ),
+    ammeter: S(L(50, 6, 50, 19, "s") + C(50, 38, 19, "s") + T(50, 38, "A", "t tag") + L(50, 57, 50, 70, "s")),
+    voltmeter: S(L(50, 6, 50, 19, "s") + C(50, 38, 19, "s") + T(50, 38, "V", "t tag") + L(50, 57, 50, 70, "s")),
 
     /* ---------------- Sơ đồ nối dây: vật dụng ---------------- */
     lamp_wire: loadBox("ĐÈN", [[26, "L"], [44, "N"]], [], lampGlyph, "220 V"),
@@ -15029,7 +15184,7 @@ window.__DIEN_DATA__ = {
   function chipRow(label, field, options, current, s, key) {
     return `<div class="filter-row">
       <span class="filter-label">${esc(label)}</span>
-      <div class="chips ${options.length > 3 ? "chips-cols2" : "chips-cols3"}">
+      <div class="chips ${options.length > 3 || options.some((o) => String(o.label).length > 12) ? "chips-cols2" : "chips-cols3"}">
         ${options
           .map(
             (o) => `<button type="button" class="chip${o.value === current ? " is-on" : ""}"
@@ -15056,6 +15211,12 @@ window.__DIEN_DATA__ = {
     "Nối đất – TT/TN/IT": "Điện trở nối đất, điều kiện cắt mạch và điện trở cọc — nền tảng để chọn bảo vệ.",
     "Thiết bị bảo vệ": "Chọn aptomat, RCD và dây PE theo IEC 60364; kiểm tra lại với quy định hiện hành khi làm hồ sơ.",
   };
+
+  function formulaNoteText(count, active) {
+    return FORMULA_NOTES[active]
+      ? `${count} công thức · ${FORMULA_NOTES[active]}`
+      : `${count} công thức · Nhóm ${active}.`;
+  }
 
   function formulaGroups(items) {
     const groups = [];
@@ -15092,8 +15253,8 @@ window.__DIEN_DATA__ = {
     conf.group = active;
     const count = items.filter((it) => (it.group || "Khác") === active).length;
     return `
-      <div class="filter-block" id="formulaFilters">${formulaFilterRows(items, active, s)}</div>
-      <p class="filter-note" id="formulaNote">${esc(`${count} công thức · ${FORMULA_NOTES[active] || ""}`)}</p>
+      ${groups.length > 1 ? `<div class="filter-block" id="formulaFilters">${formulaFilterRows(items, active, s)}</div>` : ""}
+      <p class="filter-note" id="formulaNote">${esc(formulaNoteText(count, active))}</p>
       <div class="formula-list" id="formulaList">${renderFormulaList(items, active)}</div>`;
   }
 
@@ -15135,6 +15296,11 @@ window.__DIEN_DATA__ = {
       key: "do_luong",
       label: "Đo lường và điều khiển",
       note: "Mạch đo, nút bấm, công tơ; phân biệt cực vào – ra và tỉ số biến dòng, biến điện áp.",
+    },
+    {
+      key: "mau_mach",
+      label: "Phần tử mạch điện",
+      note: "Điện trở, tụ điện, cuộn cảm, nguồn điện — ký hiệu dùng khi vẽ mạch nguyên lí môn Mạch điện.",
     },
     {
       key: "chieu_sang",
@@ -15204,11 +15370,15 @@ window.__DIEN_DATA__ = {
   function renderSymbolsTab(items, s) {
     const conf = filtersFor(s.id, "ky_hieu");
     const diagrams = DIAGRAMS.filter((d) => items.some((x) => x.diagram === d.key));
+    if (!diagrams.length) {
+      const norm = items.map((x) => (x.diagram ? x : { ...x, diagram: "nguyen_li" }));
+      return `<div id="symbolPanel">${renderSymbolPanel(norm, "nguyen_li")}</div>`;
+    }
     const diagram = diagrams.some((d) => d.key === conf.diagram) ? conf.diagram : diagrams[0].key;
     conf.diagram = diagram;
     const d = DIAGRAMS.find((x) => x.key === diagram);
     return `
-      <div class="filter-block" id="symbolFilters">${symbolFilterRows(items, diagram, s)}</div>
+      ${diagrams.length > 1 ? `<div class="filter-block" id="symbolFilters">${symbolFilterRows(items, diagram, s)}</div>` : ""}
       <p class="filter-note" id="symbolNote">${esc(d ? d.note : "")}</p>
       <div id="symbolPanel">${renderSymbolPanel(items, diagram)}</div>`;
   }
@@ -15246,7 +15416,7 @@ window.__DIEN_DATA__ = {
       const note = document.getElementById("formulaNote");
       if (note) {
         const count = items.filter((it) => (it.group || "Khác") === active).length;
-        note.textContent = `${count} công thức · ${FORMULA_NOTES[active] || ""}`;
+        note.textContent = formulaNoteText(count, active);
       }
       const list = document.getElementById("formulaList");
       if (list) list.innerHTML = renderFormulaList(items, active);
