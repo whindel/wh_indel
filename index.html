@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="theme-color" content="#f5fbfa" />
   <meta name="color-scheme" content="light" />
-  <meta name="description" content="wh indel — Study & Lookup. Ứng dụng học tập ngành Điện Công nghiệp — Trường CĐKT-CN DN (DNTEC)." />
+  <meta name="description" content="wh indel — Study & Lookup. Ứng dụng học tập ngành Điện Công nghiệp — TRƯỜNG CĐKT-CN ĐỒNG NAI." />
   <title>wh indel · Study &amp; Lookup</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20512%20512%22%3E%20%3Cdefs%3E%20%3ClinearGradient%20id%3D%22bg%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%20%3Cstop%20offset%3D%220%22%20stop-color%3D%22%2300a3a3%22%2F%3E%20%3Cstop%20offset%3D%220.55%22%20stop-color%3D%22%23007c7c%22%2F%3E%20%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23004f4f%22%2F%3E%20%3C%2FlinearGradient%3E%20%3ClinearGradient%20id%3D%22b%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%20%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23d9ffff%22%2F%3E%20%3Cstop%20offset%3D%221%22%20stop-color%3D%22%2300ffff%22%2F%3E%20%3C%2FlinearGradient%3E%20%3CradialGradient%20id%3D%22glow%22%20cx%3D%220.72%22%20cy%3D%220.24%22%20r%3D%220.62%22%3E%20%3Cstop%20offset%3D%220%22%20stop-color%3D%22%2300ffff%22%20stop-opacity%3D%220.45%22%2F%3E%20%3Cstop%20offset%3D%221%22%20stop-color%3D%22%2300ffff%22%20stop-opacity%3D%220%22%2F%3E%20%3C%2FradialGradient%3E%20%3C%2Fdefs%3E%20%3Crect%20width%3D%22512%22%20height%3D%22512%22%20rx%3D%22118%22%20fill%3D%22url(%23bg)%22%2F%3E%20%3Crect%20width%3D%22512%22%20height%3D%22512%22%20rx%3D%22118%22%20fill%3D%22url(%23glow)%22%2F%3E%20%3Cg%20stroke%3D%22%239dffff%22%20stroke-width%3D%228%22%20fill%3D%22none%22%20opacity%3D%220.35%22%20stroke-linecap%3D%22round%22%3E%20%3Cpath%20d%3D%22M58%20132h104l30%2030h70%22%2F%3E%20%3Cpath%20d%3D%22M454%20380H342l-32-32h-64%22%2F%3E%20%3C%2Fg%3E%20%3Ccircle%20cx%3D%22262%22%20cy%3D%22162%22%20r%3D%227%22%20fill%3D%22%2300ffff%22%20opacity%3D%220.75%22%2F%3E%20%3Ccircle%20cx%3D%22246%22%20cy%3D%22348%22%20r%3D%227%22%20fill%3D%22%2300ffff%22%20opacity%3D%220.55%22%2F%3E%20%3Cpath%20d%3D%22M296%2068%20158%20292h92l-34%20164%20156-236h-94l18-152Z%22%20fill%3D%22url(%23b)%22%2F%3E%20%3C%2Fsvg%3E" type="image/svg+xml" />
   <style>
@@ -149,6 +149,11 @@ img { max-width: 100%; display: block; }
   padding: 5px 9px;
   border-radius: 8px;
   flex: 0 0 auto;
+  white-space: nowrap;
+}
+@media (max-width: 380px) {
+  .school { font-size: 8px; letter-spacing: 0.04em; padding: 5px 7px; }
+  .brand-text small { display: none; }
 }
 
 /* ===== Layout ===== */
@@ -506,21 +511,44 @@ details.exercise {
   letter-spacing: 0.08em;
   font-weight: 700;
 }
-.chips { display: flex; flex-wrap: wrap; gap: 4px; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
 .chip {
+  flex: 1 1 auto;
+  min-width: 0;
   display: inline-flex;
   align-items: center;
-  gap: 4px;
+  justify-content: center;
+  gap: 5px;
   border: 1px solid #d9dedf;
   background: #fff;
   color: #364144;
-  border-radius: 7px;
-  padding: 4px 8px;
-  font-size: 10.5px;
+  border-radius: 10px;
+  min-height: 42px;
+  padding: 10px;
+  font-size: 12px;
   font-weight: 600;
-  line-height: 1.1;
+  line-height: 1.15;
   cursor: pointer;
   touch-action: manipulation;
+}
+.chip-label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.chips-cols2 .chip { flex-basis: calc(50% - 3px); }
+.chips-cols3 .chip { flex-basis: calc(33.333% - 4px); }
+/* Giữ lâu vào mục điều hướng/filter không hiện chọn chữ hay menu copy */
+.tab-btn,
+.chip,
+.bk-topic,
+[data-reorder],
+.tabbar .tab,
+.ex-chip {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
 }
 .chip.is-on {
   background: #23272b;
@@ -529,12 +557,13 @@ details.exercise {
   box-shadow: 0 3px 8px -6px rgba(20, 24, 26, 0.85);
 }
 .chip-n {
-  font-size: 8px;
+  flex: 0 0 auto;
+  font-size: 9.5px;
   font-weight: 700;
   background: #f0f2f2;
   color: #6b7779;
-  border-radius: 4px;
-  padding: 0 4px;
+  border-radius: 5px;
+  padding: 1px 5px;
 }
 .chip.is-on .chip-n { background: rgba(255, 255, 255, 0.2); color: #fff; }
 .filter-note {
@@ -1486,6 +1515,7 @@ details.exercise .answer b { display: block; margin-bottom: 2px; font-size: 9px;
 .tab-btn {
   border: 1.5px solid transparent;
   font-size: 12px;
+  min-height: 42px;
 }
 .tab-btn .tl { font-weight: 700; }
 .tab-btn.tab-bach_khoa { color: #6d3fd1; background: #efe9fb; }
@@ -1609,14 +1639,14 @@ details.exercise .answer b { display: block; margin-bottom: 2px; font-size: 9px;
     <button id="backBtn" class="back" type="button" aria-label="Quay lại" hidden>
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6" /></svg>
     </button>
-    <a class="brand" href="#/" aria-label="Danh sách môn học">
+    <a class="brand" href="#/" aria-label="Tải lại trang" title="Tải lại trang">
       <img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20512%20512%22%3E%20%3Cdefs%3E%20%3ClinearGradient%20id%3D%22bg%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%20%3Cstop%20offset%3D%220%22%20stop-color%3D%22%2300a3a3%22%2F%3E%20%3Cstop%20offset%3D%220.55%22%20stop-color%3D%22%23007c7c%22%2F%3E%20%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23004f4f%22%2F%3E%20%3C%2FlinearGradient%3E%20%3ClinearGradient%20id%3D%22b%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%20%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23d9ffff%22%2F%3E%20%3Cstop%20offset%3D%221%22%20stop-color%3D%22%2300ffff%22%2F%3E%20%3C%2FlinearGradient%3E%20%3CradialGradient%20id%3D%22glow%22%20cx%3D%220.72%22%20cy%3D%220.24%22%20r%3D%220.62%22%3E%20%3Cstop%20offset%3D%220%22%20stop-color%3D%22%2300ffff%22%20stop-opacity%3D%220.45%22%2F%3E%20%3Cstop%20offset%3D%221%22%20stop-color%3D%22%2300ffff%22%20stop-opacity%3D%220%22%2F%3E%20%3C%2FradialGradient%3E%20%3C%2Fdefs%3E%20%3Crect%20width%3D%22512%22%20height%3D%22512%22%20rx%3D%22118%22%20fill%3D%22url(%23bg)%22%2F%3E%20%3Crect%20width%3D%22512%22%20height%3D%22512%22%20rx%3D%22118%22%20fill%3D%22url(%23glow)%22%2F%3E%20%3Cg%20stroke%3D%22%239dffff%22%20stroke-width%3D%228%22%20fill%3D%22none%22%20opacity%3D%220.35%22%20stroke-linecap%3D%22round%22%3E%20%3Cpath%20d%3D%22M58%20132h104l30%2030h70%22%2F%3E%20%3Cpath%20d%3D%22M454%20380H342l-32-32h-64%22%2F%3E%20%3C%2Fg%3E%20%3Ccircle%20cx%3D%22262%22%20cy%3D%22162%22%20r%3D%227%22%20fill%3D%22%2300ffff%22%20opacity%3D%220.75%22%2F%3E%20%3Ccircle%20cx%3D%22246%22%20cy%3D%22348%22%20r%3D%227%22%20fill%3D%22%2300ffff%22%20opacity%3D%220.55%22%2F%3E%20%3Cpath%20d%3D%22M296%2068%20158%20292h92l-34%20164%20156-236h-94l18-152Z%22%20fill%3D%22url(%23b)%22%2F%3E%20%3C%2Fsvg%3E" alt="" class="brand-mark" />
       <span class="brand-text">
         <strong class="wordmark">wh indel</strong>
         <small>Study &amp; Lookup</small>
       </span>
     </a>
-    <span class="school" aria-label="Trường CĐKT-CN DN">CĐKT-CN DN</span>
+    <span class="school" aria-label="TRƯỜNG CĐKT-CN ĐỒNG NAI">TRƯỜNG CĐKT-CN ĐỒNG NAI</span>
   </header>
 
   <main id="view" class="view" tabindex="-1">
@@ -14470,6 +14500,14 @@ window.__DIEN_DATA__ = {
 
   const view = document.getElementById("view");
   const backBtn = document.getElementById("backBtn");
+  const brandEl =
+    typeof document.querySelector === "function" ? document.querySelector(".brand") : null;
+  if (brandEl && brandEl.addEventListener) {
+    brandEl.addEventListener("click", (e) => {
+      e.preventDefault();
+      window.location.reload();
+    });
+  }
 
   const state = {
     meta: null,
@@ -14815,7 +14853,7 @@ window.__DIEN_DATA__ = {
       <section class="hero compact fade">
         <div class="hero-body">
           <div class="hero-main">
-            <p class="eyebrow">Trường CĐKT-CN DN</p>
+            <p class="eyebrow">Trường CĐKT-CN Đồng Nai</p>
             <h1>Điện Công Nghiệp</h1>
             <p class="sub">Chương trình đào tạo · ${m.totalSubjects || 31} môn · ${m.totalCredits || 97} tín chỉ</p>
           </div>
@@ -14991,13 +15029,13 @@ window.__DIEN_DATA__ = {
   function chipRow(label, field, options, current, s, key) {
     return `<div class="filter-row">
       <span class="filter-label">${esc(label)}</span>
-      <div class="chips">
+      <div class="chips ${options.length > 3 ? "chips-cols2" : "chips-cols3"}">
         ${options
           .map(
             (o) => `<button type="button" class="chip${o.value === current ? " is-on" : ""}"
               data-subject="${esc(s.id)}" data-tab="${esc(key)}" data-filter="${esc(field)}"
               data-value="${esc(o.value)}" aria-pressed="${o.value === current}">
-              ${esc(o.label)}${o.n != null ? `<span class="chip-n">${o.n}</span>` : ""}
+              <span class="chip-label">${esc(o.label)}</span>${o.n != null ? `<span class="chip-n">${o.n}</span>` : ""}
             </button>`
           )
           .join("")}
@@ -15062,17 +15100,17 @@ window.__DIEN_DATA__ = {
   const DIAGRAMS = [
     {
       key: "nguyen_li",
-      label: "Sơ đồ nguyên lí",
+      label: "Nguyên lí",
       note: "Thể hiện chức năng và quan hệ điện; không thể hiện vị trí lắp đặt thực tế.",
     },
     {
       key: "noi_day",
-      label: "Sơ đồ nối dây",
+      label: "Nối dây",
       note: "Thể hiện đầu cực, số cực và cách nối dây thực tế trong tủ hoặc sau thiết bị.",
     },
     {
       key: "don_tuyen",
-      label: "Sơ đồ đơn tuyến",
+      label: "Đơn tuyến",
       note: "Một nét đại diện cả hệ ba pha; dùng để đọc tủ phân phối, trạm biến áp và tuyến cáp.",
     },
   ];
