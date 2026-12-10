@@ -2581,6 +2581,18 @@ details.exercise .answer, .exg-desc, .exset-ins {
 .sym-search-clear[hidden] { display: none; }
 .sym-search-empty { margin: 4px 0 12px; }
 
+/* v242 — Bo text-wrap:pretty khoi van xuoi dai can deu hai le (Bi mat chu tren
+   mot so engine trinh duyet di dong khi ket hop pretty + justify). Van dai
+   tro lai text-wrap thong thuong; dong cuoi le 1 chu do bo chong le tu trong
+   app.js lo (moi mo rong xuong .bk-sec p). Cau hoi/phuong an giu nguyen pretty
+   vi hien thi dung tren may nguoi dung. */
+.bk-sec p, .bk-sec-lead, .bk-definition p, .bk-intro, .bk-note p,
+.book-about p, .book-about-note, .qa-a-text, .qa-why,
+.exfb-why, .exfb-a, .exfb-av, details.exercise .answer,
+.exg-desc, .exset-ins, .doc p, .bk-result p, .exfb, .sym-info p {
+  text-wrap: normal;
+}
+
 /* v218 — Làm nổi bật thân câu hỏi: tăng cỡ 13.5px -> 15px (đồng bộ token
    --text-question) và đậm 500 -> 600. 600 là mức đậm thật tối đa của Source
    Serif 4 nhúng trong app (@font-face khai báo 400–600) nên không bị đậm giả.
@@ -24494,7 +24506,7 @@ window.SUBJECT_LOGOS = Object.fromEntries(SUBJECTS.map((s) => [s.code, iconSVG(s
      để không thử lại vô hạn sau khi hoàn nguyên. Chạy sau mỗi lần đổi màn
      (MutationObserver), đổi kích thước cửa sổ và khi font tải xong. */
   const ORPHAN_SEL =
-    ".exq, .qa-q, .ex-opt-text, .qa-trans-q, .qa-a-text, .doc p, .bk-result p, .exfb, details.exercise .prompt, details.exercise summary h3";
+    ".exq, .qa-q, .ex-opt-text, .qa-trans-q, .qa-a-text, .doc p, .bk-result p, .exfb, .bk-sec p, .bk-sec-lead, .bk-definition p, .bk-intro, .bk-note p, details.exercise .prompt, details.exercise summary h3";
   let orphanBusy = false;
   let orphanTimer = 0;
 
