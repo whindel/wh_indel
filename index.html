@@ -892,37 +892,11 @@ details.exercise {
   font-size: 12px;
   color: #5f6b6d;
 }
-.sym-svg { color: #23272b; overflow: visible; }
-.sym-svg .s {
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.7;
-  stroke-linecap: butt;
-  stroke-linejoin: miter;
-}
-.sym-svg .thin { stroke: currentColor; stroke-width: 1.05; fill: none; stroke-linecap: butt; stroke-linejoin: miter; }
-.sym-svg .bold { stroke: currentColor; stroke-width: 2.3; fill: none; stroke-linecap: butt; stroke-linejoin: miter; }
-.sym-svg .dash { stroke: currentColor; stroke-width: 1.5; stroke-dasharray: 5 3; fill: none; stroke-linecap: butt; stroke-linejoin: miter; }
-.sym-svg .fill { fill: currentColor; stroke: none; }
-.sym-svg text {
-  fill: currentColor;
-  stroke: none;
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 9px;
-  font-weight: 600;
-  dominant-baseline: middle;
-}
-.sym-svg .t.tag { font-size: 15px; letter-spacing: 0.02em; }
-.sym-svg .t.small { font-size: 7px; font-weight: 600; }
-.sym-svg .t.tiny { font-size: 5.6px; font-weight: 600; }
-.sym-svg .c-l { stroke: #c81e1e; fill: none; }
-.sym-svg .c-n { stroke: #1d4ed8; fill: none; }
-.sym-svg .c-pe { stroke: #15803d; fill: none; }
-.sym-svg .c-ye { stroke: #e0b400; fill: none; stroke-dasharray: 5 4; }
-.sym-svg .fill.c-l { fill: #c81e1e; stroke: none; }
-.sym-svg .fill.c-n { fill: #1d4ed8; stroke: none; }
-.sym-svg .fill.c-pe { fill: #15803d; stroke: none; }
-.sym-svg .fill.c-ye2 { fill: #e0b400; stroke: none; }
+/* v237 — Phong cach net ve ky thuat CAD: thuoc tinh net/chu do bo sinh symbols-*.js
+   phat thang trong SVG (den tuyet doi #000, net dong nhat 1.6, dau net vuong,
+   chu Arial deu); CSS khong con can thiep mau/do day net ky hieu. Chi giu overflow
+   de net khong bi cat o mep o chua. */
+.sym-svg { overflow: visible; }
 .sym-title { display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap; }
 .sym-title h4 {
   margin: 0;
@@ -2575,6 +2549,37 @@ details.exercise .answer, .exg-desc, .exset-ins {
 /* v228 — Màu kem ấm bị thấy chưa phù hợp: đổi nền khung bản dịch sang màu nhạt
    trung tính --fill như nút Dịch; mép phải 26px giữ nguyên. */
 .exbody:has(> .ex-opts) > .qa-trans { margin-right: 26px; background: var(--fill); }
+
+/* v236 — Thanh tim kiem rieng cho tung tab Ky hieu: giong phong cach cac o nhap
+   hien co (vien var(--line), bo goc 10px, nen the), nut xoa tron trong o. */
+.sym-search { position: relative; margin: 0 0 10px; }
+.sym-search input {
+  width: 100%;
+  padding: 9px 40px 9px 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--card);
+  color: var(--ink);
+  font: inherit;
+  font-size: 14px;
+}
+.sym-search input:focus { outline: 2px solid var(--teal); outline-offset: 1px; }
+.sym-search-clear {
+  position: absolute;
+  right: 6px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 28px;
+  height: 28px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--fill);
+  color: var(--teal-deep);
+  font-weight: 800;
+  cursor: pointer;
+}
+.sym-search-clear[hidden] { display: none; }
+.sym-search-empty { margin: 4px 0 12px; }
 
 /* v218 — Làm nổi bật thân câu hỏi: tăng cỡ 13.5px -> 15px (đồng bộ token
    --text-question) và đậm 500 -> 600. 600 là mức đậm thật tối đa của Source
@@ -5113,6 +5118,555 @@ window.__DIEN_DATA__ = {
      "standard": "IEC 60617",
      "note": "Vòng tròn có kWh; đặt ở đầu nguồn hoặc từng nhánh cần tính điện.",
      "sheet": "do_luong"
+    },
+    {
+     "symbol": "disconnector",
+     "name": "Dao cách ly",
+     "diagram": "nguyen_li",
+     "part": "dung_cu",
+     "standard": "IEC 60617",
+     "note": "Tạo điểm cắt nhìn thấy được để cách ly thiết bị khi sửa chữa; không cắt dòng tải hay ngắn mạch — phải mở bằng aptomat/contactor trước.",
+     "sheet": "bao_ve"
+    },
+    {
+     "symbol": "timer_contact",
+     "name": "Tiếp điểm rơ-le thời gian (đóng trễ)",
+     "diagram": "nguyen_li",
+     "part": "dung_cu",
+     "standard": "IEC 60617",
+     "note": "Tiếp điểm thường mở đóng sau thời gian đặt; vòng cung có mũi tên là ký hiệu tác động trễ.",
+     "sheet": "do_luong"
+    },
+    {
+     "symbol": "limit_switch",
+     "name": "Công tắc hành trình",
+     "diagram": "nguyen_li",
+     "part": "dung_cu",
+     "standard": "IEC 60617",
+     "note": "Con lăn trên cần gạt tác động khi chi tiết máy chạm tới; dùng báo vị trí và giới hạn hành trình.",
+     "sheet": "do_luong"
+    },
+    {
+     "symbol": "proximity_sensor",
+     "name": "Cảm biến tiệm cận",
+     "diagram": "nguyen_li",
+     "part": "dung_cu",
+     "standard": "IEC 60617",
+     "note": "Phát hiện vật kim loại không tiếp xúc ở mặt cảm biến; đầu ra nối PLC/rơ-le theo sơ đồ nối dây của hãng.",
+     "sheet": "do_luong"
+    },
+    {
+     "symbol": "solenoid_valve",
+     "name": "Van điện từ",
+     "diagram": "nguyen_li",
+     "part": "dung_cu",
+     "standard": "IEC 60617",
+     "note": "Cuộn hút kéo lõi van đổi đường khí/dầu; hình vẽ rút gọn hai vị trí — đối chiếu bản vẽ hãng khi đấu khí nén.",
+     "sheet": "do_luong"
+    },
+    {
+     "symbol": "led",
+     "name": "Đèn LED (diode phát quang)",
+     "diagram": "nguyen_li",
+     "part": "dung_cu",
+     "standard": "IEC 60617",
+     "note": "Hai mũi tên hướng ra ngoài là ký hiệu phát quang; phân biệt cực dương anode và cực âm cathode khi đấu.",
+     "sheet": "chieu_sang"
+    },
+    {
+     "symbol": "pump",
+     "name": "Bơm",
+     "diagram": "nguyen_li",
+     "part": "dung_cu",
+     "standard": "IEC 60617",
+     "note": "Vòng tròn máy bơm với tam giác đầu ra; ghi công suất động cơ và lưu lượng trên hồ sơ thiết bị.",
+     "sheet": "dong_luc"
+    },
+    {
+     "symbol": "two_way_switch",
+     "name": "Công tắc cầu thang (2 chiều)",
+     "diagram": "nguyen_li",
+     "part": "dung_cu",
+     "standard": "IEC 60617",
+     "note": "Hai công tắc dùng chung cực chung để điều khiển một đèn từ hai nơi; cực chung đặt trong vòng tròn theo mẫu trường.",
+     "sheet": "chieu_sang"
+    },
+    {
+     "symbol": "wattmeter",
+     "name": "Watt kế",
+     "diagram": "nguyen_li",
+     "part": "dung_cu",
+     "standard": "IEC 60617",
+     "note": "Đo công suất: cuộn áp đấu song song, cuộn dòng đấu nối tiếp với tải; đấu sai chiều dòng làm kim lệch ngược.",
+     "sheet": "do_luong"
+    },
+    {
+     "symbol": "ct_schem",
+     "name": "Biến dòng TI",
+     "diagram": "nguyen_li",
+     "part": "dung_cu",
+     "standard": "IEC 61869",
+     "note": "Sơ cấp P1–P2 cho thanh cái xuyên qua vòng xuyến, thứ cấp S1–S2 xuống ampe kế/rơ-le; tuyệt đối không hở mạch thứ cấp khi sơ cấp có điện.",
+     "sheet": "do_luong"
+    },
+    {
+     "symbol": "pt_schem",
+     "name": "Biến điện áp TU",
+     "diagram": "nguyen_li",
+     "part": "dung_cu",
+     "standard": "IEC 61869",
+     "note": "Sơ cấp P1–P2 đấu song song với thanh cái, thứ cấp S1–S2 cho vôn kế/rơ-le; không được ngắn mạch thứ cấp.",
+     "sheet": "do_luong"
+    },
+    {
+     "symbol": "plc",
+     "name": "PLC (bộ điều khiển lập trình)",
+     "diagram": "nguyen_li",
+     "part": "dung_cu",
+     "standard": "IEC 61131-3",
+     "note": "Hộp PLC với đầu vào I bên trái và đầu ra O bên phải; số đầu cực và điện áp I/O theo đúng catalogue của hãng.",
+     "sheet": "do_luong"
+    },
+    {
+     "symbol": "ammeter",
+     "name": "Ampe kế",
+     "diagram": "nguyen_li",
+     "part": "dung_cu",
+     "standard": "IEC 60617",
+     "note": "Đấu nối tiếp với tải; chọn thang dòng lớn hơn dòng tải để kim không vượt thang đo.",
+     "sheet": "do_luong"
+    },
+    {
+     "symbol": "voltmeter",
+     "name": "Vôn kế",
+     "diagram": "nguyen_li",
+     "part": "dung_cu",
+     "standard": "IEC 60617",
+     "note": "Đấu song song với tải cần đo điện áp; điện trở trong rất lớn nên gần như không ảnh hưởng mạch.",
+     "sheet": "do_luong"
+    },
+    {
+     "symbol": "disc_wire",
+     "name": "Dao cách ly — đấu 1/2",
+     "diagram": "noi_day",
+     "part": "dung_cu",
+     "standard": "IEC 60947-3",
+     "note": "Vào 1, ra 2 theo chỉ dẫn trên thân thiết bị; chỉ thao tác khi đã cắt tải bằng thiết bị đóng cắt phù hợp.",
+     "sheet": "bao_ve"
+    },
+    {
+     "symbol": "timer_wire",
+     "name": "Rơ-le thời gian — 13/14 và A1/A2",
+     "diagram": "noi_day",
+     "part": "dung_cu",
+     "standard": "IEC 60947",
+     "note": "Tiếp điểm hẹn giờ đánh số 13–14; cuộn A1–A2 phải cấp đúng điện áp ghi trên thân rơ-le.",
+     "sheet": "do_luong"
+    },
+    {
+     "symbol": "limit_wire",
+     "name": "Công tắc hành trình — 1/2",
+     "diagram": "noi_day",
+     "part": "dung_cu",
+     "standard": "IEC 60947",
+     "note": "Tiếp điểm thường mở; lắp cố định để con lăn chạm đúng vị trí đặt và không bị kẹt cơ cấu.",
+     "sheet": "do_luong"
+    },
+    {
+     "symbol": "ct_wire",
+     "name": "Biến dòng TI — P1/P2, S1/S2",
+     "diagram": "noi_day",
+     "part": "dung_cu",
+     "standard": "IEC 61869",
+     "note": "Sơ cấp theo chiều dòng P1→P2, thứ cấp S1–S2 xuống thiết bị đo/bảo vệ; nối đất một đầu thứ cấp theo hồ sơ.",
+     "sheet": "do_luong"
+    },
+    {
+     "symbol": "led_wire",
+     "name": "LED — đấu A/K",
+     "diagram": "noi_day",
+     "part": "dung_cu",
+     "standard": "IEC 60617",
+     "note": "Cực dương anode A qua điện trở hạn dòng từ nguồn dương, cực âm cathode K về nguồn âm/đất.",
+     "sheet": "chieu_sang"
+    },
+    {
+     "symbol": "qs_sld",
+     "name": "Dao cách ly — một nét",
+     "diagram": "don_tuyen",
+     "part": "dung_cu",
+     "standard": "IEC 60617",
+     "note": "Ô vuông hai đường chéo song song, phân biệt với aptomat một đường chéo trên sơ đồ đơn tuyến.",
+     "sheet": "bao_ve"
+    },
+    {
+     "symbol": "vfd_sld",
+     "name": "Biến tần — một nét",
+     "diagram": "don_tuyen",
+     "part": "dung_cu",
+     "standard": "IEC 60617",
+     "note": "Hộp biến tần trên đường cấp cho động cơ; ghi công suất kW và yêu cầu lọc sóng hài/EMC theo hồ sơ hãng.",
+     "sheet": "dong_luc"
+    },
+    {
+     "symbol": "acb",
+     "name": "Aptomat khối khí ACB",
+     "diagram": "nguyen_li",
+     "part": "dung_cu",
+     "standard": "IEC 60947-2",
+     "note": "Ba cực với buồng dập hồ quang trên mỗi tiếp điểm và liên kết cơ khí; dùng cho dòng lớn ở tủ phân phối chính.",
+     "sheet": "bao_ve"
+    },
+    {
+     "symbol": "timer_coil",
+     "name": "Cuộn hút rơ-le thời gian",
+     "diagram": "nguyen_li",
+     "part": "dung_cu",
+     "standard": "IEC 60617",
+     "note": "Hình chữ nhật cuộn hút với vòng cung mũi tên phía trên là ký hiệu tác động theo thời gian; điện áp cuộn theo ghi trên thân.",
+     "sheet": "do_luong"
+    },
+    {
+     "symbol": "contact_no",
+     "name": "Tiếp điểm thường mở 13–14",
+     "diagram": "nguyen_li",
+     "part": "dung_cu",
+     "standard": "IEC 60617",
+     "note": "Cặp tiếp điểm phụ NO của contactor/rơ-le: đánh số 13–14, đóng khi cuộn hút được cấp điện.",
+     "sheet": "bao_ve"
+    },
+    {
+     "symbol": "contact_nc",
+     "name": "Tiếp điểm thường đóng 21–22",
+     "diagram": "nguyen_li",
+     "part": "dung_cu",
+     "standard": "IEC 60617",
+     "note": "Cặp tiếp điểm phụ NC: đánh số 21–22, thông mạch ở trạng thái thường và hở ra khi cuộn hút được cấp điện.",
+     "sheet": "bao_ve"
+    },
+    {
+     "symbol": "vfd_schem",
+     "name": "Biến tần VFD",
+     "diagram": "nguyen_li",
+     "part": "dung_cu",
+     "standard": "IEC 60617",
+     "note": "Hộp biến tần với sóng hình sin bên trong; đầu vào L1/L2/L3, đầu ra U/V/W cấp cho động cơ.",
+     "sheet": "dong_luc"
+    },
+    {
+     "symbol": "pv_panel",
+     "name": "Tấm pin quang điện",
+     "diagram": "nguyen_li",
+     "part": "dung_cu",
+     "standard": "IEC 60617",
+     "note": "Hình chữ nhật chia ô là tấm pin; mũi tên hướng vào là bức xạ mặt trời; ghi công suất đỉnh kWp trên hồ sơ.",
+     "sheet": "dong_luc"
+    },
+    {
+     "symbol": "dc_source",
+     "name": "Nguồn một chiều (pin/ắc quy)",
+     "diagram": "nguyen_li",
+     "part": "dung_cu",
+     "standard": "IEC 60617",
+     "note": "Bản cực dài là dương, bản ngắn là âm; bộ pin gồm nhiều cặp bản cực nối tiếp.",
+     "sheet": "dong_luc"
+    },
+    {
+     "symbol": "acb_wire",
+     "name": "ACB — đấu 1/2, 3/4, 5/6",
+     "diagram": "noi_day",
+     "part": "dung_cu",
+     "standard": "IEC 60947-2",
+     "note": "Đánh số cực vào 1/3/5 và ra 2/4/6; siết đầu cập đúng lực và kiểm tra chiều đấu theo chỉ dẫn hãng.",
+     "sheet": "bao_ve"
+    },
+    {
+     "symbol": "vfd_wire",
+     "name": "Biến tần — L1/L2/L3 vào, U/V/W ra",
+     "diagram": "noi_day",
+     "part": "dung_cu",
+     "standard": "IEC 60617",
+     "note": "Ba pha nguồn vào L1–L3, ba pha ra động cơ U–V–W; tuyệt đối không đảo thứ tự hai bên này.",
+     "sheet": "dong_luc"
+    },
+    {
+     "symbol": "plc_wire",
+     "name": "PLC — đầu vào I và đầu ra O",
+     "diagram": "noi_day",
+     "part": "dung_cu",
+     "standard": "IEC 61131-3",
+     "note": "Cực I0/I1 nhận tín hiệu vào, O0/O1 đưa ra tải; sơ đồ chân và điện áp I/O theo đúng catalogue của hãng.",
+     "sheet": "do_luong"
+    },
+    {
+     "symbol": "acb_sld",
+     "name": "ACB — một nét",
+     "diagram": "don_tuyen",
+     "part": "dung_cu",
+     "standard": "IEC 60947-2",
+     "note": "Ô vuông đường chéo với buồng dập hồ quang; ghi dòng định mức và khả năng cắt kA trên sơ đồ.",
+     "sheet": "bao_ve"
+    },
+    {
+     "symbol": "pv_sld",
+     "name": "Hệ pin quang điện — một nét",
+     "diagram": "don_tuyen",
+     "part": "dung_cu",
+     "standard": "IEC 60617",
+     "note": "Hộp tấm pin trên đường một chiều về tủ điện; ghi tổng kWp và điện áp chuỗi.",
+     "sheet": "dong_luc"
+    },
+    {
+     "symbol": "battery_sld",
+     "name": "Ắc quy — một nét",
+     "diagram": "don_tuyen",
+     "part": "dung_cu",
+     "standard": "IEC 60617",
+     "note": "Hai bản cực so le; ghi dung lượng Ah và điện áp hệ thống trên sơ đồ.",
+     "sheet": "dong_luc"
+    },
+    {
+     "symbol": "plan_chandelier",
+     "name": "Đèn chùm phòng khách dự kiến",
+     "diagram": "noi_day",
+     "part": "dung_cu",
+     "standard": "TCVN 7922:2008",
+     "note": "Vòng tròn tâm với vòng hạt xung quanh; nhà thầu kéo chờ nguồn, đèn do khách hàng lắp. Đối chiếu TCVN 7922:2008 (IEC 60617:2002); chưa gắn mã số ký hiệu trong tiêu chuẩn. Chuyển từ tab Mặt bằng sang Nối dây: hình thể hiện thiết bị đặt tại chỗ trên bản vẽ.",
+     "sheet": "chieu_sang"
+    },
+    {
+     "symbol": "plan_pendant",
+     "name": "Đèn treo bàn ăn dự kiến",
+     "diagram": "noi_day",
+     "part": "dung_cu",
+     "standard": "TCVN 7922:2008",
+     "note": "Hai vòng tròn đồng tâm; nhà thầu kéo chờ nguồn, đèn do khách hàng lắp. Đối chiếu TCVN 7922:2008 (IEC 60617:2002); chưa gắn mã số ký hiệu trong tiêu chuẩn. Chuyển từ tab Mặt bằng sang Nối dây: hình thể hiện thiết bị đặt tại chỗ trên bản vẽ.",
+     "sheet": "chieu_sang"
+    },
+    {
+     "symbol": "plan_led_strip",
+     "name": "Đèn LED khối 0,6 m",
+     "diagram": "noi_day",
+     "part": "dung_cu",
+     "standard": "TCVN 7922:2008",
+     "note": "Thanh dài thể hiện đèn LED thẳng 0,6 m; công suất và điện áp tra bảng thiết bị. Đối chiếu TCVN 7922:2008 (IEC 60617:2002); chưa gắn mã số ký hiệu trong tiêu chuẩn. Chuyển từ tab Mặt bằng sang Nối dây: hình thể hiện thiết bị đặt tại chỗ trên bản vẽ.",
+     "sheet": "chieu_sang"
+    },
+    {
+     "symbol": "plan_downlight",
+     "name": "Đèn downlight âm trần LED 12 W",
+     "diagram": "noi_day",
+     "part": "dung_cu",
+     "standard": "TCVN 7922:2008",
+     "note": "Ô vuông khung với vòng tròn tâm và dấu góc trần; vị trí chính xác đối chiếu bản vẽ trần. Đối chiếu TCVN 7922:2008 (IEC 60617:2002); chưa gắn mã số ký hiệu trong tiêu chuẩn. Chuyển từ tab Mặt bằng sang Nối dây: hình thể hiện thiết bị đặt tại chỗ trên bản vẽ.",
+     "sheet": "chieu_sang"
+    },
+    {
+     "symbol": "plan_ceiling_led",
+     "name": "Đèn ốp trần D200 LED 12 W",
+     "diagram": "noi_day",
+     "part": "dung_cu",
+     "standard": "TCVN 7922:2008",
+     "note": "Khung bo góc với vòng tròn chữ thập; đường kính 200 mm. Đối chiếu TCVN 7922:2008 (IEC 60617:2002); chưa gắn mã số ký hiệu trong tiêu chuẩn. Chuyển từ tab Mặt bằng sang Nối dây: hình thể hiện thiết bị đặt tại chỗ trên bản vẽ.",
+     "sheet": "chieu_sang"
+    },
+    {
+     "symbol": "plan_ceiling_led_wheel",
+     "name": "Đèn ốp trần D200 LED 24 W",
+     "diagram": "noi_day",
+     "part": "dung_cu",
+     "standard": "TCVN 7922:2008",
+     "note": "Vòng tròn với nan hoa và tâm đặc; đường kính 200 mm. Đối chiếu TCVN 7922:2008 (IEC 60617:2002); chưa gắn mã số ký hiệu trong tiêu chuẩn. Chuyển từ tab Mặt bằng sang Nối dây: hình thể hiện thiết bị đặt tại chỗ trên bản vẽ.",
+     "sheet": "chieu_sang"
+    },
+    {
+     "symbol": "plan_mirror_light",
+     "name": "Đèn gương lavabo",
+     "diagram": "noi_day",
+     "part": "dung_cu",
+     "standard": "TCVN 7922:2008",
+     "note": "Thanh ngang trên gương với hai chân bắt tường; công tắc/ổ cắm gần lavabo phải đặt ngoài vùng nước theo hồ sơ. Đối chiếu TCVN 7922:2008 (IEC 60617:2002); chưa gắn mã số ký hiệu trong tiêu chuẩn. Chuyển từ tab Mặt bằng sang Nối dây: hình thể hiện thiết bị đặt tại chỗ trên bản vẽ.",
+     "sheet": "chieu_sang"
+    },
+    {
+     "symbol": "plan_spotlight",
+     "name": "Đèn spotlight chiếu gương",
+     "diagram": "noi_day",
+     "part": "dung_cu",
+     "standard": "TCVN 7922:2008",
+     "note": "Vòng tròn tâm với bốn vạch hướng ra bốn phía. Đối chiếu TCVN 7922:2008 (IEC 60617:2002); chưa gắn mã số ký hiệu trong tiêu chuẩn. Chuyển từ tab Mặt bằng sang Nối dây: hình thể hiện thiết bị đặt tại chỗ trên bản vẽ.",
+     "sheet": "chieu_sang"
+    },
+    {
+     "symbol": "plan_floodlight",
+     "name": "Đèn pha chống nước LED 20 W",
+     "diagram": "noi_day",
+     "part": "dung_cu",
+     "standard": "TCVN 7922:2008",
+     "note": "Hình chữ nhật với đáy hình thang; dùng cho mặt tiền/sân ngoài trời. Đối chiếu TCVN 7922:2008 (IEC 60617:2002); chưa gắn mã số ký hiệu trong tiêu chuẩn. Chuyển từ tab Mặt bằng sang Nối dây: hình thể hiện thiết bị đặt tại chỗ trên bản vẽ.",
+     "sheet": "chieu_sang"
+    },
+    {
+     "symbol": "plan_switch_single",
+     "name": "Công tắc đơn lắp âm tường",
+     "diagram": "noi_day",
+     "part": "dung_cu",
+     "standard": "TCVN 7922:2008",
+     "note": "Một vạch = một phím công tắc; đặt trên dây pha L tại vị trí thao tác cạnh cửa. Đối chiếu TCVN 7922:2008 (IEC 60617:2002); chưa gắn mã số ký hiệu trong tiêu chuẩn. Chuyển từ tab Mặt bằng sang Nối dây: hình thể hiện thiết bị đặt tại chỗ trên bản vẽ.",
+     "sheet": "chieu_sang"
+    },
+    {
+     "symbol": "plan_switch_double",
+     "name": "Công tắc đôi lắp âm tường",
+     "diagram": "noi_day",
+     "part": "dung_cu",
+     "standard": "TCVN 7922:2008",
+     "note": "Hai vạch = hai phím công tắc trên cùng một đế âm tường. Đối chiếu TCVN 7922:2008 (IEC 60617:2002); chưa gắn mã số ký hiệu trong tiêu chuẩn. Chuyển từ tab Mặt bằng sang Nối dây: hình thể hiện thiết bị đặt tại chỗ trên bản vẽ.",
+     "sheet": "chieu_sang"
+    },
+    {
+     "symbol": "plan_switch_triple",
+     "name": "Công tắc ba lắp âm tường",
+     "diagram": "noi_day",
+     "part": "dung_cu",
+     "standard": "TCVN 7922:2008",
+     "note": "Ba vạch = ba phím công tắc trên cùng một đế âm tường. Đối chiếu TCVN 7922:2008 (IEC 60617:2002); chưa gắn mã số ký hiệu trong tiêu chuẩn. Chuyển từ tab Mặt bằng sang Nối dây: hình thể hiện thiết bị đặt tại chỗ trên bản vẽ.",
+     "sheet": "chieu_sang"
+    },
+    {
+     "symbol": "plan_socket_double",
+     "name": "Ổ cắm đôi có tiếp địa lắp âm tường",
+     "diagram": "noi_day",
+     "part": "dung_cu",
+     "standard": "TCVN 7922:2008",
+     "note": "Hai vòng tròn trên đường trục; cực tiếp địa nối PE, không nối lẫn N–PE sau RCD. Đối chiếu TCVN 7922:2008 (IEC 60617:2002); chưa gắn mã số ký hiệu trong tiêu chuẩn. Chuyển từ tab Mặt bằng sang Nối dây: hình thể hiện thiết bị đặt tại chỗ trên bản vẽ.",
+     "sheet": "chieu_sang"
+    },
+    {
+     "symbol": "plan_socket_single",
+     "name": "Ổ cắm đơn có tiếp địa lắp âm tường (nắp che chống nước)",
+     "diagram": "noi_day",
+     "part": "dung_cu",
+     "standard": "TCVN 7922:2008",
+     "note": "Bán nguyệt đặc nửa trên; dùng ở khu vực ẩm ướt cùng RCBO 30 mA. Đối chiếu TCVN 7922:2008 (IEC 60617:2002); chưa gắn mã số ký hiệu trong tiêu chuẩn. Chuyển từ tab Mặt bằng sang Nối dây: hình thể hiện thiết bị đặt tại chỗ trên bản vẽ.",
+     "sheet": "chieu_sang"
+    },
+    {
+     "symbol": "plan_exhaust_fan",
+     "name": "Quạt hút âm trần loại nối ống gió",
+     "diagram": "noi_day",
+     "part": "dung_cu",
+     "standard": "TCVN 7922:2008",
+     "note": "Ô vuông với bốn cánh quạt; lưu lượng và đường ống gió tra bảng thiết bị. Đối chiếu TCVN 7922:2008 (IEC 60617:2002); chưa gắn mã số ký hiệu trong tiêu chuẩn. Chuyển từ tab Mặt bằng sang Nối dây: hình thể hiện thiết bị đặt tại chỗ trên bản vẽ.",
+     "sheet": "chieu_sang"
+    },
+    {
+     "symbol": "plan_exhaust_louver",
+     "name": "Miệng gió thải 400×150 + lưới chắn côn trùng",
+     "diagram": "noi_day",
+     "part": "dung_cu",
+     "standard": "TCVN 7922:2008",
+     "note": "Chữ nhật ngang với các nan chắn; kích thước ghi trực tiếp trên ký hiệu. Đối chiếu TCVN 7922:2008 (IEC 60617:2002); chưa gắn mã số ký hiệu trong tiêu chuẩn. Chuyển từ tab Mặt bằng sang Nối dây: hình thể hiện thiết bị đặt tại chỗ trên bản vẽ.",
+     "sheet": "chieu_sang"
+    },
+    {
+     "symbol": "plan_junction_box",
+     "name": "Hộp nối chờ (box chờ)",
+     "diagram": "noi_day",
+     "part": "dung_cu",
+     "standard": "TCVN 7922:2008",
+     "note": "Hộp chữ J chờ đấu nối thiết bị do khách hàng lắp sau. Đối chiếu TCVN 7922:2008 (IEC 60617:2002); chưa gắn mã số ký hiệu trong tiêu chuẩn. Chuyển từ tab Mặt bằng sang Nối dây: hình thể hiện thiết bị đặt tại chỗ trên bản vẽ.",
+     "sheet": "day_dan"
+    },
+    {
+     "symbol": "plan_ceiling_lamp",
+     "name": "Đèn trần chiếu sáng chung",
+     "diagram": "noi_day",
+     "part": "dung_cu",
+     "standard": "TCVN 7922:2008",
+     "note": "Vòng tròn chữ thập; công suất và loại đèn tra bảng thiết bị của hồ sơ. Đối chiếu TCVN 7922:2008 (IEC 60617:2002); chưa gắn mã số ký hiệu trong tiêu chuẩn. Chuyển từ tab Mặt bằng sang Nối dây: hình thể hiện thiết bị đặt tại chỗ trên bản vẽ.",
+     "sheet": "chieu_sang"
+    },
+    {
+     "symbol": "plan_fluorescent",
+     "name": "Đèn tuýp huỳnh quang/LED thanh",
+     "diagram": "noi_day",
+     "part": "dung_cu",
+     "standard": "TCVN 7922:2008",
+     "note": "Thanh dài với hai nắp đầu; chiều dài trên bản vẽ tương ứng chiều dài thật của đèn. Đối chiếu TCVN 7922:2008 (IEC 60617:2002); chưa gắn mã số ký hiệu trong tiêu chuẩn. Chuyển từ tab Mặt bằng sang Nối dây: hình thể hiện thiết bị đặt tại chỗ trên bản vẽ.",
+     "sheet": "chieu_sang"
+    },
+    {
+     "symbol": "plan_ac_split",
+     "name": "Điều hòa treo tường (mặt bằng)",
+     "diagram": "noi_day",
+     "part": "dung_cu",
+     "standard": "TCVN 7922:2008",
+     "note": "Chữ nhật dàn lạnh với các khe gió; vị trí thoát nước ngưng đối chiếu bản vẽ cấp thoát nước. Đối chiếu TCVN 7922:2008 (IEC 60617:2002); chưa gắn mã số ký hiệu trong tiêu chuẩn. Chuyển từ tab Mặt bằng sang Nối dây: hình thể hiện thiết bị đặt tại chỗ trên bản vẽ.",
+     "sheet": "dong_luc"
+    },
+    {
+     "symbol": "plan_fan_ceiling",
+     "name": "Quạt trần",
+     "diagram": "noi_day",
+     "part": "dung_cu",
+     "standard": "TCVN 7922:2008",
+     "note": "Vòng tròn với ba cánh quạt nhìn từ trên; hộp số/chiết áp nối tiếp dây L. Đối chiếu TCVN 7922:2008 (IEC 60617:2002); chưa gắn mã số ký hiệu trong tiêu chuẩn. Chuyển từ tab Mặt bằng sang Nối dây: hình thể hiện thiết bị đặt tại chỗ trên bản vẽ.",
+     "sheet": "chieu_sang"
+    },
+    {
+     "symbol": "button_nc",
+     "name": "Nút bấm thường đóng (NC)",
+     "diagram": "nguyen_li",
+     "part": "dung_cu",
+     "standard": "IEC 60617",
+     "note": "Thông mạch ở trạng thái thường, hở mạch khi nhấn; dùng cho nút dừng và dừng khẩn cấp trong mạch điều khiển.",
+     "sheet": "do_luong"
+    },
+    {
+     "symbol": "wall_lamp",
+     "name": "Đèn tường",
+     "diagram": "nguyen_li",
+     "part": "dung_cu",
+     "standard": "IEC 60617",
+     "note": "Vòng tròn bóng đèn gắn trên đường tường (nét đậm bên trái); chức năng chiếu sáng giống đèn trần nhưng vị trí gắn tường.",
+     "sheet": "chieu_sang"
+    },
+    {
+     "symbol": "relay_wire",
+     "name": "Rơ-le trung gian KA — 13/14, 21/22, A1/A2",
+     "diagram": "noi_day",
+     "part": "dung_cu",
+     "standard": "IEC 60947",
+     "note": "Tiếp điểm đổi trạng thái 13–14 (NO) và 21–22 (NC); cuộn A1–A2 cấp đúng điện áp ghi trên thân rơ-le.",
+     "sheet": "do_luong"
+    },
+    {
+     "symbol": "prox_wire",
+     "name": "Cảm biến tiệm cận — +U/0V/OUT",
+     "diagram": "noi_day",
+     "part": "dung_cu",
+     "standard": "IEC 60617",
+     "note": "Ba dây: +U cấp nguồn, 0V về âm nguồn, OUT đưa tín hiệu tới PLC/rơ-le; sơ đồ chân theo catalogue của hãng.",
+     "sheet": "do_luong"
+    },
+    {
+     "symbol": "msb_sld",
+     "name": "Tủ điện tổng — một nét",
+     "diagram": "don_tuyen",
+     "part": "dung_cu",
+     "standard": "IEC 60617",
+     "note": "Thanh cái chính nằm ngang trong tủ với các aptomat nhánh đi xuống; ghi dòng định mức và khả năng cắt của từng nhánh.",
+     "sheet": "tu_dien"
+    },
+    {
+     "symbol": "ground",
+     "name": "Nối đất — một nét",
+     "diagram": "don_tuyen",
+     "part": "dung_cu",
+     "standard": "IEC 60617",
+     "note": "Ký hiệu nối đất cuối tuyến trên sơ đồ đơn tuyến; ba vạch giảm dần, điện trở nối đất tra hồ sơ đo kiểm.",
+     "sheet": "tu_dien"
     }
    ],
    "bai_tap": [
@@ -7870,6 +8424,33 @@ window.__DIEN_DATA__ = {
      "sheet": "chieu_sang",
      "standard": "IEC 60617",
      "note": "Đóng cắt một cực. Trong mạch chiếu sáng luôn đặt công tắc trên dây pha L."
+    },
+    {
+     "symbol": "diode_schem",
+     "name": "Diode",
+     "diagram": "nguyen_li",
+     "part": "dung_cu",
+     "standard": "IEC 60617",
+     "note": "Tam giác là anode, vạch ngang là cathode; dòng chỉ đi theo chiều từ anode sang cathode.",
+     "sheet": "mau_mach"
+    },
+    {
+     "symbol": "transistor_npn",
+     "name": "Transistor NPN",
+     "diagram": "nguyen_li",
+     "part": "dung_cu",
+     "standard": "IEC 60617",
+     "note": "Vạch đứng là base, hai đường chéo là collector và emitter; mũi tên trên emitter chỉ chiều dòng của NPN khi phân cực thuận.",
+     "sheet": "mau_mach"
+    },
+    {
+     "symbol": "led",
+     "name": "LED (diode phát quang)",
+     "diagram": "nguyen_li",
+     "part": "dung_cu",
+     "standard": "IEC 60617",
+     "note": "Diode kèm hai mũi tên hướng ra ngoài; phải mắc nối tiếp điện trở hạn dòng.",
+     "sheet": "mau_mach"
     }
    ],
    "bai_tap": [
@@ -8147,6 +8728,96 @@ window.__DIEN_DATA__ = {
      "sheet": "day_dan",
      "standard": "IEC 60445",
      "note": "Một nét xanh lá–vàng trong sơ đồ đơn tuyến; luôn đi kèm đường nguồn."
+    },
+    {
+     "symbol": "plan_ceiling_lamp",
+     "name": "Đèn trần chiếu sáng chung",
+     "diagram": "noi_day",
+     "part": "dung_cu",
+     "standard": "TCVN 7922:2008",
+     "note": "Vòng tròn chữ thập; công suất và loại đèn tra bảng thiết bị của hồ sơ. Đối chiếu TCVN 7922:2008 (IEC 60617:2002); chưa gắn mã số ký hiệu trong tiêu chuẩn. Chuyển từ tab Mặt bằng sang Nối dây: hình thể hiện thiết bị đặt tại chỗ trên bản vẽ.",
+     "sheet": "chieu_sang"
+    },
+    {
+     "symbol": "plan_downlight",
+     "name": "Đèn downlight âm trần LED 12 W",
+     "diagram": "noi_day",
+     "part": "dung_cu",
+     "standard": "TCVN 7922:2008",
+     "note": "Ô vuông khung với vòng tròn tâm và dấu góc trần; vị trí chính xác đối chiếu bản vẽ trần. Đối chiếu TCVN 7922:2008 (IEC 60617:2002); chưa gắn mã số ký hiệu trong tiêu chuẩn. Chuyển từ tab Mặt bằng sang Nối dây: hình thể hiện thiết bị đặt tại chỗ trên bản vẽ.",
+     "sheet": "chieu_sang"
+    },
+    {
+     "symbol": "plan_led_strip",
+     "name": "Đèn LED khối 0,6 m",
+     "diagram": "noi_day",
+     "part": "dung_cu",
+     "standard": "TCVN 7922:2008",
+     "note": "Thanh dài thể hiện đèn LED thẳng 0,6 m; công suất và điện áp tra bảng thiết bị. Đối chiếu TCVN 7922:2008 (IEC 60617:2002); chưa gắn mã số ký hiệu trong tiêu chuẩn. Chuyển từ tab Mặt bằng sang Nối dây: hình thể hiện thiết bị đặt tại chỗ trên bản vẽ.",
+     "sheet": "chieu_sang"
+    },
+    {
+     "symbol": "plan_switch_single",
+     "name": "Công tắc đơn lắp âm tường",
+     "diagram": "noi_day",
+     "part": "dung_cu",
+     "standard": "TCVN 7922:2008",
+     "note": "Một vạch = một phím công tắc; đặt trên dây pha L tại vị trí thao tác cạnh cửa. Đối chiếu TCVN 7922:2008 (IEC 60617:2002); chưa gắn mã số ký hiệu trong tiêu chuẩn. Chuyển từ tab Mặt bằng sang Nối dây: hình thể hiện thiết bị đặt tại chỗ trên bản vẽ.",
+     "sheet": "chieu_sang"
+    },
+    {
+     "symbol": "plan_switch_double",
+     "name": "Công tắc đôi lắp âm tường",
+     "diagram": "noi_day",
+     "part": "dung_cu",
+     "standard": "TCVN 7922:2008",
+     "note": "Hai vạch = hai phím công tắc trên cùng một đế âm tường. Đối chiếu TCVN 7922:2008 (IEC 60617:2002); chưa gắn mã số ký hiệu trong tiêu chuẩn. Chuyển từ tab Mặt bằng sang Nối dây: hình thể hiện thiết bị đặt tại chỗ trên bản vẽ.",
+     "sheet": "chieu_sang"
+    },
+    {
+     "symbol": "plan_socket_single",
+     "name": "Ổ cắm đơn có tiếp địa lắp âm tường (nắp che chống nước)",
+     "diagram": "noi_day",
+     "part": "dung_cu",
+     "standard": "TCVN 7922:2008",
+     "note": "Bán nguyệt đặc nửa trên; dùng ở khu vực ẩm ướt cùng RCBO 30 mA. Đối chiếu TCVN 7922:2008 (IEC 60617:2002); chưa gắn mã số ký hiệu trong tiêu chuẩn. Chuyển từ tab Mặt bằng sang Nối dây: hình thể hiện thiết bị đặt tại chỗ trên bản vẽ.",
+     "sheet": "chieu_sang"
+    },
+    {
+     "symbol": "plan_socket_double",
+     "name": "Ổ cắm đôi có tiếp địa lắp âm tường",
+     "diagram": "noi_day",
+     "part": "dung_cu",
+     "standard": "TCVN 7922:2008",
+     "note": "Hai vòng tròn trên đường trục; cực tiếp địa nối PE, không nối lẫn N–PE sau RCD. Đối chiếu TCVN 7922:2008 (IEC 60617:2002); chưa gắn mã số ký hiệu trong tiêu chuẩn. Chuyển từ tab Mặt bằng sang Nối dây: hình thể hiện thiết bị đặt tại chỗ trên bản vẽ.",
+     "sheet": "chieu_sang"
+    },
+    {
+     "symbol": "plan_junction_box",
+     "name": "Hộp nối chờ (box chờ)",
+     "diagram": "noi_day",
+     "part": "dung_cu",
+     "standard": "TCVN 7922:2008",
+     "note": "Hộp chữ J chờ đấu nối thiết bị do khách hàng lắp sau. Đối chiếu TCVN 7922:2008 (IEC 60617:2002); chưa gắn mã số ký hiệu trong tiêu chuẩn. Chuyển từ tab Mặt bằng sang Nối dây: hình thể hiện thiết bị đặt tại chỗ trên bản vẽ.",
+     "sheet": "day_dan"
+    },
+    {
+     "symbol": "plan_exhaust_fan",
+     "name": "Quạt hút âm trần loại nối ống gió",
+     "diagram": "noi_day",
+     "part": "dung_cu",
+     "standard": "TCVN 7922:2008",
+     "note": "Ô vuông với bốn cánh quạt; lưu lượng và đường ống gió tra bảng thiết bị. Đối chiếu TCVN 7922:2008 (IEC 60617:2002); chưa gắn mã số ký hiệu trong tiêu chuẩn. Chuyển từ tab Mặt bằng sang Nối dây: hình thể hiện thiết bị đặt tại chỗ trên bản vẽ.",
+     "sheet": "chieu_sang"
+    },
+    {
+     "symbol": "plan_fan_ceiling",
+     "name": "Quạt trần",
+     "diagram": "noi_day",
+     "part": "dung_cu",
+     "standard": "TCVN 7922:2008",
+     "note": "Vòng tròn với ba cánh quạt nhìn từ trên; hộp số/chiết áp nối tiếp dây L. Đối chiếu TCVN 7922:2008 (IEC 60617:2002); chưa gắn mã số ký hiệu trong tiêu chuẩn. Chuyển từ tab Mặt bằng sang Nối dây: hình thể hiện thiết bị đặt tại chỗ trên bản vẽ.",
+     "sheet": "chieu_sang"
     }
    ],
    "bai_tap": [
@@ -19502,17 +20173,33 @@ window.__DIEN_DATA__ = {
 (() => {
   "use strict";
 
+  /* v237 — Phong cach net ve ky thuat CAD/giao trinh Ve dien: moi net den tuyet doi,
+     do day dong nhat 1.6 (net phu 1.0, net dut 1.2), dau net vuong, noi goc nhon;
+     chu Arial deu khong dam. Thuoc tinh dat thang trong SVG do bo sinh phat ra,
+     khong phu thuoc CSS mau/net nhu truoc. Lop mau day dan (c-l/c-n/c-pe/c-ye)
+     khong con dung mau: phan biet bang chu L/N/PE va net dut cho PEN/PE. */
+  const INK = "#000000";
+  const shapeAttrs = (c = "s") => {
+    const tokens = String(c).split(/\s+/).filter(Boolean);
+    if (tokens.includes("fill")) return ` fill="${INK}" stroke="none"`;
+    const isDash = tokens.includes("dash") || tokens.includes("c-ye");
+    const width = isDash ? "1.2" : tokens.includes("thin") ? "1" : null;
+    return (width ? ` stroke-width="${width}"` : "") + (isDash ? ' stroke-dasharray="6 3"' : "");
+  };
   const S = (body, extra = "") =>
-    `<svg viewBox="0 0 100 76" class="sym-svg ${extra}" aria-hidden="true">${body}</svg>`;
-  const P = (d, c = "s") => `<path d="${d}" class="${c}"/>`;
+    `<svg viewBox="0 0 100 76" class="sym-svg ${extra}" aria-hidden="true"><g fill="none" stroke="${INK}" stroke-width="1.6" stroke-linecap="square" stroke-linejoin="miter">${body}</g></svg>`;
+  const P = (d, c = "s") => `<path d="${d}"${shapeAttrs(c)}/>`;
   const L = (x1, y1, x2, y2, c = "s") =>
-    `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" class="${c}"/>`;
-  const C = (x, y, r, c = "s") => `<circle cx="${x}" cy="${y}" r="${r}" class="${c}"/>`;
+    `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"${shapeAttrs(c)}/>`;
+  const C = (x, y, r, c = "s") => `<circle cx="${x}" cy="${y}" r="${r}"${shapeAttrs(c)}/>`;
   const R = (x, y, w, h, c = "s", rx = 0) =>
-    `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" class="${c}"/>`;
-  const T = (x, y, t, c = "t") =>
-    `<text x="${x}" y="${y}" class="${c}" text-anchor="middle">${t}</text>`;
-  const D = (x, y, c = "fill") => `<circle cx="${x}" cy="${y}" r="2.5" class="${c}"/>`;
+    `<rect x="${x}" y="${y}" width="${w}" height="${h}"${rx ? ` rx="${rx}"` : ""}${shapeAttrs(c)}/>`;
+  const T = (x, y, t, c = "t") => {
+    const tokens = String(c).split(/\s+/);
+    const size = tokens.includes("tag") ? 13 : tokens.includes("small") ? 7 : tokens.includes("tiny") ? 5.5 : 9;
+    return `<text x="${x}" y="${y}" font-family="Arial, Helvetica, sans-serif" font-size="${size}" fill="${INK}" text-anchor="middle" dominant-baseline="central">${t}</text>`;
+  };
+  const D = (x, y) => `<circle cx="${x}" cy="${y}" r="2.2" fill="${INK}" stroke="none"/>`;
   const A = (cx, cy, r, a1, a2, c = "s") => {
     const p = (a) => [cx + r * Math.cos((a * Math.PI) / 180), cy + r * Math.sin((a * Math.PI) / 180)];
     const [x1, y1] = p(a1);
@@ -19545,9 +20232,8 @@ window.__DIEN_DATA__ = {
     ),
     cond_pe: S(
       L(10, 40, 90, 40, "s c-pe") +
-        L(10, 40, 90, 40, "s c-ye") +
-        D(10, 40, "fill c-pe") +
-        D(90, 40, "fill c-pe") +
+        D(10, 40) +
+        D(90, 40) +
         R(40, 12, 20, 14, "s c-pe") +
         T(50, 19, "PE", "t tag")
     ),
@@ -19760,6 +20446,138 @@ window.__DIEN_DATA__ = {
         L(46, 54, 54, 54, "s")
     ),
 
+    /* v234 — Bo sung thiet bi con thieu theo doi chieu IEC 60617 / bang doi chieu cua skill ve-va-doc-mach-dien. */
+    disconnector: S(
+      L(50, 4, 50, 20, "s") +
+        D(50, 20) +
+        P("M50 20 L70 44", "s bold") +
+        L(64, 38, 74, 48, "s thin") +
+        D(50, 52) +
+        L(50, 52, 50, 70, "s")
+    ),
+    timer_contact: S(
+      L(12, 40, 34, 40, "s") +
+        D(34, 40) +
+        P("M34 40 L58 30", "s") +
+        D(66, 40) +
+        L(66, 40, 88, 40, "s") +
+        A(50, 34, 14, 180, 360, "s thin") +
+        P("M64 34 l-7 -1 l2 6", "s thin")
+    ),
+    limit_switch: S(
+      L(50, 4, 50, 20, "s") +
+        D(50, 20) +
+        P("M50 20 L61 36", "s") +
+        D(50, 40) +
+        L(50, 40, 50, 70, "s") +
+        L(44, 26, 60, 18, "s thin") +
+        C(64, 16, 5, "s thin")
+    ),
+    proximity_sensor: S(
+      R(32, 22, 30, 32, "s") +
+        R(40, 28, 14, 20, "s thin") +
+        P("M66 30 q7 4 0 7 M66 40 q7 4 0 7", "s thin") +
+        L(42, 54, 42, 70, "s") +
+        L(54, 54, 54, 70, "s") +
+        D(42, 54) +
+        D(54, 54)
+    ),
+    solenoid_valve: S(
+      R(38, 10, 24, 12, "s") +
+        L(50, 22, 50, 30, "s") +
+        R(16, 30, 68, 22, "s") +
+        L(39, 30, 39, 52, "s thin") +
+        L(61, 30, 61, 52, "s thin") +
+        P("M24 41 l10-5 M24 41 l10 5 M34 41 h-9", "s thin") +
+        P("M56 41 l10-5 M56 41 l10 5 M66 41 h-9", "s thin") +
+        L(28, 52, 28, 62, "s") +
+        L(50, 52, 50, 62, "s") +
+        L(72, 52, 72, 62, "s") +
+        D(28, 52) +
+        D(50, 52) +
+        D(72, 52)
+    ),
+    led: S(
+      L(50, 4, 50, 22, "s") +
+        P("M35 22 L65 22 L50 42 Z", "s") +
+        L(35, 46, 65, 46, "s") +
+        L(50, 46, 50, 70, "s") +
+        P("M57 29 l10-10 M67 19 l-7 1 M67 19 l-1 7", "s thin") +
+        P("M50 25 l10-10 M60 15 l-7 1 M60 15 l-1 7", "s thin")
+    ),
+    pump: S(
+      L(50, 4, 50, 14, "s") +
+        C(50, 32, 18, "s") +
+        P("M66 27 L66 37 L80 32 Z", "s thin") +
+        L(80, 32, 88, 32, "s") +
+        L(50, 50, 50, 70, "s")
+    ),
+    two_way_switch: S(
+      L(36, 4, 36, 22, "s") +
+        D(36, 22) +
+        L(36, 52, 36, 70, "s") +
+        D(36, 52) +
+        C(50, 38, 23, "s thin") +
+        D(64, 38) +
+        L(64, 38, 84, 38, "s") +
+        P("M64 38 L40 26", "s")
+    ),
+    wattmeter: S(
+      L(50, 6, 50, 17, "s") +
+        C(50, 36, 19, "s") +
+        T(50, 36, "W", "t tag") +
+        A(42, 28, 5, 200, 340, "s thin") +
+        L(50, 55, 50, 70, "s")
+    ),
+    ct_schem: S(
+      L(50, 2, 50, 72, "s") +
+        C(50, 30, 13, "s") +
+        C(50, 30, 6, "s thin") +
+        D(66, 24) +
+        D(66, 36) +
+        L(66, 24, 86, 24, "s") +
+        L(66, 36, 86, 36, "s") +
+        T(60, 10, "P1", "t tiny") +
+        T(60, 66, "P2", "t tiny") +
+        T(90, 22, "S1", "t tiny") +
+        T(90, 40, "S2", "t tiny")
+    ),
+    pt_schem: S(
+      L(42, 12, 42, 21, "s") +
+        L(42, 43, 42, 54, "s") +
+        L(58, 12, 58, 21, "s") +
+        L(58, 43, 58, 54, "s") +
+        C(42, 32, 11, "s") +
+        C(58, 32, 11, "s") +
+        T(42, 9, "P1", "t tiny") +
+        T(42, 62, "P2", "t tiny") +
+        T(58, 9, "S1", "t tiny") +
+        T(58, 62, "S2", "t tiny")
+    ),
+    plc: S(
+      R(24, 14, 52, 48, "s") +
+        [26, 38, 50].map((y) => D(24, y) + L(8, y, 24, y, "s")).join("") +
+        [26, 38, 50].map((y) => D(76, y) + L(76, y, 92, y, "s")).join("") +
+        T(50, 36, "PLC", "t tag") +
+        T(50, 50, "I / O", "t small")
+    ),
+
+    button_nc: S(
+      L(50, 4, 50, 12, "s") +
+        L(38, 12, 62, 12, "s") +
+        L(50, 12, 50, 20, "s") +
+        D(50, 20) +
+        L(50, 20, 50, 40, "s bold") +
+        D(50, 40) +
+        L(50, 40, 50, 70, "s")
+    ),
+    wall_lamp: S(
+      L(28, 6, 28, 66, "s bold") +
+        L(28, 30, 46, 30, "s") +
+        C(56, 38, 12, "s") +
+        P("M48 31 L64 45 M64 31 L48 45", "s thin")
+    ),
+
     /* ---------------- Sơ đồ nối dây: dụng cụ ---------------- */
     mcb_wire: box("MCB", [[22, "1"], [42, "3"]], [[22, "2"], [42, "4"]], "", "L / N"),
     rcd_wire: box("RCBO", [[22, "L"], [42, "N"]], [[22, "L"], [42, "N"]], T(50, 56, "TEST", "t tiny"), "30 mA"),
@@ -19800,6 +20618,29 @@ window.__DIEN_DATA__ = {
       [],
       P("M50 40 v10 M44 46 l6 6 6-6", "s thin")
     ),
+    disc_wire: box("QS", [[26, "1"]], [[26, "2"]], T(50, 50, "1P", "t tiny")),
+    timer_wire: box(
+      "KT",
+      [[20, "13"], [36, "14"]],
+      [],
+      R(41, 47, 18, 9, "s thin") + T(50, 63, "A1 A2", "t tiny")
+    ),
+    limit_wire: box(
+      "SQ",
+      [[26, "1"]],
+      [[26, "2"]],
+      P("M38 52 L56 44", "s thin") + C(60, 42, 4, "s thin")
+    ),
+    ct_wire: box("TI", [[20, "P1"], [44, "P2"]], [[20, "S1"], [44, "S2"]], "", "5 A"),
+    acb_wire: box("ACB", [[20, "1"], [36, "3"], [52, "5"]], [[20, "2"], [36, "4"], [52, "6"]]),
+    vfd_wire: box("VFD", [[20, "L1"], [36, "L2"], [52, "L3"]], [[20, "U"], [36, "V"], [52, "W"]], "", "kW"),
+    plc_wire: box("PLC", [[24, "I0"], [42, "I1"]], [[24, "O0"], [42, "O1"]], "", "I/O"),
+    relay_wire: box(
+      "KA",
+      [[20, "13"], [36, "14"]],
+      [[20, "21"], [36, "22"]],
+      R(41, 47, 18, 9, "s thin") + T(50, 63, "A1 A2", "t tiny")
+    ),
     ground_wire: S(
       L(50, 6, 50, 40, "s") +
         L(34, 40, 66, 40, "s") +
@@ -19815,7 +20656,7 @@ window.__DIEN_DATA__ = {
 /* ===== Ký hiệu phụ tải: sơ đồ nguyên lí + sơ đồ nối dây ===== */
 (() => {
   "use strict";
-  const { S, P, L, C, R, T, D, term } = window.__SYM;
+  const { S, P, L, C, R, T, D, A, term } = window.__SYM;
 
   const loadBox = (label, left, right, glyph = "", sub = "") =>
     S(
@@ -19842,6 +20683,11 @@ window.__DIEN_DATA__ = {
     L(53, 16, 53, 36, "s thin");
   const heaterGlyph = R(38, 18, 24, 16, "s") + P("M42 26 h6 l3-6 4 12 4-6 h5", "s thin");
   const kwhGlyph = C(50, 26, 13, "s") + T(50, 26, "kWh", "t small");
+  const ledGlyph =
+    P("M42 19 L42 33 L55 26 Z", "s thin") +
+    L(55, 19, 55, 33, "s thin") +
+    P("M57 20 l8-8 M65 12 l-6 1 M65 12 l-1 6", "s thin") +
+    P("M52 17 l8-8 M60 9 l-6 1 M60 9 l-1 6", "s thin");
   const acGlyph =
     C(50, 26, 12, "s thin") +
     C(50, 26, 2.5, "fill") +
@@ -19916,6 +20762,91 @@ window.__DIEN_DATA__ = {
     ammeter: S(L(50, 6, 50, 19, "s") + C(50, 38, 19, "s") + T(50, 38, "A", "t tag") + L(50, 57, 50, 70, "s")),
     voltmeter: S(L(50, 6, 50, 19, "s") + C(50, 38, 19, "s") + T(50, 38, "V", "t tag") + L(50, 57, 50, 70, "s")),
 
+    /* v235 — Bo sung thiet bi cong nghiep/dieu khien/dien tu con thieu, ve theo quy uoc IEC 60617 doi chieu bang tra cua skill. */
+    acb: S(
+      [24, 46, 68]
+        .map(
+          (x) =>
+            L(x, 4, x, 12, "s") +
+            R(x - 5, 12, 10, 8, "s thin") +
+            L(x, 20, x, 24, "s") +
+            D(x, 24) +
+            P(`M${x} 24 L${x + 10} 40`, "s") +
+            D(x + 10, 40) +
+            L(x + 10, 40, x + 10, 58, "s")
+        )
+        .join("") +
+        L(28, 32, 74, 32, "s dash thin") +
+        L(50, 32, 50, 58, "s dash thin") +
+        R(39, 58, 22, 12, "s thin") +
+        T(50, 67, "I>", "t small")
+    ),
+    timer_coil: S(
+      A(50, 24, 12, 180, 360, "s thin") +
+        P("M62 24 l-7 -1 l2 6", "s thin") +
+        R(36, 28, 28, 20, "s") +
+        T(50, 42, "KT", "t small") +
+        L(42, 48, 42, 62, "s") +
+        L(58, 48, 58, 62, "s") +
+        D(42, 62) +
+        D(58, 62) +
+        L(42, 62, 42, 72, "s") +
+        L(58, 62, 58, 72, "s")
+    ),
+    contact_no: S(
+      L(12, 38, 36, 38, "s") +
+        D(36, 38) +
+        P("M36 38 L58 28", "s") +
+        D(66, 38) +
+        L(66, 38, 88, 38, "s") +
+        T(30, 30, "13", "t small") +
+        T(72, 30, "14", "t small")
+    ),
+    contact_nc: S(
+      L(12, 38, 36, 38, "s") +
+        D(36, 38) +
+        L(36, 38, 66, 38, "s") +
+        D(66, 38) +
+        L(66, 38, 88, 38, "s") +
+        T(30, 30, "21", "t small") +
+        T(72, 30, "22", "t small")
+    ),
+    vfd_schem: S(
+      [36, 50, 64].map((x) => D(x, 16) + L(x, 16, x, 4, "s")).join("") +
+        [36, 50, 64].map((x) => D(x, 58) + L(x, 58, x, 72, "s")).join("") +
+        R(22, 16, 56, 42, "s") +
+        P("M36 34 q7-9 14 0 q7 9 14 0", "s thin") +
+        T(50, 52, "VFD", "t small")
+    ),
+    pv_panel: S(
+      R(22, 18, 56, 36, "s") +
+        L(36, 18, 36, 54, "s thin") +
+        L(50, 18, 50, 54, "s thin") +
+        L(64, 18, 64, 54, "s thin") +
+        P("M68 12 L84 4 M84 4 l-9 1 M84 4 l-1 9", "s thin") +
+        D(38, 54) +
+        D(62, 54) +
+        L(38, 54, 38, 70, "s") +
+        L(62, 54, 62, 70, "s")
+    ),
+    diode_schem: S(
+      L(50, 4, 50, 22, "s") +
+        P("M35 22 L65 22 L50 41 Z", "s") +
+        L(35, 45, 65, 45, "s") +
+        L(50, 45, 50, 70, "s")
+    ),
+    transistor_npn: S(
+      L(14, 38, 44, 38, "s") +
+        D(44, 38) +
+        L(44, 22, 44, 54, "s bold") +
+        P("M44 28 L60 18", "s") +
+        L(60, 18, 74, 6, "s") +
+        P("M44 48 L60 58", "s") +
+        P("M60 58 l-9 -1 l3 8", "s thin") +
+        L(60, 58, 74, 70, "s") +
+        C(50, 38, 21, "s thin")
+    ),
+
     /* ---------------- Sơ đồ nối dây: vật dụng ---------------- */
     lamp_wire: loadBox("ĐÈN", [[26, "L"], [44, "N"]], [], lampGlyph, "220 V"),
     bell_wire: loadBox("CHUÔNG", [[26, "1"], [44, "2"]], [], bellGlyph),
@@ -19931,6 +20862,95 @@ window.__DIEN_DATA__ = {
     ac_wire: loadBox("ĐIỀU HÒA", [[22, "L"], [38, "N"], [52, "PE"]], [], acGlyph),
     kwh_wire: loadBox("CÔNG TƠ", [[22, "1"], [42, "3"]], [[22, "2"], [42, "4"]], kwhGlyph),
     fluorescent_wire: loadBox("ĐÈN HQ", [[24, "L"], [40, "N"], [54, "PE"]], [], tubeGlyph),
+    led_wire: loadBox("LED", [[26, "A"], [44, "K"]], [], ledGlyph),
+    prox_wire: loadBox(
+      "CẢM BIẾN",
+      [[20, "+U"], [36, "0V"], [52, "OUT"]],
+      [],
+      R(38, 14, 24, 18, "s thin") + P("M66 19 q7 4 0 7 M66 29 q7 4 0 7", "s thin")
+    ),
+    /* v235 — Ky hieu tren mat bang theo bang ky hieu ho so thiet ke dien Viet Nam nguoi dung gui
+       (doi chieu TCVN 7922:2008 / IEC 60617:2002), khong tu gan ma so TCVN tung hinh. */
+    plan_chandelier: S(
+      C(50, 36, 7, "s") +
+        C(50, 36, 13, "s thin") +
+        [0, 45, 90, 135, 180, 225, 270, 315]
+          .map((a) => C(50 + 17 * Math.cos((a * Math.PI) / 180), 36 + 17 * Math.sin((a * Math.PI) / 180), 2.5, "s thin"))
+          .join("")
+    ),
+    plan_pendant: S(C(50, 36, 15, "s") + C(50, 36, 9, "s thin") + C(50, 36, 3, "fill")),
+    plan_led_strip: S(R(16, 32, 68, 8, "s") + L(16, 36, 84, 36, "s thin")),
+    plan_downlight: S(
+      R(28, 14, 44, 44, "s") +
+        C(50, 36, 10, "s thin") +
+        D(50, 36) +
+        P("M28 22 h8 M28 22 v8 M72 22 h-8 M72 22 v8 M28 50 h8 M28 50 v-8 M72 50 h-8 M72 50 v-8", "s thin")
+    ),
+    plan_ceiling_led: S(
+      R(28, 14, 44, 44, "s") +
+        C(50, 36, 11, "s thin") +
+        P("M43 29 L57 43 M57 29 L43 43", "s thin")
+    ),
+    plan_ceiling_led_wheel: S(
+      C(50, 36, 17, "s") +
+        [0, 60, 120, 180, 240, 300]
+          .map((a) => L(50, 36, 50 + 17 * Math.cos((a * Math.PI) / 180), 36 + 17 * Math.sin((a * Math.PI) / 180), "s thin"))
+          .join("") +
+        C(50, 36, 4, "fill")
+    ),
+    plan_mirror_light: S(R(26, 28, 48, 9, "s") + L(34, 37, 34, 44, "s") + L(66, 37, 66, 44, "s")),
+    plan_spotlight: S(
+      C(50, 36, 7, "s") +
+        D(50, 36) +
+        L(50, 18, 50, 26, "s thin") +
+        L(50, 46, 50, 54, "s thin") +
+        L(32, 36, 40, 36, "s thin") +
+        L(60, 36, 68, 36, "s thin")
+    ),
+    plan_floodlight: S(
+      R(24, 22, 52, 28, "s") +
+        L(24, 36, 76, 36, "s thin") +
+        P("M24 50 L34 62 L66 62 L76 50", "s")
+    ),
+    plan_switch_single: S(P("M42 14 L52 40", "s") + D(42, 14) + C(54, 44, 5, "s")),
+    plan_switch_double: S(P("M40 16 L48 40 M58 16 L54 40", "s") + D(40, 16) + D(58, 16) + C(50, 44, 5, "s")),
+    plan_switch_triple: S(
+      P("M34 16 L46 40 M50 14 L50 40 M66 16 L54 40", "s") + D(34, 16) + D(50, 14) + D(66, 16) + C(50, 44, 5, "s")
+    ),
+    plan_socket_double: S(
+      L(20, 36, 80, 36, "s thin") + C(36, 36, 7, "s") + C(64, 36, 7, "s") + D(36, 36) + D(64, 36)
+    ),
+    plan_socket_single: S(P("M32 44 A18 18 0 0 1 68 44 Z", "fill") + L(32, 44, 68, 44, "s")),
+    plan_exhaust_fan: S(
+      R(26, 14, 48, 48, "s") +
+        C(41, 29, 6, "s thin") +
+        C(59, 29, 6, "s thin") +
+        C(41, 47, 6, "s thin") +
+        C(59, 47, 6, "s thin") +
+        D(50, 38)
+    ),
+    plan_exhaust_louver: S(R(14, 26, 72, 24, "s") + L(14, 34, 86, 34, "s thin") + L(14, 42, 86, 42, "s thin")),
+    plan_junction_box: S(R(32, 20, 36, 36, "s") + T(50, 44, "J", "t tag")),
+    plan_ceiling_lamp: S(C(50, 36, 15, "s") + P("M40 26 L60 46 M60 26 L40 46", "s thin")),
+    plan_fluorescent: S(
+      R(14, 32, 72, 9, "s") +
+        L(14, 36, 86, 36, "s thin") +
+        L(21, 32, 21, 41, "s thin") +
+        L(79, 32, 79, 41, "s thin")
+    ),
+    plan_ac_split: S(
+      R(16, 24, 68, 26, "s") +
+        L(16, 34, 84, 34, "s thin") +
+        L(24, 42, 76, 42, "s thin") +
+        L(24, 46, 76, 46, "s thin")
+    ),
+    plan_fan_ceiling: S(
+      C(50, 36, 18, "s thin") +
+        bladeAt(50, 36, 0) +
+        bladeAt(50, 36, 120) +
+        bladeAt(50, 36, 240) +
+        C(50, 36, 3, "fill")
+    ),
   };
 
   window.DIEN_SYMBOLS = Object.assign(window.DIEN_SYMBOLS || {}, OBJ);
@@ -20013,6 +21033,18 @@ window.__DIEN_DATA__ = {
         T(82, 34, "3×", "t small")
     ),
 
+    qs_sld: box("QS", P("M39 44 L67 18", "s thin")),
+    vfd_sld: box("VFD", P("M40 28 q5-7 10 0 q5 7 10 0", "s thin"), "3~"),
+
+    msb_sld: S(
+      L(50, 4, 50, 14, "s bold") +
+        R(18, 14, 64, 48, "s") +
+        L(24, 30, 76, 30, "s bold") +
+        [32, 50, 68].map((x) => R(x - 6, 38, 12, 14, "s thin") + P(`M${x - 4} 50 L${x + 4} 40`, "s thin")).join("") +
+        L(50, 62, 50, 72, "s bold") +
+        T(82, 22, "MSB", "t small")
+    ),
+
     /* ---------------- Phụ tải ---------------- */
     motor3_sld: load("M", C(50, 34, 18, "s") + T(50, 32, "M", "t tag") + T(50, 45, "3~", "t tiny"), "kW"),
     transformer_sld: S(
@@ -20029,6 +21061,17 @@ window.__DIEN_DATA__ = {
     capacitor_sld: load("C", L(38, 30, 62, 30, "s") + L(38, 40, 62, 40, "s") + L(50, 16, 50, 30, "s") + L(50, 40, 50, 52, "s"), "kvar"),
     socket_sld: load("Ổ", P("M34 42 A16 16 0 0 1 66 42", "s") + L(34, 42, 66, 42, "s") + L(43, 35, 43, 42, "s") + L(57, 35, 57, 42, "s") + L(50, 42, 50, 52, "s thin"), "A"),
     kwh_sld: load("kWh", C(50, 34, 17, "s") + T(50, 32, "kWh", "t small"), "điện năng"),
+    acb_sld: box("ACB", R(57, 26, 6, 6, "s thin"), "kA"),
+    pv_sld: load(
+      "PV",
+      R(30, 20, 40, 26, "s") + L(50, 16, 50, 20, "s") + L(43, 20, 43, 46, "s thin") + L(57, 20, 57, 46, "s thin"),
+      "kWp"
+    ),
+    battery_sld: load(
+      "Ắc quy",
+      L(50, 16, 50, 28, "s") + L(36, 28, 64, 28, "s bold") + L(42, 38, 58, 38, "s") + L(50, 38, 50, 52, "s"),
+      "DC"
+    ),
   };
 
   window.DIEN_SYMBOLS = Object.assign(window.DIEN_SYMBOLS || {}, OBJ);
@@ -21044,8 +22087,14 @@ window.SUBJECT_LOGOS = Object.fromEntries(SUBJECTS.map((s) => [s.code, iconSVG(s
     </section>`;
   }
 
-  function renderSymbolPanel(items, diagram) {
-    const pool = items.filter((x) => x.diagram === diagram);
+  function renderSymbolPanel(items, diagram, query) {
+    let pool = items.filter((x) => x.diagram === diagram);
+    if (query && String(query).trim()) {
+      pool = pool.filter((x) => symbolMatchesQuery(x, query));
+      if (!pool.length) {
+        return `<p class="filter-note sym-search-empty">Không tìm thấy ký hiệu nào cho “${esc(query)}” trong sơ đồ này. Gõ tên khác hoặc bấm ✕ để xóa tìm kiếm.</p>`;
+      }
+    }
     let no = 0;
     const known = new Set(SYMBOL_SHEETS.map((sh) => sh.key));
     const sheets = SYMBOL_SHEETS.map((sheet) => {
@@ -21068,20 +22117,53 @@ window.SUBJECT_LOGOS = Object.fromEntries(SUBJECTS.map((s) => [s.code, iconSVG(s
     return sheets + tail;
   }
 
+  /* v236 — Tim kiem trong tab Ky hieu: bo dau tieng Viet + khop gan dung theo token.
+     Chi loc trong so do dang chon; du lieu lay tu catalog ky_hieu trung tam (docs.json). */
+  function normalizeSearchText(s) {
+    return String(s || "")
+      .toLowerCase()
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .replace(/đ/g, "d")
+      .replace(/[^a-z0-9]+/g, " ");
+  }
+
+  function symbolMatchesQuery(item, query) {
+    const tokens = normalizeSearchText(query).split(/\s+/).filter(Boolean);
+    if (!tokens.length) return true;
+    const hay = normalizeSearchText(
+      [item.symbol, item.name, item.note, item.standard, item.sheet].join(" ")
+    );
+    const hayFlat = hay.replace(/ /g, "");
+    return tokens.every((tok) => hay.includes(tok) || hayFlat.includes(tok.replace(/ /g, "")));
+  }
+
+  function symbolSearchBox(s, conf) {
+    const q = conf.search || "";
+    return `
+      <div class="sym-search" role="search">
+        <input id="symbolSearch" data-subject="${esc(s.id)}" type="search" autocomplete="off"
+          placeholder="Tìm ký hiệu theo tên, mã, từ khóa…"
+          aria-label="Tìm ký hiệu trong sơ đồ đang chọn" value="${esc(q)}">
+        <button type="button" id="symbolSearchClear" class="sym-search-clear" aria-label="Xóa nội dung tìm kiếm"${q ? "" : " hidden"}>✕</button>
+      </div>`;
+  }
+
   function renderSymbolsTab(items, s) {
     const conf = filtersFor(s.id, "ky_hieu");
     const diagrams = DIAGRAMS.filter((d) => items.some((x) => x.diagram === d.key));
     if (!diagrams.length) {
       const norm = items.map((x) => (x.diagram ? x : { ...x, diagram: "nguyen_li" }));
-      return `<div id="symbolPanel">${renderSymbolPanel(norm, "nguyen_li")}</div>`;
+      return `${symbolSearchBox(s, conf)}<div id="symbolPanel">${renderSymbolPanel(norm, "nguyen_li", conf.search)}</div>`;
     }
     const diagram = diagrams.some((d) => d.key === conf.diagram) ? conf.diagram : diagrams[0].key;
     conf.diagram = diagram;
     const d = DIAGRAMS.find((x) => x.key === diagram);
     return `
       ${diagrams.length > 1 ? `<div class="filter-block" id="symbolFilters">${symbolFilterRows(items, diagram, s)}</div>` : ""}
+      ${symbolSearchBox(s, conf)}
       <p class="filter-note" id="symbolNote">${esc(d ? d.note : "")}</p>
-      <div id="symbolPanel">${renderSymbolPanel(items, diagram)}</div>`;
+      <div id="symbolPanel">${renderSymbolPanel(items, diagram, conf.search)}</div>`;
   }
 
   function symbolSvg(id, diagram) {
@@ -21094,6 +22176,31 @@ window.SUBJECT_LOGOS = Object.fromEntries(SUBJECTS.map((s) => [s.code, iconSVG(s
 
   /* Đổi bộ lọc tại chỗ — không dựng lại cả tab, giữ nguyên vị trí đang đọc. */
   document.addEventListener("click", (e) => {
+    const clearBtn = e.target.closest("#symbolSearchClear");
+    if (clearBtn) {
+      const wrap = clearBtn.closest(".sym-search");
+      const input = wrap ? wrap.querySelector("#symbolSearch") : null;
+      const sid = input ? input.dataset.subject : "";
+      const s2 = subjectById(sid);
+      const d2 = state.docs[sid];
+      if (s2 && d2 && input) {
+        const conf2 = filtersFor(sid, "ky_hieu");
+        conf2.search = "";
+        input.value = "";
+        clearBtn.hidden = true;
+        const items2 = Array.isArray(d2.ky_hieu) ? d2.ky_hieu : [];
+        const diagrams2 = DIAGRAMS.filter((x) => items2.some((it) => it.diagram === x.key));
+        const diagram2 = diagrams2.some((x) => x.key === conf2.diagram)
+          ? conf2.diagram
+          : diagrams2.length
+            ? diagrams2[0].key
+            : "nguyen_li";
+        const panel2 = document.getElementById("symbolPanel");
+        if (panel2) panel2.innerHTML = renderSymbolPanel(items2, diagram2, "");
+        input.focus();
+      }
+      return;
+    }
     const chip = e.target.closest("[data-filter]");
     if (!chip) return;
     e.preventDefault();
@@ -21131,8 +22238,31 @@ window.SUBJECT_LOGOS = Object.fromEntries(SUBJECTS.map((s) => [s.code, iconSVG(s
       const dm = DIAGRAMS.find((x) => x.key === diagram);
       if (note) note.textContent = dm ? dm.note : "";
       const panel = document.getElementById("symbolPanel");
-      if (panel) panel.innerHTML = renderSymbolPanel(items, diagram);
+      if (panel) panel.innerHTML = renderSymbolPanel(items, diagram, conf.search);
     }
+  });
+
+  /* v236 — Go vao o tim kiem ky hieu: loc ngay trong so do dang chon, chi dung lai panel. */
+  document.addEventListener("input", (e) => {
+    if (e.target.id !== "symbolSearch") return;
+    const input = e.target;
+    const sid = input.dataset.subject || "";
+    const s = subjectById(sid);
+    const d = state.docs[sid];
+    if (!s || !d) return;
+    const conf = filtersFor(sid, "ky_hieu");
+    conf.search = input.value;
+    const clearBtn = document.getElementById("symbolSearchClear");
+    if (clearBtn) clearBtn.hidden = !input.value;
+    const items = Array.isArray(d.ky_hieu) ? d.ky_hieu : [];
+    const diagrams = DIAGRAMS.filter((x) => items.some((it) => it.diagram === x.key));
+    const diagram = diagrams.some((x) => x.key === conf.diagram)
+      ? conf.diagram
+      : diagrams.length
+        ? diagrams[0].key
+        : "nguyen_li";
+    const panel = document.getElementById("symbolPanel");
+    if (panel) panel.innerHTML = renderSymbolPanel(items, diagram, conf.search);
   });
 
   /* ---------- Bách Khoa ---------- */
