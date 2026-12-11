@@ -2726,6 +2726,8 @@ details.exercise .answer, .exg-desc, .exset-ins {
   line-clamp: unset;
   overflow: visible;
 }
+/* v281 — công thức trong giải thích An toàn điện dùng font toán STIX, không nghiêng theo chữ giải thích */
+.qa-why .fml, .exfb-why .fml { font-style: normal; }
 
 </style>
 </head>
@@ -24116,6 +24118,67 @@ window.SUBJECT_LOGOS = Object.fromEntries(SUBJECTS.map((s) => [s.code, iconSVG(s
       .replace(/\b(cos|sin|tan)φ(?![A-Za-zÀ-ỹ])/g, '<span class="fml">$1φ</span>');
   }
 
+  // Giải thích bài tập An toàn điện: cụm công thức/ký hiệu (biến có chỉ số dưới, phương trình,
+  // bất đẳng thức, phân số, chữ Hy Lạp) dùng font STIX (.fml) như mục Công thức; văn xuôi giữ nguyên.
+  // Cụm chỉ được bọc khi có yếu tố mạnh (chỉ số dưới, toán tử, dấu gạch chéo, chữ Hy Lạp) để
+  // không đụng số/chữ thường trong câu chữ. Dấu câu cuối cụm (, . ; :) nằm ngoài span công thức.
+  function fmtSafetyWhy(text) {
+    const t = String(text == null ? "" : text);
+    const parts = t.split(/(\s+)/);
+    const isStrong = (core) =>
+      /[A-Za-zα-ωΑ-Ω]{1,3}_[A-Za-zÀ-ỹ0-9]{1,4}/.test(core) ||
+      /^[=≤≥≈<>+\-−×·\/^]$/.test(core) ||
+      /^[α-ωΑ-Ω]$/.test(core) ||
+      (/^[A-Za-zÀ-ỹ0-9]{1,6}\/[A-Za-zÀ-ỹ0-9]{1,6}$/.test(core) && !/[À-ỹ]{2,}/.test(core.replace(/^[A-Za-z0-9]+/, "")));
+    const isWeak = (core) =>
+      /^[A-Za-zα-ωΑ-Ω]$/.test(core) ||
+      /^\d+(?:[.,]\d+)?$/.test(core) ||
+      /^(?:mA|kV|V|A|Ω|kΩ|ms|s|m|cm|mm|%|Hz|kHz)$/.test(core) ||
+      /^[α-ωΑ-Ω]$/.test(core);
+    const coreOf = (w) => w.replace(/^[“"'(]+/, "").replace(/[,.;:]+$/, "");
+    let start = -1;
+    let strong = false;
+    let out = "";
+    const flush = (endIdx) => {
+      if (start < 0) return;
+      const seg = parts.slice(start, endIdx);
+      // Tách khoảng trắng cuối cụm và dấu câu cuối của từ cuối cụm ra ngoài span
+      let tail = "";
+      while (seg.length && /^\s+$/.test(seg[seg.length - 1])) tail = seg.pop() + tail;
+      const last = seg[seg.length - 1];
+      if (last && /[,.;:]+$/.test(last)) {
+        const m = last.match(/[,.;:]+$/);
+        tail = m[0] + tail;
+        seg[seg.length - 1] = last.slice(0, -m[0].length);
+      }
+      out += strong ? `<span class="fml">${fmtFormula(seg.join(""))}</span>${esc(tail)}` : esc(seg.join("")) + esc(tail);
+      start = -1;
+      strong = false;
+    };
+    for (let i = 0; i < parts.length; i++) {
+      const tok = parts[i];
+      if (!tok) continue;
+      if (/^\s+$/.test(tok)) {
+        if (start < 0) out += esc(tok);
+        continue;
+      }
+      const core = coreOf(tok);
+      const s = isStrong(core);
+      const w = s || isWeak(core);
+      if (w) {
+        if (start < 0) {
+          start = i;
+          strong = s;
+        } else strong = strong || s;
+      } else {
+        flush(i);
+        out += esc(tok);
+      }
+    }
+    flush(parts.length);
+    return out;
+  }
+
   const FORMULA_NOTES = {
     "Thường dùng": "Những công thức hay gặp nhất khi giải bài, kiểm tra hiện trường và đọc giáo trình.",
     "Cơ thể người": "Các đại lượng quyết định mức nguy hiểm: điện trở người, điện áp tiếp xúc và ngưỡng dòng.",
@@ -25371,13 +25434,14 @@ window.SUBJECT_LOGOS = Object.fromEntries(SUBJECTS.map((s) => [s.code, iconSVG(s
     const ansVi = isOrder ? "" : it.av || "";
     const hasTrans = vi || ansVi;
     const whyText = cleanWhy(it);
+    const whyHtmlText = opts && opts.sid === "mh5-dn-02" ? fmtSafetyWhy(whyText) : esc(whyText);
     return `<article class="qa-card" data-i="${i}">
       <div class="qa-head"><span class="qa-title">Câu hỏi ${i + 1}</span>${hasTrans ? `<button type="button" class="qa-trans-btn" aria-expanded="false">Dịch</button>` : ""}</div>
       ${isOrder ? `<p class="qa-q-label">Sắp xếp các từ thành câu:</p>` : ""}
       <p class="qa-q">${fmtExText(qText)}</p>
       ${exMediaHtml(it)}
       <p class="qa-a"><b>Đáp án:</b> <span class="qa-a-text">${fmtExText(qaAnswerText(it))}</span></p>
-      ${whyText ? `<p class="qa-why" title="Bấm để đọc toàn bộ giải thích"><b>- Giải thích:</b> ${esc(whyText)}</p>` : ""}
+      ${whyText ? `<p class="qa-why" title="Bấm để đọc toàn bộ giải thích"><b>- Giải thích:</b> ${whyHtmlText}</p>` : ""}
       ${bkLinkHtml(opts && opts.sid, it.bk)}
       ${hasTrans ? `<div class="qa-trans" hidden>${vi ? `<p class="qa-trans-q">${fmtExText(vi)}</p>` : ""}${ansVi ? `<p class="qa-trans-a"><span aria-hidden="true">→</span> ${esc(ansVi)}</p>` : ""}</div>` : ""}
     </article>`;
@@ -25389,12 +25453,13 @@ window.SUBJECT_LOGOS = Object.fromEntries(SUBJECTS.map((s) => [s.code, iconSVG(s
     const ansVi = it.av || "";
     const hasTrans = vi || ansVi;
     const whyText = cleanWhy(it);
+    const whyHtmlText = opts && opts.sid === "mh5-dn-02" ? fmtSafetyWhy(whyText) : esc(whyText);
     return `<article class="qa-card" data-i="${i}">
       <div class="qa-head"><span class="qa-title">Câu hỏi vận dụng ${i + 1}</span>${hasTrans ? `<button type="button" class="qa-trans-btn" aria-expanded="false">Dịch</button>` : ""}</div>
       <p class="qa-q">${fmtExText(qText)}</p>
       ${exMediaHtml(it)}
       <p class="qa-a"><b>Đáp án:</b> <span class="qa-a-text">${fmtExText(it.answer || "")}</span></p>
-      ${whyText ? `<p class="qa-why" title="Bấm để đọc toàn bộ giải thích"><b>- Giải thích:</b> ${esc(whyText)}</p>` : ""}
+      ${whyText ? `<p class="qa-why" title="Bấm để đọc toàn bộ giải thích"><b>- Giải thích:</b> ${whyHtmlText}</p>` : ""}
       ${bkLinkHtml(opts && opts.sid, it.bk)}
       ${hasTrans ? `<div class="qa-trans" hidden>${vi ? `<p class="qa-trans-q">${fmtExText(vi)}</p>` : ""}${ansVi ? `<p class="qa-trans-a"><span aria-hidden="true">→</span> ${esc(ansVi)}</p>` : ""}</div>` : ""}
     </article>`;
@@ -25589,7 +25654,7 @@ window.SUBJECT_LOGOS = Object.fromEntries(SUBJECTS.map((s) => [s.code, iconSVG(s
     const bkHref = bkTitle ? `#/subject/${encodeURIComponent(sid)}/bach-khoa/${item.bk}` : "";
     return `<div class="exitem" data-i="${i}" data-a="${esc(JSON.stringify(answer))}" data-why="${esc(
       cleanWhy(item)
-    )}" data-av="${esc(item.av || "")}"${bkHref ? ` data-bkgo="${esc(bkHref)}" data-bktitle="${esc(bkTitle)}"` : ""}>
+    )}" data-av="${esc(item.av || "")}" data-sid="${esc(sid || "")}"${bkHref ? ` data-bkgo="${esc(bkHref)}" data-bktitle="${esc(bkTitle)}"` : ""}>
         <span class="exn">${i + 1}</span>
         <div class="exbody">${body}<div class="exfb" hidden></div></div>
       </div>`;
@@ -25626,7 +25691,9 @@ window.SUBJECT_LOGOS = Object.fromEntries(SUBJECTS.map((s) => [s.code, iconSVG(s
       isChoice || isBlank || (good && !reveal)
         ? ""
         : `<span class="exfb-a">${esc(right)}${avHtml}</span>`;
-    const whyHtml = why ? `<span class="exfb-why" title="Bấm để đọc toàn bộ giải thích">- Giải thích: ${esc(why)}</span>` : "";
+    const whyHtml = why
+      ? `<span class="exfb-why" title="Bấm để đọc toàn bộ giải thích">- Giải thích: ${item.dataset.sid === "mh5-dn-02" ? fmtSafetyWhy(why) : esc(why)}</span>`
+      : "";
     const bkHtml = item.dataset.bkgo
       ? `<a class="ex-bkgo" href="${esc(item.dataset.bkgo)}">📖 Học thêm ở: ${esc(item.dataset.bktitle || "")} →</a>`
       : "";
