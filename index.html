@@ -7023,28 +7023,32 @@ window.__DIEN_DATA__ = {
      "level": "Tình huống",
      "prompt": "Bạn thấy một người đang nằm bất động, tay vẫn chạm vào vỏ tủ điện nghi bị rò. Việc đầu tiên bạn phải làm là gì?",
      "answer": "1) Không chạm trực tiếp vào người nạn nhân. 2) Cắt nguồn ngay bằng aptomat/cầu dao (dùng găng hoặc vật cách điện nếu không với tới). 3) Gọi người hỗ trợ và cấp cứu 115. 4) Tách nạn nhân khỏi nguồn bằng vật cách điện khô. 5) Kiểm tra hô hấp/tuần hoàn và sơ cứu (ép tim – thổi ngạt) nếu cần.",
-     "why": "Phải cắt nguồn trước khi chạm vào nạn nhân: dòng điện vẫn đang đi qua cơ thể, chạm tay không vào người nạn nhân có thể khiến người cứu cũng bị điện giật. Chỉ sau khi đã cắt điện mới sơ cứu và gọi 115."
+     "why": "Phải cắt nguồn trước khi chạm vào nạn nhân: dòng điện vẫn đang đi qua cơ thể, chạm tay không vào người nạn nhân có thể khiến người cứu cũng bị điện giật. Chỉ sau khi đã cắt điện mới sơ cứu và gọi 115.",
+     "bk": 12
     },
     {
      "title": "Chọn thiết bị chống dòng rò",
      "level": "Cơ bản",
      "prompt": "Một mạch ổ cắm dân dụng cần bảo vệ người dùng. Nên chọn RCBO dòng rò bao nhiêu?",
      "answer": "RCBO 30 mA, thời gian tác động ≤ 30 ms. Đây là mức bảo vệ bổ sung cho người theo IEC 60364-4-41; dòng rò 300 mA chỉ dùng bảo vệ cháy nổ, không đủ bảo vệ người.",
-     "why": "30 mA là ngưỡng bảo vệ người theo IEC 60364-4-41: dòng rò đủ nhỏ để ngắt trước khi gây rung tim. Loại 300 mA chỉ dùng chống cháy nổ, không đủ an toàn cho người."
+     "why": "30 mA là ngưỡng bảo vệ người theo IEC 60364-4-41: dòng rò đủ nhỏ để ngắt trước khi gây rung tim. Loại 300 mA chỉ dùng chống cháy nổ, không đủ an toàn cho người.",
+     "bk": 7
     },
     {
      "title": "Dây cao áp rơi gần chỗ làm",
      "level": "Tình huống",
      "prompt": "Trên đường đi làm, em thấy một dây điện cao áp đứt rơi xuống mặt đường, cách em khoảng 8 m. Em phải di chuyển thế nào?",
      "answer": "1) Dừng lại, không chạy và không bước dài về phía dây. 2) Chụm hai chân, bước thật ngắn (hoặc nhảy bằng một chân) ra xa ít nhất 20 m. 3) Gọi 114/EVN, cảnh báo người khác không đến gần. 4) Tuyệt đối không quay lại nhặt dây, quay phim hay cứu tài sản.",
-     "why": "Khi dây cao áp chạm đất, điện áp giảm dần theo khoảng cách và tạo điện áp bước giữa hai chân. Bước dài làm chênh áp lớn hơn, nên phải chụm chân bước thật ngắn hoặc nhảy một chân ra xa ít nhất 20 m."
+     "why": "Khi dây cao áp chạm đất, điện áp giảm dần theo khoảng cách và tạo điện áp bước giữa hai chân. Bước dài làm chênh áp lớn hơn, nên phải chụm chân bước thật ngắn hoặc nhảy một chân ra xa ít nhất 20 m.",
+     "bk": 5
     },
     {
      "title": "RCBO nhảy khi bật bình nóng lạnh",
      "level": "Cơ bản",
      "prompt": "RCBO 30 mA của mạch bình nóng lạnh nhảy ngay khi bật. Em kiểm tra theo thứ tự nào?",
      "answer": "1) Cắt nguồn, khóa/thẻ LOTO. 2) Đo nguội: cách điện dây và phần tử gia nhiệt, tìm chỗ ẩm hoặc dây chạm vỏ. 3) Kiểm tra xem N và PE có bị nối lẫn sau RCBO không. 4) Bấm TEST RCBO; nếu RCBO không nhảy thì thay. 5) Không được nối tắt RCBO để dùng tiếp.",
-     "why": "RCBO nhảy vì dòng rò vượt 30 mA, thường do ẩm, cách điện hỏng hoặc nối lẫn N–PE sau RCBO. Phải cắt nguồn, đo nguội cách điện và kiểm tra N–PE trước; tuyệt đối không nối tắt RCBO để dùng tiếp."
+     "why": "RCBO nhảy vì dòng rò vượt 30 mA, thường do ẩm, cách điện hỏng hoặc nối lẫn N–PE sau RCBO. Phải cắt nguồn, đo nguội cách điện và kiểm tra N–PE trước; tuyệt đối không nối tắt RCBO để dùng tiếp.",
+     "bk": 7
     },
     {
      "group": "exam",
@@ -7062,7 +7066,8 @@ window.__DIEN_DATA__ = {
         "Điện áp."
        ],
        "a": 3,
-       "why": "Dòng điện chỉ đi qua người khi có chênh lệch điện thế giữa hai điểm tiếp xúc. Không có chênh lệch điện áp thì không có dòng qua người, dù vật mang điện."
+       "why": "Dòng điện chỉ đi qua người khi có chênh lệch điện thế giữa hai điểm tiếp xúc. Không có chênh lệch điện áp thì không có dòng qua người, dù vật mang điện.",
+       "bk": 3
       },
       {
        "q": "Nguyên nhân dẫn đến tai nạn điện là do?",
@@ -7073,7 +7078,8 @@ window.__DIEN_DATA__ = {
         "Chạm trực tiếp thiết bị đo, do không sử dụng bảo hộ và do khi đóng điện."
        ],
        "a": 1,
-       "why": "Tai nạn điện thường do chạm trực tiếp vào phần mang điện, chạm gián tiếp vào vỏ kim loại bị rò điện, hoặc bị hồ quang điện phóng vào khi thao tác gần thiết bị điện áp cao."
+       "why": "Tai nạn điện thường do chạm trực tiếp vào phần mang điện, chạm gián tiếp vào vỏ kim loại bị rò điện, hoặc bị hồ quang điện phóng vào khi thao tác gần thiết bị điện áp cao.",
+       "bk": 4
       },
       {
        "q": "Tiếp xúc trực tiếp với vật mang điện được hiểu như thế nào?",
@@ -7084,7 +7090,8 @@ window.__DIEN_DATA__ = {
         "Chạm vào vật cách điện đã hỏng."
        ],
        "a": 0,
-       "why": "Tiếp xúc trực tiếp là chạm vào dây dẫn hoặc bộ phận mang điện đang vận hành bình thường, tức phần tử được thiết kế để có điện."
+       "why": "Tiếp xúc trực tiếp là chạm vào dây dẫn hoặc bộ phận mang điện đang vận hành bình thường, tức phần tử được thiết kế để có điện.",
+       "bk": 4
       },
       {
        "q": "Tiếp xúc gián tiếp với vật mang điện được hiểu như thế nào?",
@@ -7095,7 +7102,8 @@ window.__DIEN_DATA__ = {
         "Đứng gần trạm biến áp đang vận hành."
        ],
        "a": 1,
-       "why": "Tiếp xúc gián tiếp là chạm vào vỏ kim loại/vật dẫn vốn không mang điện nhưng bị rò điện do hỏng cách điện; dòng điện đi qua người xuống đất."
+       "why": "Tiếp xúc gián tiếp là chạm vào vỏ kim loại/vật dẫn vốn không mang điện nhưng bị rò điện do hỏng cách điện; dòng điện đi qua người xuống đất.",
+       "bk": 4
       },
       {
        "q": "Yếu tố nào sau đây quyết định mức độ nguy hiểm khi dòng điện chạy qua cơ thể?",
@@ -7106,7 +7114,8 @@ window.__DIEN_DATA__ = {
         "Vị trí lắp đặt cầu dao."
        ],
        "a": 1,
-       "why": "Với cùng điện áp tiếp xúc, I = U/R nên điện trở cơ thể càng nhỏ thì dòng qua người càng lớn và càng nguy hiểm; da ướt, mồ hôi làm R giảm mạnh."
+       "why": "Với cùng điện áp tiếp xúc, I = U/R nên điện trở cơ thể càng nhỏ thì dòng qua người càng lớn và càng nguy hiểm; da ướt, mồ hôi làm R giảm mạnh.",
+       "bk": 3
       },
       {
        "q": "Điện trở toàn phần của người (R_K) được xác định theo công thức nào sau đây?",
@@ -7117,7 +7126,8 @@ window.__DIEN_DATA__ = {
         "R_K = R_tx1 x R_tx2"
        ],
        "a": 0,
-       "why": "Điện trở toàn phần của người gồm các phần nối tiếp: tiếp xúc tay – mô – điện trở trong cơ thể – mô – tiếp xúc chân, rút gọn là R_K = R_tx1 + R_Ki + R_tx2."
+       "why": "Điện trở toàn phần của người gồm các phần nối tiếp: tiếp xúc tay – mô – điện trở trong cơ thể – mô – tiếp xúc chân, rút gọn là R_K = R_tx1 + R_Ki + R_tx2.",
+       "bk": 3
       },
       {
        "q": "Giá trị R_ng nhỏ nhất khi dòng điện đi từ ............ qua.......................",
@@ -7128,7 +7138,8 @@ window.__DIEN_DATA__ = {
         "2 tay – 2 chân."
        ],
        "a": 3,
-       "why": "Đường 2 tay – 2 chân có hai nhánh tay và hai nhánh chân song song nên điện trở tương đương nhỏ nhất (khoảng 650 Ω), dòng qua người lớn nhất."
+       "why": "Đường 2 tay – 2 chân có hai nhánh tay và hai nhánh chân song song nên điện trở tương đương nhỏ nhất (khoảng 650 Ω), dòng qua người lớn nhất.",
+       "bk": 3
       },
       {
        "q": "Mức độ nguy hiểm của 1 tai nạn điện phụ thuộc vào những yếu tố nào?",
@@ -7139,7 +7150,8 @@ window.__DIEN_DATA__ = {
         "Chỉ có môi trường làm việc."
        ],
        "a": 0,
-       "why": "Mức nguy hiểm phụ thuộc đồng thời biên độ dòng, thời gian tiếp xúc, đường đi, tần số và môi trường; chỉ xét một yếu tố thì không đủ kết luận."
+       "why": "Mức nguy hiểm phụ thuộc đồng thời biên độ dòng, thời gian tiếp xúc, đường đi, tần số và môi trường; chỉ xét một yếu tố thì không đủ kết luận.",
+       "bk": 3
       },
       {
        "q": "Tiêu chuẩn IEC 60479-1 dùng để mô tả điều gì?",
@@ -7150,7 +7162,8 @@ window.__DIEN_DATA__ = {
         "Quy định về cáp điện ngầm."
        ],
        "a": 0,
-       "why": "IEC 60479-1 mô tả các vùng tác dụng của dòng điện lên cơ thể theo biên độ và thời gian, làm cơ sở chọn ngưỡng bảo vệ và thời gian cắt."
+       "why": "IEC 60479-1 mô tả các vùng tác dụng của dòng điện lên cơ thể theo biên độ và thời gian, làm cơ sở chọn ngưỡng bảo vệ và thời gian cắt.",
+       "bk": 3
       },
       {
        "q": "Dòng điện xoay chiều (AC) trị số ........................ là ngưỡng dòng điện an toàn đối với cơ thể",
@@ -7161,7 +7174,8 @@ window.__DIEN_DATA__ = {
         "50mA."
        ],
        "a": 2,
-       "why": "Với dòng xoay chiều 50/60 Hz, khoảng 10 mA là ngưỡng bắt đầu gây co cơ, khó tự thả; giáo trình lấy 10 mA làm mốc an toàn khi tính toán."
+       "why": "Với dòng xoay chiều 50/60 Hz, khoảng 10 mA là ngưỡng bắt đầu gây co cơ, khó tự thả; giáo trình lấy 10 mA làm mốc an toàn khi tính toán.",
+       "bk": 3
       },
       {
        "q": "Dòng điện một chiều (DC) trị số ........................ là ngưỡng dòng điện an toàn đối với cơ thể",
@@ -7172,7 +7186,8 @@ window.__DIEN_DATA__ = {
         "100mA."
        ],
        "a": 2,
-       "why": "Dòng một chiều ít gây co cơ và rung tim hơn xoay chiều cùng trị số, nên giáo trình lấy 50 mA làm ngưỡng an toàn tham chiếu cho DC."
+       "why": "Dòng một chiều ít gây co cơ và rung tim hơn xoay chiều cùng trị số, nên giáo trình lấy 50 mA làm ngưỡng an toàn tham chiếu cho DC.",
+       "bk": 3
       },
       {
        "q": "Căn cứ vào các ngưỡng cảm nhận và nguy hiểm, kết luận nào sau đây là đúng?",
@@ -7183,7 +7198,8 @@ window.__DIEN_DATA__ = {
         "Điện áp không ảnh hưởng đến mức độ nguy hiểm."
        ],
        "a": 1,
-       "why": "Dòng xoay chiều tần số công nghiệp 50/60 Hz tác động mạnh lên tim và gây co cơ; DC cùng trị số thường ít nguy hiểm hơn, phải cao hơn mới gây rung tim."
+       "why": "Dòng xoay chiều tần số công nghiệp 50/60 Hz tác động mạnh lên tim và gây co cơ; DC cùng trị số thường ít nguy hiểm hơn, phải cao hơn mới gây rung tim.",
+       "bk": 3
       },
       {
        "q": "Trong mạng điện công nghiệp và dân dụng, tai nạn điện thường xảy ra ở cấp điện áp nào?",
@@ -7194,7 +7210,8 @@ window.__DIEN_DATA__ = {
         "U ≥ 110kV."
        ],
        "a": 0,
-       "why": "Phần lớn tai nạn điện xảy ra ở lưới hạ áp U ≤ 1000 V do chạm trực tiếp hoặc chạm vỏ bị rò; lưới cao áp ít tai nạn hơn nhưng hậu quả thường nặng hơn."
+       "why": "Phần lớn tai nạn điện xảy ra ở lưới hạ áp U ≤ 1000 V do chạm trực tiếp hoặc chạm vỏ bị rò; lưới cao áp ít tai nạn hơn nhưng hậu quả thường nặng hơn.",
+       "bk": 0
       },
       {
        "q": "Bảo vệ cấp 1 (bảo vệ cơ bản) có nhiệm vụ gì?",
@@ -7205,7 +7222,8 @@ window.__DIEN_DATA__ = {
         "Bảo vệ chống sét."
        ],
        "a": 0,
-       "why": "Bảo vệ cấp 1 chống tiếp xúc trực tiếp trong điều kiện bình thường bằng cách điện, che chắn, rào chắn, giữ khoảng cách hoặc dùng điện áp cực thấp."
+       "why": "Bảo vệ cấp 1 chống tiếp xúc trực tiếp trong điều kiện bình thường bằng cách điện, che chắn, rào chắn, giữ khoảng cách hoặc dùng điện áp cực thấp.",
+       "bk": 4
       },
       {
        "q": "Bảo vệ cấp 2 (bảo vệ khi có lỗi) có nhiệm vụ gì?",
@@ -7216,7 +7234,8 @@ window.__DIEN_DATA__ = {
         "Đo điện trở cách điện."
        ],
        "a": 1,
-       "why": "Bảo vệ cấp 2 chống tiếp xúc gián tiếp khi có sự cố: nối đất vỏ, nối vỏ với PE/PEN, cách điện kép và tự động cắt nguồn."
+       "why": "Bảo vệ cấp 2 chống tiếp xúc gián tiếp khi có sự cố: nối đất vỏ, nối vỏ với PE/PEN, cách điện kép và tự động cắt nguồn.",
+       "bk": 4
       },
       {
        "q": "Bảo vệ cấp 3 (bảo vệ bổ sung) sử dụng thiết bị nào và ngưỡng dòng rò bao nhiêu?",
@@ -7227,7 +7246,8 @@ window.__DIEN_DATA__ = {
         "Rơ le nhiệt với dòng 10A."
        ],
        "a": 1,
-       "why": "Bảo vệ cấp 3 là bảo vệ bổ sung bằng RCD/RCBO có dòng tác động ≤ 30 mA, dùng cho ổ cắm, nhà tắm, bếp và nơi ẩm ướt."
+       "why": "Bảo vệ cấp 3 là bảo vệ bổ sung bằng RCD/RCBO có dòng tác động ≤ 30 mA, dùng cho ổ cắm, nhà tắm, bếp và nơi ẩm ướt.",
+       "bk": 7
       },
       {
        "q": "Găng tay cách điện có công dụng gì trong kỹ thuật an toà điện?",
@@ -7238,7 +7258,8 @@ window.__DIEN_DATA__ = {
         "Dùng thay thế cầu dao."
        ],
        "a": 1,
-       "why": "Găng tay cách điện phải chọn đúng cấp điện áp làm việc để bảo vệ bàn tay khi thao tác; đây là phương tiện bảo hộ, không thay thế việc cắt nguồn."
+       "why": "Găng tay cách điện phải chọn đúng cấp điện áp làm việc để bảo vệ bàn tay khi thao tác; đây là phương tiện bảo hộ, không thay thế việc cắt nguồn.",
+       "bk": 2
       },
       {
        "q": "Sào cách điện có công dụng gì trong kỹ thuật an toàn điện?",
@@ -7249,7 +7270,8 @@ window.__DIEN_DATA__ = {
         "Đo dòng điện chạm đất."
        ],
        "a": 1,
-       "why": "Sào cách điện dùng để thao tác hoặc kéo nạn nhân ra khỏi nguồn điện từ khoảng cách an toàn, tránh người cứu tiếp xúc trực tiếp với nạn nhân đang có điện."
+       "why": "Sào cách điện dùng để thao tác hoặc kéo nạn nhân ra khỏi nguồn điện từ khoảng cách an toàn, tránh người cứu tiếp xúc trực tiếp với nạn nhân đang có điện.",
+       "bk": 9
       },
       {
        "q": "Bút thử điện có công dụng gì trong kỹ thuật an toàn điện?",
@@ -7260,7 +7282,8 @@ window.__DIEN_DATA__ = {
         "Thay thế cầu dao điện."
        ],
        "a": 0,
-       "why": "Bút thử điện kiểm tra nhanh có điện ở phích cắm/thiết bị trước khi sửa; chỉ là kiểm tra sơ bộ, phải thử trên nguồn biết có điện và kiểm tra lại sau khi thử."
+       "why": "Bút thử điện kiểm tra nhanh có điện ở phích cắm/thiết bị trước khi sửa; chỉ là kiểm tra sơ bộ, phải thử trên nguồn biết có điện và kiểm tra lại sau khi thử.",
+       "bk": 9
       },
       {
        "q": "Khi xảy ra tai nạn điện với cấp điện áp U ≤ 1000V, bước đầu tiên cần thực hiện là gì?",
@@ -7271,7 +7294,8 @@ window.__DIEN_DATA__ = {
         "Quan sát hiện trường trước."
        ],
        "a": 1,
-       "why": "Bước đầu tiên khi U ≤ 1000 V là cắt nguồn hoặc dùng vật cách điện tách nạn nhân khỏi nguồn; gọi 115 có thể làm song song nhưng không chạm vào nạn nhân khi còn điện."
+       "why": "Bước đầu tiên khi U ≤ 1000 V là cắt nguồn hoặc dùng vật cách điện tách nạn nhân khỏi nguồn; gọi 115 có thể làm song song nhưng không chạm vào nạn nhân khi còn điện.",
+       "bk": 12
       }
      ]
     },
@@ -7291,7 +7315,8 @@ window.__DIEN_DATA__ = {
         "I_ng = R_ng - U_tx"
        ],
        "a": 0,
-       "why": "Theo định luật Ôm, dòng qua người tỉ lệ thuận với điện áp tiếp xúc và tỉ lệ nghịch với điện trở cơ thể: I_ng = U_tx / R_ng."
+       "why": "Theo định luật Ôm, dòng qua người tỉ lệ thuận với điện áp tiếp xúc và tỉ lệ nghịch với điện trở cơ thể: I_ng = U_tx / R_ng.",
+       "bk": 3
       },
       {
        "q": "Khi tăng giá trị U_tx thì dòng điện qua cơ thể (I_ng) sẽ thay đổi như thế nào? (R_ng không đổi)",
@@ -7302,7 +7327,8 @@ window.__DIEN_DATA__ = {
         "Bằng 0"
        ],
        "a": 1,
-       "why": "I = U/R; khi R không đổi, điện áp tiếp xúc U_tx tăng thì dòng qua người I_ng tăng theo."
+       "why": "I = U/R; khi R không đổi, điện áp tiếp xúc U_tx tăng thì dòng qua người I_ng tăng theo.",
+       "bk": 3
       },
       {
        "q": "Khi giảm giá trị R_ng thì dòng điện qua cơ thể (I_ng) sẽ thay đổi như thế nào? (U_tx không đổi)",
@@ -7313,7 +7339,8 @@ window.__DIEN_DATA__ = {
         "Bằng 0"
        ],
        "a": 1,
-       "why": "I = U/R; khi U không đổi, điện trở người R_ng giảm thì dòng qua người I_ng tăng, nguy hiểm hơn."
+       "why": "I = U/R; khi U không đổi, điện trở người R_ng giảm thì dòng qua người I_ng tăng, nguy hiểm hơn.",
+       "bk": 3
       },
       {
        "q": "Trong kỹ thuật an toàn điện, trị số điện trở người trung bình Rng thường lấy bằng bao nhiêu?",
@@ -7324,7 +7351,8 @@ window.__DIEN_DATA__ = {
         "5000Ω"
        ],
        "a": 2,
-       "why": "Giáo trình lấy R_ng ≈ 1000 Ω làm trị số trung bình khi tính toán; thực tế R_ng thay đổi từ vài trăm Ω đến hàng chục kΩ tùy da và môi trường."
+       "why": "Giáo trình lấy R_ng ≈ 1000 Ω làm trị số trung bình khi tính toán; thực tế R_ng thay đổi từ vài trăm Ω đến hàng chục kΩ tùy da và môi trường.",
+       "bk": 3
       },
       {
        "q": "Khi điện áp tiếp xúc U_tx tăng, điện trở người R_ng sẽ thay đổi như thế nào?",
@@ -7335,7 +7363,8 @@ window.__DIEN_DATA__ = {
         "Bằng 0 ngay lập tức"
        ],
        "a": 1,
-       "why": "Điện áp cao làm lớp sừng bị đốt nóng, da đổ mồ hôi và bị điện phân, nên R_ng giảm; vì vậy dòng qua người tăng nhanh hơn mức tuyến tính."
+       "why": "Điện áp cao làm lớp sừng bị đốt nóng, da đổ mồ hôi và bị điện phân, nên R_ng giảm; vì vậy dòng qua người tăng nhanh hơn mức tuyến tính.",
+       "bk": 3
       },
       {
        "q": "Điện áp tiếp xúc U_tx được định nghĩa là gì?",
@@ -7346,7 +7375,8 @@ window.__DIEN_DATA__ = {
         "Điện áp đo được tại tủ điện tổng"
        ],
        "a": 0,
-       "why": "Điện áp tiếp xúc là điện áp lớn nhất giữa hai điểm trên đường đi của dòng qua cơ thể, thường là giữa tay và chân."
+       "why": "Điện áp tiếp xúc là điện áp lớn nhất giữa hai điểm trên đường đi của dòng qua cơ thể, thường là giữa tay và chân.",
+       "bk": 5
       },
       {
        "q": "Công thức nào sau đây thể hiện đúng mối quan hệ giữa U_tx, U_đ và U_ch?",
@@ -7357,7 +7387,8 @@ window.__DIEN_DATA__ = {
         "U_tx = U_ch / U_đ"
        ],
        "a": 0,
-       "why": "Điện áp tiếp xúc bằng điện áp trên vỏ trừ điện áp tại điểm chạm/đất: U_tx = U_đ − U_ch; U_ch càng lớn thì U_tx càng nhỏ."
+       "why": "Điện áp tiếp xúc bằng điện áp trên vỏ trừ điện áp tại điểm chạm/đất: U_tx = U_đ − U_ch; U_ch càng lớn thì U_tx càng nhỏ.",
+       "bk": 5
       },
       {
        "q": "Điện áp tiếp xúc U_tx phụ thuộc vào những yếu tố nào?",
@@ -7368,7 +7399,8 @@ window.__DIEN_DATA__ = {
         "Chỉ phụ thuộc vào giờ trong ngày"
        ],
        "a": 0,
-       "why": "U_tx phụ thuộc nguồn điện, tình trạng tiếp xúc, khoảng cách và các vật dẫn xung quanh; màu dây hay giờ trong ngày không ảnh hưởng."
+       "why": "U_tx phụ thuộc nguồn điện, tình trạng tiếp xúc, khoảng cách và các vật dẫn xung quanh; màu dây hay giờ trong ngày không ảnh hưởng.",
+       "bk": 5
       },
       {
        "q": "Điện áp tiếp xúc cho phép U tại nhà xưởng ngập nước là bao nhiêu?",
@@ -7379,7 +7411,8 @@ window.__DIEN_DATA__ = {
         "100V"
        ],
        "a": 0,
-       "why": "Nơi ngập nước có điện trở người và điện trở cách điện rất thấp, nên giới hạn điện áp tiếp xúc cho phép chỉ 12 V (điện áp cực thấp)."
+       "why": "Nơi ngập nước có điện trở người và điện trở cách điện rất thấp, nên giới hạn điện áp tiếp xúc cho phép chỉ 12 V (điện áp cực thấp).",
+       "bk": 5
       },
       {
        "q": "Điện áp tiếp xúc cho phép U tại nhà xưởng ẩm ướt là bao nhiêu?",
@@ -7390,7 +7423,8 @@ window.__DIEN_DATA__ = {
         "75V"
        ],
        "a": 1,
-       "why": "Theo bảng của giáo trình, nơi ẩm ướt lấy U_txcp = 25 V; thấp hơn nơi khô ráo vì da ẩm làm điện trở người giảm mạnh."
+       "why": "Theo bảng của giáo trình, nơi ẩm ướt lấy U_txcp = 25 V; thấp hơn nơi khô ráo vì da ẩm làm điện trở người giảm mạnh.",
+       "bk": 5
       },
       {
        "q": "Điện áp tiếp xúc cho phép U tại nhà xưởng khô ráo là bao nhiêu?",
@@ -7401,7 +7435,8 @@ window.__DIEN_DATA__ = {
         "100V"
        ],
        "a": 2,
-       "why": "Nơi khô ráo lấy U_txcp = 50 V; đây là mốc tính toán, vẫn phải dùng cách điện và RCD, không được chạm tay trực tiếp."
+       "why": "Nơi khô ráo lấy U_txcp = 50 V; đây là mốc tính toán, vẫn phải dùng cách điện và RCD, không được chạm tay trực tiếp.",
+       "bk": 5
       },
       {
        "q": "Biện pháp tốt nhất để giảm dòng điện qua người khi tiếp xúc với vật mang điện là gì?",
@@ -7412,7 +7447,8 @@ window.__DIEN_DATA__ = {
         "Bỏ hệ thống nối đất"
        ],
        "a": 0,
-       "why": "Giảm điện áp và tăng điện trở cách điện với đất (ủng, găng, thảm) làm I = U/R giảm; tăng điện áp hoặc bỏ nối đất sẽ càng nguy hiểm."
+       "why": "Giảm điện áp và tăng điện trở cách điện với đất (ủng, găng, thảm) làm I = U/R giảm; tăng điện áp hoặc bỏ nối đất sẽ càng nguy hiểm.",
+       "bk": 5
       },
       {
        "q": "Hệ số tiếp xúc α trong công thức U_tx = α . U_đ có giá trị như thế nào?",
@@ -7423,7 +7459,8 @@ window.__DIEN_DATA__ = {
         "α luôn bằng 1"
        ],
        "a": 1,
-       "why": "U_tx = α·U_đ; α là phần điện áp thực sự đặt lên người nên luôn ≤ 1, trường hợp xấu nhất α = 1."
+       "why": "U_tx = α·U_đ; α là phần điện áp thực sự đặt lên người nên luôn ≤ 1, trường hợp xấu nhất α = 1.",
+       "bk": 5
       },
       {
        "q": "Theo nghiên cứu, đường đi dòng điện nào qua người được xem là nguy hiểm nhất?",
@@ -7434,7 +7471,8 @@ window.__DIEN_DATA__ = {
         "Từ tay phải qua chân"
        ],
        "a": 2,
-       "why": "Đường đầu – tay đi qua não và tim với tỷ lệ dòng qua tim cao nhất (khoảng 7%), dễ gây rung tim và tử vong."
+       "why": "Đường đầu – tay đi qua não và tim với tỷ lệ dòng qua tim cao nhất (khoảng 7%), dễ gây rung tim và tử vong.",
+       "bk": 3
       },
       {
        "q": "Đường đi nào của dòng điện có tỷ lệ dòng điện qua tim thấp nhất?",
@@ -7445,7 +7483,8 @@ window.__DIEN_DATA__ = {
         "Từ đầu qua tay"
        ],
        "a": 0,
-       "why": "Đường chân – chân chỉ đi qua chi dưới, xa tim; tỷ lệ dòng qua tim thấp nhất (khoảng 0,4%)."
+       "why": "Đường chân – chân chỉ đi qua chi dưới, xa tim; tỷ lệ dòng qua tim thấp nhất (khoảng 0,4%).",
+       "bk": 3
       },
       {
        "q": "Đường đi nào của dòng điện có tỷ lệ dòng điện qua tim cao nhất?",
@@ -7456,7 +7495,8 @@ window.__DIEN_DATA__ = {
         "Từ đầu qua tay"
        ],
        "a": 3,
-       "why": "Đường đầu – tay có tỷ lệ dòng qua tim cao nhất (khoảng 7%), cao hơn đầu – chân và tay – chân."
+       "why": "Đường đầu – tay có tỷ lệ dòng qua tim cao nhất (khoảng 7%), cao hơn đầu – chân và tay – chân.",
+       "bk": 3
       },
       {
        "q": "Tần số dòng điện qua người được xem là nguy hiểm nhất nằm trong khoảng nào?",
@@ -7467,7 +7507,8 @@ window.__DIEN_DATA__ = {
         "Trên 10.000Hz"
        ],
        "a": 1,
-       "why": "Tần số 25–100 Hz gây rung tim mạnh nhất; tần số công nghiệp 50/60 Hz nằm trong vùng này."
+       "why": "Tần số 25–100 Hz gây rung tim mạnh nhất; tần số công nghiệp 50/60 Hz nằm trong vùng này.",
+       "bk": 3
       },
       {
        "q": "Tần số dòng điện công nghiệp (rất nguy hiểm cho người) nằm trong khoảng nào?",
@@ -7478,7 +7519,8 @@ window.__DIEN_DATA__ = {
         "500Hz đến 1000Hz"
        ],
        "a": 1,
-       "why": "Lưới điện công nghiệp và dân dụng dùng 50 Hz (Việt Nam) hoặc 60 Hz, đều nằm trong vùng nguy hiểm nhất."
+       "why": "Lưới điện công nghiệp và dân dụng dùng 50 Hz (Việt Nam) hoặc 60 Hz, đều nằm trong vùng nguy hiểm nhất.",
+       "bk": 3
       },
       {
        "q": "Khi tần số dòng điện tăng lên trên 1000Hz, mức độ nguy hiểm đối với người sẽ như thế nào?",
@@ -7489,7 +7531,8 @@ window.__DIEN_DATA__ = {
         "Gây tử vong tức thì"
        ],
        "a": 1,
-       "why": "Trên 1000 Hz, hiệu ứng bề mặt làm dòng tập trung ở da nên ít qua tim hơn; tuy vậy vẫn gây bỏng và tổn thương da."
+       "why": "Trên 1000 Hz, hiệu ứng bề mặt làm dòng tập trung ở da nên ít qua tim hơn; tuy vậy vẫn gây bỏng và tổn thương da.",
+       "bk": 3
       },
       {
        "q": "Thời gian tác dụng của dòng điện qua người càng lâu thì điện trở người R_ng sẽ như thế nào?",
@@ -7500,7 +7543,8 @@ window.__DIEN_DATA__ = {
         "Chỉ thay đổi khi có dòng một chiều"
        ],
        "a": 1,
-       "why": "Thời gian càng dài, da bị nung nóng, lớp sừng bị chọc thủng và mồ hôi thoát ra làm R_ng giảm, dòng qua người tăng."
+       "why": "Thời gian càng dài, da bị nung nóng, lớp sừng bị chọc thủng và mồ hôi thoát ra làm R_ng giảm, dòng qua người tăng.",
+       "bk": 3
       },
       {
        "q": "Khi người làm việc trong môi trường nóng, ẩm, nhiều bụi, hóa chất, điện trở người R sẽ thay ng đổi như thế nào?",
@@ -7511,7 +7555,8 @@ window.__DIEN_DATA__ = {
         "Chỉ tăng khi có dòng một chiều"
        ],
        "a": 1,
-       "why": "Môi trường nóng, ẩm, bụi, hóa chất làm da dẫn điện tốt hơn và ăn mòn lớp sừng, nên R_ng giảm nhiều."
+       "why": "Môi trường nóng, ẩm, bụi, hóa chất làm da dẫn điện tốt hơn và ăn mòn lớp sừng, nên R_ng giảm nhiều.",
+       "bk": 3
       },
       {
        "q": "Dòng điện qua cơ thể có giá trị bao nhiêu khi U = 220V và R_ng = 2kΩ?",
@@ -7522,7 +7567,8 @@ window.__DIEN_DATA__ = {
         "220mA"
        ],
        "a": 2,
-       "why": "I = U/R = 220/2000 = 0,11 A = 110 mA."
+       "why": "I = U/R = 220/2000 = 0,11 A = 110 mA.",
+       "bk": 3
       },
       {
        "q": "Với các giá trị U = 220V, R_ng = 2kΩ và I_ng = 110mA, so với ngưỡng an toàn 10mA thì kết luận là gì?",
@@ -7533,7 +7579,8 @@ window.__DIEN_DATA__ = {
         "Chỉ gây cảm giác tê nhẹ"
        ],
        "a": 1,
-       "why": "110 mA lớn gấp 11 lần ngưỡng 10 mA, đủ gây co cơ, rối loạn hô hấp và rung tim nếu kéo dài."
+       "why": "110 mA lớn gấp 11 lần ngưỡng 10 mA, đủ gây co cơ, rối loạn hô hấp và rung tim nếu kéo dài.",
+       "bk": 3
       }
      ]
     },
@@ -7553,7 +7600,8 @@ window.__DIEN_DATA__ = {
         "Không phụ thuộc yếu tố nào"
        ],
        "a": 0,
-       "why": "Dòng chạm đất phụ thuộc điện áp, tổng trở mạng, chế độ nối đất trung tính (TT/TN/IT) và điện trở nối đất, không phụ thuộc màu vỏ hay chiều dài dây."
+       "why": "Dòng chạm đất phụ thuộc điện áp, tổng trở mạng, chế độ nối đất trung tính (TT/TN/IT) và điện trở nối đất, không phụ thuộc màu vỏ hay chiều dài dây.",
+       "bk": 6
       },
       {
        "q": "Trong mạng điện người ta phân tích an toàn để làm gì?",
@@ -7564,7 +7612,8 @@ window.__DIEN_DATA__ = {
         "Xác định tiết diện dây dẫn phù hợp với tải"
        ],
        "a": 0,
-       "why": "Phân tích an toàn nhằm xác định dòng qua người và điện áp tiếp xúc trong các tình huống chạm khác nhau, từ đó chọn biện pháp bảo vệ phù hợp."
+       "why": "Phân tích an toàn nhằm xác định dòng qua người và điện áp tiếp xúc trong các tình huống chạm khác nhau, từ đó chọn biện pháp bảo vệ phù hợp.",
+       "bk": 6
       },
       {
        "q": "Trung tính cách điện đối với đất là trường hợp nào?",
@@ -7575,7 +7624,8 @@ window.__DIEN_DATA__ = {
         "Trung tính luôn bằng điện áp pha"
        ],
        "a": 0,
-       "why": "Trung tính cách điện là trung tính máy biến áp/máy phát không nối trực tiếp đất hoặc nối qua tổng trở lớn; đây là đặc trưng của mạng IT."
+       "why": "Trung tính cách điện là trung tính máy biến áp/máy phát không nối trực tiếp đất hoặc nối qua tổng trở lớn; đây là đặc trưng của mạng IT.",
+       "bk": 6
       },
       {
        "q": "Trung tính trực tiếp nối đất là trường hợp nào?",
@@ -7586,7 +7636,8 @@ window.__DIEN_DATA__ = {
         "Trung tính không tồn tại trong mạng điện"
        ],
        "a": 0,
-       "why": "Trung tính trực tiếp nối đất là trung tính nối trực tiếp hoặc qua điện trở bé xuống đất; thường gặp ở mạng TT và TN."
+       "why": "Trung tính trực tiếp nối đất là trung tính nối trực tiếp hoặc qua điện trở bé xuống đất; thường gặp ở mạng TT và TN.",
+       "bk": 6
       },
       {
        "q": "Khi người chạm trực tiếp vào hai cực của lưới điện đơn giản (U ≤ 1000V), công thức nào đúng?",
@@ -7597,18 +7648,20 @@ window.__DIEN_DATA__ = {
         "U_tx = U_pha / 2"
        ],
        "a": 0,
-       "why": "Khi chạm đồng thời hai cực, người bị đặt giữa hai cực nên chịu toàn bộ điện áp pha: U_tx = U_ng = U_pha."
+       "why": "Khi chạm đồng thời hai cực, người bị đặt giữa hai cực nên chịu toàn bộ điện áp pha: U_tx = U_ng = U_pha.",
+       "bk": 6
       },
       {
        "q": "Điều kiện an toàn khi chạm trực tiếp vào 2 cực mạng điện đơn giản là gì?",
        "opts": [
-        "U < U và t ≤ t pha cp tx cp",
+        "U_tx < U_cp và t_tx ≤ t_cp",
         "U luôn lớn hơn Upha cp",
         "Không cần điều kiện gì",
         "Chỉ cần t_tx ≤ 1 giây"
        ],
        "a": 0,
-       "why": "Điều kiện an toàn là điện áp tiếp xúc nhỏ hơn giới hạn cho phép và thời gian tiếp xúc không vượt quá thời gian cho phép: U_pha < U_cp và t_tx ≤ t_cp."
+       "why": "Điều kiện an toàn là điện áp tiếp xúc nhỏ hơn giới hạn cho phép và thời gian tiếp xúc không vượt quá thời gian cho phép: U_pha < U_cp và t_tx ≤ t_cp.",
+       "bk": 6
       },
       {
        "q": "Khi chạm vào một dây của mạng không nối đất (mạng cách ly) ở trạng thái bình thường, I_ng được tính theo công thức nào?",
@@ -7619,7 +7672,8 @@ window.__DIEN_DATA__ = {
         "I_ng = 2U_pha / R_cđ"
        ],
        "a": 0,
-       "why": "Trong mạng cách ly, dòng đi qua người nối tiếp với điện trở cách điện của dây còn lại xuống đất: I_ng = U_pha/(2R_ng + R_cđ)."
+       "why": "Trong mạng cách ly, dòng đi qua người nối tiếp với điện trở cách điện của dây còn lại xuống đất: I_ng = U_pha/(2R_ng + R_cđ).",
+       "bk": 6
       },
       {
        "q": "Trong mạng điện có U_pha = 220V, R_ng = 1kΩ, I_cp ≤ 10mA, để đảm bảo an toàn thì giá trị R_cđ tối thiểu cần có là bao nhiêu?",
@@ -7630,7 +7684,8 @@ window.__DIEN_DATA__ = {
         "R_cđ ≥ 50kΩ"
        ],
        "a": 2,
-       "why": "Từ I = 220/(2·1000 + R_cđ) ≤ 0,01 A suy ra 2000 + R_cđ ≥ 22000, vậy R_cđ ≥ 20 kΩ."
+       "why": "Từ I = 220/(2·1000 + R_cđ) ≤ 0,01 A suy ra 2000 + R_cđ ≥ 22000, vậy R_cđ ≥ 20 kΩ.",
+       "bk": 6
       },
       {
        "q": "Khi chạm vào một dây trong khi dây còn lại bị ngắn mạch xuống đất, dòng điện qua cơ thể I_ng được xác định theo công thức nào? (bỏ qua R_dây)",
@@ -7641,7 +7696,8 @@ window.__DIEN_DATA__ = {
         "I_ng = R_ng / R_nền"
        ],
        "a": 0,
-       "why": "Khi dây còn lại đã chạm đất, dòng qua người khép kín qua R_ng và điện trở nền: I_ng = U_pha/(R_ng + R_nền)."
+       "why": "Khi dây còn lại đã chạm đất, dòng qua người khép kín qua R_ng và điện trở nền: I_ng = U_pha/(R_ng + R_nền).",
+       "bk": 6
       },
       {
        "q": "Giá trị dòng điện qua cơ thể I_ng = ......................... khi U_pha = 220V, R_ng = 2kΩ, R_nền = 10kΩ",
@@ -7652,7 +7708,8 @@ window.__DIEN_DATA__ = {
         "38mA"
        ],
        "a": 1,
-       "why": "I = 220/(2000 + 10000) = 220/12000 ≈ 0,0183 A = 18 mA."
+       "why": "I = 220/(2000 + 10000) = 220/12000 ≈ 0,0183 A = 18 mA.",
+       "bk": 6
       },
       {
        "q": "Dòng điện qua người I_ng được xác định theo công thức nào? Trong mạng có trung tính nối đất, khi người chạm vào dây pha.",
@@ -7663,7 +7720,8 @@ window.__DIEN_DATA__ = {
         "I_ng = U_pha . R_ng"
        ],
        "a": 0,
-       "why": "Trong mạng trung tính nối đất, dòng từ dây pha qua người xuống đất rồi về trung tính nguồn; công thức rút gọn là I_ng = U_pha/(R_ng + R_nền) (bỏ qua điện trở nối đất hệ thống)."
+       "why": "Trong mạng trung tính nối đất, dòng từ dây pha qua người xuống đất rồi về trung tính nguồn; công thức rút gọn là I_ng = U_pha/(R_ng + R_nền) (bỏ qua điện trở nối đất hệ thống).",
+       "bk": 6
       },
       {
        "q": "Trong mạng có 2 dây nối đất, khi người chạm vào dây pha, điện áp tiếp xúc U_tx bằng bao nhiêu?",
@@ -7674,7 +7732,8 @@ window.__DIEN_DATA__ = {
         "U_tx = 2U_pha"
        ],
        "a": 0,
-       "why": "Khi chạm dây pha trong mạng hai dây nối đất, điểm chạm có điện áp pha so với đất nên U_tx ≈ U_pha."
+       "why": "Khi chạm dây pha trong mạng hai dây nối đất, điểm chạm có điện áp pha so với đất nên U_tx ≈ U_pha.",
+       "bk": 6
       },
       {
        "q": "Trong mạng có 2 dây nối đất, khi người chạm vào dây trung tính, U phụ thuộc vào đại lượng tx nào?",
@@ -7685,7 +7744,8 @@ window.__DIEN_DATA__ = {
         "Không phụ thuộc yếu tố nào"
        ],
        "a": 0,
-       "why": "Khi chạm dây trung tính, điện áp tiếp xúc là điện áp của điểm chạm so với đất, phụ thuộc dòng tải và sụt áp trên dây N."
+       "why": "Khi chạm dây trung tính, điện áp tiếp xúc là điện áp của điểm chạm so với đất, phụ thuộc dòng tải và sụt áp trên dây N.",
+       "bk": 6
       },
       {
        "q": "Trên thực tế mạng 220/380V, giá trị U_tx max thường bằng bao nhiêu phần trăm U_pha?",
@@ -7696,7 +7756,8 @@ window.__DIEN_DATA__ = {
         "20%"
        ],
        "a": 1,
-       "why": "Sụt áp trên dây trung tính thực tế thường nhỏ hơn 5% U_pha; nếu lớn hơn cần kiểm tra tiết diện dây và cân bằng tải."
+       "why": "Sụt áp trên dây trung tính thực tế thường nhỏ hơn 5% U_pha; nếu lớn hơn cần kiểm tra tiết diện dây và cân bằng tải.",
+       "bk": 6
       },
       {
        "q": "Điện áp tiếp xúc trong trường hợp chạm gián tiếp được tính theo công thức nào?",
@@ -7707,7 +7768,8 @@ window.__DIEN_DATA__ = {
         "U_tx = U_ch / U_đ"
        ],
        "a": 0,
-       "why": "Điện áp tiếp xúc khi chạm gián tiếp bằng điện áp trên vỏ trừ điện áp tại điểm chạm: U_tx = U_đ − U_ch."
+       "why": "Điện áp tiếp xúc khi chạm gián tiếp bằng điện áp trên vỏ trừ điện áp tại điểm chạm: U_tx = U_đ − U_ch.",
+       "bk": 5
       },
       {
        "q": "Điện áp bước được định nghĩa là gì?",
@@ -7718,7 +7780,8 @@ window.__DIEN_DATA__ = {
         "Điện áp định mức của máy biến áp"
        ],
        "a": 0,
-       "why": "Điện áp bước là chênh lệch điện thế giữa hai chân khi người đi vào vùng đất có dòng sự cố tản xuống."
+       "why": "Điện áp bước là chênh lệch điện thế giữa hai chân khi người đi vào vùng đất có dòng sự cố tản xuống.",
+       "bk": 5
       },
       {
        "q": "Công thức nào thể hiện đúng điện áp bước U_b theo điện áp hai chân?",
@@ -7729,7 +7792,8 @@ window.__DIEN_DATA__ = {
         "U_b = U_ch1 / U_ch2"
        ],
        "a": 0,
-       "why": "Hai chân đặt tại hai điểm có điện thế khác nhau nên U_b bằng hiệu điện thế giữa hai điểm: U_b = U_ch1 − U_ch2."
+       "why": "Hai chân đặt tại hai điểm có điện thế khác nhau nên U_b bằng hiệu điện thế giữa hai điểm: U_b = U_ch1 − U_ch2.",
+       "bk": 5
       },
       {
        "q": "Trong công thức tính điện áp bước, độ dài khoảng bước chân người a thường được lấy bằng bao nhiêu?",
@@ -7740,7 +7804,8 @@ window.__DIEN_DATA__ = {
         "1,2m"
        ],
        "a": 2,
-       "why": "Giáo trình lấy độ dài bước chân trung bình a = 0,8 m để tính điện áp bước."
+       "why": "Giáo trình lấy độ dài bước chân trung bình a = 0,8 m để tính điện áp bước.",
+       "bk": 5
       },
       {
        "q": "Ở khoảng cách bao xa tính từ điểm chạm đất, điện áp bước có thể được xem gần bằng không (U_b = 0)?",
@@ -7751,7 +7816,8 @@ window.__DIEN_DATA__ = {
         "50m"
        ],
        "a": 2,
-       "why": "Khi cách điểm chạm đất từ 20 m trở ra, mật độ dòng tản nhỏ, gradien điện thế gần bằng 0 nên có thể coi U_b ≈ 0."
+       "why": "Khi cách điểm chạm đất từ 20 m trở ra, mật độ dòng tản nhỏ, gradien điện thế gần bằng 0 nên có thể coi U_b ≈ 0.",
+       "bk": 5
       },
       {
        "q": "Khi người đứng chụm hai chân lại (a→0), giá trị điện áp bước U_b sẽ như thế nào?",
@@ -7762,7 +7828,8 @@ window.__DIEN_DATA__ = {
         "U_b bằng U_pha"
        ],
        "a": 0,
-       "why": "Khi chụm hai chân (a → 0), hai chân cùng một điểm nên không có chênh lệch điện thế, U_b = 0; nhưng vẫn có thể bị giật do tiếp xúc."
+       "why": "Khi chụm hai chân (a → 0), hai chân cùng một điểm nên không có chênh lệch điện thế, U_b = 0; nhưng vẫn có thể bị giật do tiếp xúc.",
+       "bk": 5
       }
      ]
     },
@@ -7782,7 +7849,8 @@ window.__DIEN_DATA__ = {
         "21 tuổi trở lên"
        ],
        "a": 1,
-       "why": "Người làm nghề điện phải từ 18 tuổi, đủ sức khỏe, có chuyên môn và được huấn luyện an toàn theo quy định."
+       "why": "Người làm nghề điện phải từ 18 tuổi, đủ sức khỏe, có chuyên môn và được huấn luyện an toàn theo quy định.",
+       "bk": 1
       },
       {
        "q": "Trong thời gian làm việc liên quan đến điện, cần tối thiểu bao nhiêu người tham gia?",
@@ -7793,7 +7861,8 @@ window.__DIEN_DATA__ = {
         "4 người"
        ],
        "a": 1,
-       "why": "Làm việc điện phải có ít nhất hai người: một người thực hiện, một người theo dõi/kiểm tra và ứng cứu khi cần."
+       "why": "Làm việc điện phải có ít nhất hai người: một người thực hiện, một người theo dõi/kiểm tra và ứng cứu khi cần.",
+       "bk": 11
       },
       {
        "q": "Việc nối đất các bộ phận kim khí của thiết bị điện nhằm mục đích gì?",
@@ -7804,7 +7873,8 @@ window.__DIEN_DATA__ = {
         "Tăng công suất tiêu thụ của thiết bị"
        ],
        "a": 1,
-       "why": "Nối đất vỏ kim loại giữ điện thế vỏ gần 0 khi cách điện hỏng, đồng thời tạo đường dòng sự cố để MCB/RCD cắt mạch."
+       "why": "Nối đất vỏ kim loại giữ điện thế vỏ gần 0 khi cách điện hỏng, đồng thời tạo đường dòng sự cố để MCB/RCD cắt mạch.",
+       "bk": 7
       },
       {
        "q": "Dây dẫn điện đặt ngầm cần được đặt trong loại ống bảo vệ nào?",
@@ -7815,7 +7885,8 @@ window.__DIEN_DATA__ = {
         "Ống giấy"
        ],
        "a": 1,
-       "why": "Ống kim loại bảo vệ cơ học, chịu lực và tản nhiệt tốt cho dây đặt ngầm; ống nhựa mềm hoặc ống giấy không đảm bảo."
+       "why": "Ống kim loại bảo vệ cơ học, chịu lực và tản nhiệt tốt cho dây đặt ngầm; ống nhựa mềm hoặc ống giấy không đảm bảo.",
+       "bk": 17
       },
       {
        "q": "Bảo vệ chính chống tiếp xúc điện trực tiếp bao gồm biện pháp nào?",
@@ -7826,7 +7897,8 @@ window.__DIEN_DATA__ = {
         "Không cần biện pháp nào đặc biệt"
        ],
        "a": 0,
-       "why": "Bảo vệ chính chống tiếp xúc trực tiếp gồm cách điện đúng cấp, che chắn/rào chắn, giữ khoảng cách và dùng điện áp cực thấp."
+       "why": "Bảo vệ chính chống tiếp xúc trực tiếp gồm cách điện đúng cấp, che chắn/rào chắn, giữ khoảng cách và dùng điện áp cực thấp.",
+       "bk": 4
       },
       {
        "q": "Bảo vệ phụ chống tiếp xúc điện trực tiếp thường sử dụng thiết bị gì?",
@@ -7837,7 +7909,8 @@ window.__DIEN_DATA__ = {
         "Đèn báo hiệu"
        ],
        "a": 1,
-       "why": "RCD là bảo vệ phụ chống tiếp xúc trực tiếp: phát hiện dòng rò và cắt nhanh, nhưng không thay thế cách điện và che chắn."
+       "why": "RCD là bảo vệ phụ chống tiếp xúc trực tiếp: phát hiện dòng rò và cắt nhanh, nhưng không thay thế cách điện và che chắn.",
+       "bk": 4
       },
       {
        "q": "Biện pháp bảo vệ chống tiếp xúc điện gián tiếp bao gồm những gì?",
@@ -7848,7 +7921,8 @@ window.__DIEN_DATA__ = {
         "Không cần biện pháp bảo vệ nào"
        ],
        "a": 0,
-       "why": "Chống tiếp xúc gián tiếp bằng nối đất vỏ, nối vỏ với PE/PEN và dùng thiết bị cắt nguồn tự động khi có dòng sự cố."
+       "why": "Chống tiếp xúc gián tiếp bằng nối đất vỏ, nối vỏ với PE/PEN và dùng thiết bị cắt nguồn tự động khi có dòng sự cố.",
+       "bk": 7
       },
       {
        "q": "Trong sơ đồ nối đất hạ áp, chữ cái T (Terre) có ý nghĩa gì?",
@@ -7859,7 +7933,8 @@ window.__DIEN_DATA__ = {
         "Kết hợp"
        ],
        "a": 0,
-       "why": "Chữ T (Terre) chỉ trung tính nguồn nối trực tiếp xuống đất; đây là chữ đầu trong mã TT, TN."
+       "why": "Chữ T (Terre) chỉ trung tính nguồn nối trực tiếp xuống đất; đây là chữ đầu trong mã TT, TN.",
+       "bk": 6
       },
       {
        "q": "Trong sơ đồ nối đất hạ áp, chữ cái N (Neutral) có ý nghĩa gì?",
@@ -7870,7 +7945,8 @@ window.__DIEN_DATA__ = {
         "Phân biệt, tách rời"
        ],
        "a": 1,
-       "why": "Chữ N (Neutral) chỉ dây trung tính; trong mã TN, chữ N thứ hai chỉ vỏ thiết bị nối với dây trung tính bảo vệ."
+       "why": "Chữ N (Neutral) chỉ dây trung tính; trong mã TN, chữ N thứ hai chỉ vỏ thiết bị nối với dây trung tính bảo vệ.",
+       "bk": 6
       },
       {
        "q": "Trong sơ đồ nối đất hạ áp, chữ cái I (Insulation) có ý nghĩa gì?",
@@ -7881,7 +7957,8 @@ window.__DIEN_DATA__ = {
         "Kết hợp"
        ],
        "a": 2,
-       "why": "Chữ I (Insulation) chỉ trung tính nguồn cách ly với đất hoặc nối qua tổng trở lớn; đây là đặc trưng của mạng IT."
+       "why": "Chữ I (Insulation) chỉ trung tính nguồn cách ly với đất hoặc nối qua tổng trở lớn; đây là đặc trưng của mạng IT.",
+       "bk": 6
       },
       {
        "q": "Chữ cái thứ nhất trong tên gọi sơ đồ nối đất (ví dụ TN, TT, IT) thể hiện điều gì?",
@@ -7892,7 +7969,8 @@ window.__DIEN_DATA__ = {
         "Số lượng dây pha trong mạng"
        ],
        "a": 1,
-       "why": "Chữ cái thứ nhất mô tả tính chất trung tính nguồn: T nối đất trực tiếp, I cách ly với đất."
+       "why": "Chữ cái thứ nhất mô tả tính chất trung tính nguồn: T nối đất trực tiếp, I cách ly với đất.",
+       "bk": 6
       },
       {
        "q": "Chữ cái thứ hai trong tên gọi sơ đồ nối đất thể hiện điều gì?",
@@ -7903,7 +7981,8 @@ window.__DIEN_DATA__ = {
         "Công suất của tải"
        ],
        "a": 0,
-       "why": "Chữ cái thứ hai mô tả cách bảo vệ vỏ thiết bị: T nối đất riêng, N nối với trung tính nguồn."
+       "why": "Chữ cái thứ hai mô tả cách bảo vệ vỏ thiết bị: T nối đất riêng, N nối với trung tính nguồn.",
+       "bk": 6
       },
       {
        "q": "Hệ thống TN-S có đặc điểm gì về dây trung tính N và dây bảo vệ PE?",
@@ -7914,7 +7993,8 @@ window.__DIEN_DATA__ = {
         "Chỉ có dây PE mà không có dây N"
        ],
        "a": 1,
-       "why": "TN-S: dây N và PE tách riêng từ nguồn đến tải, nên PE không mang dòng làm việc."
+       "why": "TN-S: dây N và PE tách riêng từ nguồn đến tải, nên PE không mang dòng làm việc.",
+       "bk": 6
       },
       {
        "q": "Hệ thống TN-C có đặc điểm gì về dây trung tính N và dây bảo vệ PE?",
@@ -7925,7 +8005,8 @@ window.__DIEN_DATA__ = {
         "Chỉ dùng cho mạng điện một chiều"
        ],
        "a": 0,
-       "why": "TN-C: N và PE dùng chung một dây PEN; vì PEN mang dòng làm việc nên không được lắp RCD trực tiếp trên PEN."
+       "why": "TN-C: N và PE dùng chung một dây PEN; vì PEN mang dòng làm việc nên không được lắp RCD trực tiếp trên PEN.",
+       "bk": 6
       },
       {
        "q": "Hệ thống TN-C-S có đặc điểm gì?",
@@ -7936,7 +8017,8 @@ window.__DIEN_DATA__ = {
         "Không áp dụng dây bảo vệ PE"
        ],
        "a": 0,
-       "why": "TN-C-S: phần đầu dùng chung PEN, sau điểm tách thì N và PE đi riêng; không được nối lại PE với N sau điểm tách."
+       "why": "TN-C-S: phần đầu dùng chung PEN, sau điểm tách thì N và PE đi riêng; không được nối lại PE với N sau điểm tách.",
+       "bk": 6
       },
       {
        "q": "Hệ thống TT (trung tính trực tiếp nối đất) có đặc điểm gì?",
@@ -7947,7 +8029,8 @@ window.__DIEN_DATA__ = {
         "Chỉ dùng cho lưới điện cao áp"
        ],
        "a": 0,
-       "why": "TT: trung tính nguồn nối đất tại nguồn, vỏ thiết bị nối cọc nối đất riêng; hai hệ thống nối đất độc lập, vỏ không nối với trung tính."
+       "why": "TT: trung tính nguồn nối đất tại nguồn, vỏ thiết bị nối cọc nối đất riêng; hai hệ thống nối đất độc lập, vỏ không nối với trung tính.",
+       "bk": 6
       },
       {
        "q": "Hệ thống IT (trung tính cách ly) có đặc điểm gì?",
@@ -7958,7 +8041,8 @@ window.__DIEN_DATA__ = {
         "Chỉ dùng cho mạng điện dân dụng thông thường"
        ],
        "a": 0,
-       "why": "IT: trung tính nguồn cách ly với đất hoặc nối qua tổng trở lớn, vỏ thiết bị nối đất; phù hợp nơi cần cấp điện liên tục."
+       "why": "IT: trung tính nguồn cách ly với đất hoặc nối qua tổng trở lớn, vỏ thiết bị nối đất; phù hợp nơi cần cấp điện liên tục.",
+       "bk": 6
       },
       {
        "q": "Hệ thống nối đất nào thường được sử dụng cho bệnh viện hoặc nhà máy công nghiệp cần cấp điện liên tục cao nhất?",
@@ -7968,7 +8052,8 @@ window.__DIEN_DATA__ = {
         "TN-S"
        ],
        "a": 1,
-       "why": "IT cho phép tiếp tục cấp điện khi một pha chạm đất và có giám sát cách điện, nên dùng cho bệnh viện, phòng mổ, nhà máy cần liên tục."
+       "why": "IT cho phép tiếp tục cấp điện khi một pha chạm đất và có giám sát cách điện, nên dùng cho bệnh viện, phòng mổ, nhà máy cần liên tục.",
+       "bk": 6
       },
       {
        "q": "Hệ thống nối đất nào KHÔNG cho phép lắp đặt thiết bị chống dòng rò RCD?",
@@ -7978,7 +8063,8 @@ window.__DIEN_DATA__ = {
         "IT"
        ],
        "a": 1,
-       "why": "TN-C không được lắp RCD vì dòng làm việc trên dây PEN sẽ đi qua RCD gây tác động nhầm; chỉ lắp sau điểm tách PEN thành PE và N."
+       "why": "TN-C không được lắp RCD vì dòng làm việc trên dây PEN sẽ đi qua RCD gây tác động nhầm; chỉ lắp sau điểm tách PEN thành PE và N.",
+       "bk": 7
       },
       {
        "q": "Trong hệ thống TN, sự cố chạm đất một pha thường trở thành sự cố gì?",
@@ -7989,7 +8075,8 @@ window.__DIEN_DATA__ = {
         "Sự cố mất pha hoàn toàn"
        ],
        "a": 0,
-       "why": "Trong TN, vỏ nối với trung tính nguồn nên chạm đất tạo vòng ngắn mạch một pha, dòng lớn làm MCB/cầu chì hoặc RCD cắt."
+       "why": "Trong TN, vỏ nối với trung tính nguồn nên chạm đất tạo vòng ngắn mạch một pha, dòng lớn làm MCB/cầu chì hoặc RCD cắt.",
+       "bk": 6
       },
       {
        "q": "Trong hệ thống IT, sự cố chạm đất một pha có dẫn đến ngắn mạch một pha ngay lập tức hay không?",
@@ -8000,7 +8087,8 @@ window.__DIEN_DATA__ = {
         "Không thể xảy ra sự cố chạm đất trong hệ IT"
        ],
        "a": 1,
-       "why": "Trong IT, trung tính cách ly nên chạm một pha xuống đất chỉ tạo dòng nhỏ qua điện trở cách điện/điện dung, không phải ngắn mạch; hệ thống vẫn cấp điện và cảnh báo."
+       "why": "Trong IT, trung tính cách ly nên chạm một pha xuống đất chỉ tạo dòng nhỏ qua điện trở cách điện/điện dung, không phải ngắn mạch; hệ thống vẫn cấp điện và cảnh báo.",
+       "bk": 6
       },
       {
        "q": "Trong hệ thống IT, sự cố chạm đất một pha có dẫn đến ngắn mạch một pha ngay lập tức hay không?",
@@ -8011,7 +8099,8 @@ window.__DIEN_DATA__ = {
         "Không thể xảy ra sự cố chạm đất trong hệ IT"
        ],
        "a": 1,
-       "why": "Trong IT, chạm một pha xuống đất chỉ tạo dòng nhỏ qua điện trở cách điện/điện dung, không phải ngắn mạch; hệ thống vẫn cấp điện và cảnh báo."
+       "why": "Trong IT, chạm một pha xuống đất chỉ tạo dòng nhỏ qua điện trở cách điện/điện dung, không phải ngắn mạch; hệ thống vẫn cấp điện và cảnh báo.",
+       "bk": 6
       },
       {
        "q": "Aptomat (Áp tô mát) có chức năng chính là gì?",
@@ -8022,7 +8111,8 @@ window.__DIEN_DATA__ = {
         "Chỉ dùng để đo dòng điện rò"
        ],
        "a": 1,
-       "why": "Aptomat đóng cắt hạ áp và bảo vệ quá tải bằng phần tử nhiệt, bảo vệ ngắn mạch bằng phần tử điện từ."
+       "why": "Aptomat đóng cắt hạ áp và bảo vệ quá tải bằng phần tử nhiệt, bảo vệ ngắn mạch bằng phần tử điện từ.",
+       "bk": 7
       },
       {
        "q": "Phần tử nhiệt (thanh lưỡng kim) trong Aptomat có nhiệm vụ bảo vệ trường hợp nào?",
@@ -8033,7 +8123,8 @@ window.__DIEN_DATA__ = {
         "Không có chức năng bảo vệ nào"
        ],
        "a": 0,
-       "why": "Thanh lưỡng kim cong dần khi bị đốt nóng bởi dòng quá tải, tác động chậm; đây là bảo vệ quá tải, không phải ngắn mạch."
+       "why": "Thanh lưỡng kim cong dần khi bị đốt nóng bởi dòng quá tải, tác động chậm; đây là bảo vệ quá tải, không phải ngắn mạch.",
+       "bk": 7
       },
       {
        "q": "RCD (Aptomat chống rò) có sẵn trên thị trường với các mức dòng rò I ∆N phổ biến nào?",
@@ -8044,7 +8135,8 @@ window.__DIEN_DATA__ = {
         "1kA, 2kA, 5kA"
        ],
        "a": 0,
-       "why": "RCD thường có các mức dòng rò 10 mA, 30 mA, 100 mA, 0,3 A, 0,5 A; 30 mA dùng bảo vệ người, 300 mA dùng chống cháy."
+       "why": "RCD thường có các mức dòng rò 10 mA, 30 mA, 100 mA, 0,3 A, 0,5 A; 30 mA dùng bảo vệ người, 300 mA dùng chống cháy.",
+       "bk": 7
       },
       {
        "q": "Thời gian cắt tối đa cho phép của RCD để đảm bảo an toàn khi xảy ra sự cố cách điện là bao nhiêu?",
@@ -8055,7 +8147,8 @@ window.__DIEN_DATA__ = {
         "5 giây"
        ],
        "a": 1,
-       "why": "Với bảo vệ bổ sung cho người, RCD 30 mA phải cắt trong thời gian không vượt quá 0,2 s để hạn chế năng lượng qua cơ thể."
+       "why": "Với bảo vệ bổ sung cho người, RCD 30 mA phải cắt trong thời gian không vượt quá 0,2 s để hạn chế năng lượng qua cơ thể.",
+       "bk": 7
       },
       {
        "q": "RCD sử dụng trong lắp đặt điện dân dụng cần được kiểm tra hoạt động tối thiểu bao lâu một lần?",
@@ -8066,7 +8159,8 @@ window.__DIEN_DATA__ = {
         "1 năm"
        ],
        "a": 2,
-       "why": "Nên bấm nút TEST hàng tháng và kiểm tra định kỳ ít nhất 6 tháng một lần đối với lắp đặt dân dụng."
+       "why": "Nên bấm nút TEST hàng tháng và kiểm tra định kỳ ít nhất 6 tháng một lần đối với lắp đặt dân dụng.",
+       "bk": 7
       }
      ]
     }
