@@ -176,9 +176,23 @@ img { max-width: 100%; display: block; }
   flex: 0 0 auto;
   white-space: nowrap;
 }
+/* v282 — nhãn phiên bản trên thanh tiêu đề để nhận biết đã tải bản mới nhất sau khi F5/tải lại */
+.app-version {
+  flex: 0 0 auto;
+  align-self: center;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  color: var(--teal-deep);
+  background: #e0f6f4;
+  border-radius: 999px;
+  padding: 3px 8px;
+  white-space: nowrap;
+}
 @media (max-width: 380px) {
   .school { font-size: 8px; letter-spacing: 0.04em; padding: 5px 7px; }
   .brand-text small { display: none; }
+  .app-version { font-size: 10px; padding: 2px 6px; }
 }
 
 /* ===== Layout ===== */
@@ -2747,6 +2761,7 @@ details.exercise .answer, .exg-desc, .exset-ins {
         <small>Study &amp; Lookup</small>
       </span>
     </a>
+    <span class="app-version" title="Phiên bản ứng dụng">v282</span>
     <span class="school" aria-label="TRƯỜNG CĐKT-CN ĐỒNG NAI">TRƯỜNG CĐKT-CN ĐỒNG NAI</span>
   </header>
 
