@@ -307,7 +307,7 @@ img { max-width: 100%; display: block; }
   position: relative;
   display: flex;
   flex-direction: column;
-  height: 156px;
+  min-height: 156px;
   --inner: #fcfeff !important;
   background: var(--outer, #ece3d5);
   border: 1px solid color-mix(in srgb, var(--acc, #0f766e) 22%, #ddd2bf);
@@ -388,11 +388,9 @@ img { max-width: 100%; display: block; }
   letter-spacing: -0.01em;
   color: #ffffff;
   text-align: center;
+  /* v262 — Ten mon hien day du, khong cat bang dau "...": bo line-clamp/overflow
+     an, de ten dai tu xuong nhieu dong (can bang balance); the gian cao theo. */
   text-wrap: balance;
-  display: -webkit-box;
-  -webkit-line-clamp: 3;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
 }
 .subject-tile .st-code {
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
@@ -2041,6 +2039,10 @@ details.exercise .answer b { display: block; margin-bottom: 2px; font-size: 9px;
 .ex-ans .ex-chip { border-color: var(--teal); background: #effbfa; }
 .ex-chip.is-static { cursor: default; border-color: var(--line); background: #fff; }
 .exfb {
+  /* v244 — Mep trai khung Giai thich thang hang voi mep trai vong tron so cau,
+     can doc xuong: dich khung sang trai dung 34px (vong so .exn 26px + gap 8px
+     cua .exitem) nhu o dap an da lam o v219; mep phai giu nguyen. */
+  margin-left: -34px;
   margin-top: 8px;
   background: #f6fafb;
   border-left: 3px solid var(--teal);
@@ -2591,6 +2593,11 @@ details.exercise .answer, .exg-desc, .exset-ins {
 .exfb-why, .exfb-a, .exfb-av, details.exercise .answer,
 .exg-desc, .exset-ins, .doc p, .bk-result p, .exfb, .sym-info p {
   text-wrap: normal;
+  /* v243 — Tat gach noi tu dong o van dai can deu: tren Opera, hyphens:auto
+     ket hop justify lam hong khoang ngat dong (mat doan chu, dong thu nho hep
+     dan) du da bo pretty o v242; cac khoi can trai khong dat hyphens nen van
+     hien dung. Giu nguyen can deu hai ben, chi tat tu gach noi tu dong. */
+  hyphens: manual;
 }
 
 /* v218 — Làm nổi bật thân câu hỏi: tăng cỡ 13.5px -> 15px (đồng bộ token
@@ -2630,6 +2637,55 @@ details.exercise .answer, .exg-desc, .exset-ins {
   text-wrap: pretty;
 }
 
+
+/* v244 — Muc tai giao trinh Tieng Anh: the sach gon, nut tai dung tong the giao dien hien co. */
+.dl-book { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; margin-bottom: 12px; }
+.dl-book h3 { margin: 0 0 8px; font-size: 16px; color: var(--ink); }
+.dl-book p { margin: 0 0 8px; font-size: 14px; line-height: 1.6; color: var(--body); }
+.dl-source, .dl-meta { color: var(--muted); font-size: 13px; }
+.dl-btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 38px; padding: 7px 16px; border: 0; border-radius: 9px;
+  background: var(--teal); color: #fff; font: inherit; font-size: 14px; font-weight: 700;
+  cursor: pointer; touch-action: manipulation; white-space: nowrap; text-decoration: none;
+}
+.dl-btn:active { transform: scale(0.98); }
+.dl-btn-all { width: 100%; margin-top: 4px; }
+
+/* v242 — Hieu ung giu lau sap xep trong Bach Khoa: muc dang keo noi len, cac muc con lai truot de nhin. */
+.bk-dragging { position: relative; z-index: 6; opacity: .97; box-shadow: 0 10px 24px rgba(0,0,0,.18); border-radius: 10px; }
+
+/* v252 — Trong luc giu lau de sap xep Bach Khoa: tat chon chu/callout de trinh duyet khong chen menu ngu canh. */
+.bk-topic { -webkit-touch-callout: none; user-select: none; }
+.bk-sec[data-idx] { -webkit-touch-callout: none; }
+.bk-pressing { user-select: none !important; -webkit-user-select: none !important; }
+/* v254 — The mon o man hinh chinh cung giu lau sap xep duoc: tat callout/chon chu nhu cac muc Bach Khoa. */
+.subject-tile { -webkit-touch-callout: none; user-select: none; }
+
+/* v256 — O sap bi thay cho khi dang keo sap xep: vien net dut noi bat quanh the dich. */
+.bk-drop-target { outline: none; box-shadow: 0 0 0 2px var(--teal), inset 0 0 0 3px var(--teal); }
+
+/* v258 — O dich sap hoan vi noi bat hon khi dang keo luoi mon: vien net dut day + nen nhan. */
+.bk-drop-target { outline: none; box-shadow: 0 0 0 3px var(--teal), inset 0 0 0 3px var(--teal); background-color: color-mix(in srgb, var(--teal) 10%, transparent); }
+
+/* v260 — Vien o dich dep va gon hon: mot vong 2px mau teal om dung bo goc the,
+   kem lop hao quang mo 6px ben ngoai thay cho vong doi day co cu. */
+.bk-drop-target {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--teal), 0 0 0 6px color-mix(in srgb, var(--teal) 18%, transparent);
+  background-color: color-mix(in srgb, var(--teal) 8%, transparent);
+}
+
+/* v261 — Vien o dich phan biet ro voi vien chinh cua the: net dut teal lech ra
+   ngoai 3px, kem vong trong mo nhe va phong to nhe; chi hien khi the dang keo
+   that su sang o do (luc moi giu, tam the van trong o nha nen khong hien). */
+.bk-drop-target {
+  outline: 2px dashed var(--teal);
+  outline-offset: 3px;
+  box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--teal) 45%, transparent);
+  background-color: color-mix(in srgb, var(--teal) 8%, transparent);
+  scale: 1.03;
+}
 
 </style>
 </head>
@@ -2991,7 +3047,7 @@ window.__DIEN_DATA__ = {
     "order": 17,
     "id": "mh6-05",
     "code": "MH6-05",
-    "name": "Giáo Dục Quốc Phòng-An ninh",
+    "name": "Giáo Dục Quốc Phòng An Ninh",
     "year": 2,
     "semester": 4,
     "credits": 3,
@@ -9355,9 +9411,9 @@ window.__DIEN_DATA__ = {
    "giao_trinh": [
     {
      "title": "Tiếng Anh Giao Tiếp Cơ Bản",
-     "summary": "Giáo trình 120 tiết, trình độ A2 (Elementary – Pre-Intermediate), gồm 12 unit và 4 bài ôn tập. Đọc trực tiếp trên app, không cần tải file.",
+     "summary": "Giáo trình Tiếng Anh giao tiếp 120 tiết cho sinh viên năm nhất, trình độ A2. Sách gồm 12 unit theo chủ đề đời sống hằng ngày, xen kẽ các bài ôn tập sau mỗi hai unit — luyện nghe, nói, đọc và viết.",
      "source": "1_Tieng Anh_Giao tiep Edit -120 tiet - photo.doc · DNTEC 2020",
-     "note": "Bản đọc được trích từ file Word gốc; hình ảnh minh họa trong sách không hiển thị.",
+     "note": "Chủ đề học: gia đình và công việc; thể thao, thời gian rảnh; địa điểm, món ăn; dịp đặc biệt và kỳ nghỉ; sinh hoạt hằng ngày và sở thích; kế hoạch tương lai, ngoại hình, tính cách; công nghệ và mua sắm. Ngữ pháp nền: động từ to be, các thì hiện tại, quá khứ, tiếp diễn và hoàn thành, so sánh hơn nhất.",
      "units": [
       {
        "code": "Unit 1",
@@ -12413,8 +12469,9 @@ window.__DIEN_DATA__ = {
       }
      ],
      "stats": {
-      "units": 18,
-      "lines": 2235
+      "units": 12,
+      "lines": 2235,
+      "reviews": 6
      }
     }
    ],
@@ -21694,7 +21751,7 @@ S("md5-dn-12","Điện tử ứng dụng trong công nghiệp","Tự động hó
 S("md5-dn-07","Lắp đặt điện công nghiệp","Kỹ thuật & Lắp đặt","#00897B","Điện",['<path d="M12 50V26l10 7v-7l10 7v-7l16 10v14z"/>'],['<rect x="17" y="40" width="6" height="5" rx="1.5"/>','<rect x="26" y="40" width="6" height="5" rx="1.5"/>','<rect x="38" y="42" width="6" height="8" rx="1.5"/>']),
 S("mh6-dn-01","Mạch điện 2","Điện lõi","#42A5F5","Cấp 2",['<path d="M12 26c3.4-10 6.8-10 10 0s6.6 10 10 0 6.6-10 10 0 6.6 10 10 0v5c-3.4 10-6.8 10-10 0s-6.6-10-10 0-6.6 10-10 0-6.6-10-10 0z"/>','<path opacity=".6" d="M12 38c3.4 10 6.8 10 10 0s6.6-10 10 0 6.6 10 10 0 6.6-10 10 0v-5c-3.4-10-6.8-10-10 0s-6.6 10-10 0-6.6 10-10 0-6.6 10-10 0z"/>']),
 S("md5-dn-09","Sửa chữa vận hành máy điện","Điện lõi","#607D8B","Máy điện",['<circle cx="29" cy="34" r="12"/>','<rect x="10" y="31" width="8" height="6" rx="3"/>','<rect x="40" y="31" width="8" height="6" rx="3"/>','<rect x="22" y="18" width="4" height="6" rx="2"/>','<rect x="28" y="16" width="4" height="6" rx="2"/>','<rect x="34" y="18" width="4" height="6" rx="2"/>','<rect x="22" y="46" width="14" height="4" rx="2"/>'],['<circle cx="29" cy="34" r="4.5"/>'],['<circle cx="29" cy="34" r="2"/>','<path fill="none" stroke-width="4" d="M45 22a14 14 0 0 1 0 24"/>','<path d="M47 24l-7-2 2 7z"/>']),
-S("mh6-05","Giáo Dục Quốc Phòng-An ninh","An toàn & Xã hội","#3949AB","QP-AN",['<path d="M32 9l18 6.5v11c0 11-7.2 19.4-18 24.5C21.2 45.9 14 37.5 14 26.5v-11z"/>'],['<path d="M32 20l3.2 6.5 7.2 1-5.2 5 1.2 7.1-6.4-3.4-6.4 3.4 1.2-7.1-5.2-5 7.2-1z"/>']),
+S("mh6-05","Giáo Dục Quốc Phòng An Ninh","An toàn & Xã hội","#3949AB","QP-AN",['<path d="M32 9l18 6.5v11c0 11-7.2 19.4-18 24.5C21.2 45.9 14 37.5 14 26.5v-11z"/>'],['<path d="M32 20l3.2 6.5 7.2 1-5.2 5 1.2 7.1-6.4-3.4-6.4 3.4 1.2-7.1-5.2-5 7.2-1z"/>']),
 S("md5-dn-11","Lập trình PLC cơ bản","Tự động hóa","#7C4DFF","PLC CB",['<rect x="16" y="18" width="32" height="28" rx="5"/>','<rect x="20" y="46" width="4" height="6" rx="2"/>','<rect x="27" y="46" width="4" height="6" rx="2"/>','<rect x="34" y="46" width="4" height="6" rx="2"/>','<rect x="41" y="46" width="4" height="6" rx="2"/>'],['<rect x="20" y="24" width="24" height="12" rx="3"/>','<circle cx="22" cy="21" r="1.8"/>','<circle cx="27" cy="21" r="1.8"/>','<circle cx="32" cy="21" r="1.8"/>'],['<path fill="none" stroke-width="3.5" d="M23 33v-6h5v6h5v-6h5v6"/>']),
 S("mh5-dn-01","Tiếng Anh chuyên ngành","Ngoại ngữ & Tin","#AB47BC","TA CN",['<path d="M18 12h28a6 6 0 0 1 6 6v14a6 6 0 0 1-6 6H32l-9 8v-8h-5a6 6 0 0 1-6-6V18a6 6 0 0 1 6-6z"/>'],['<circle cx="32" cy="25" r="9"/>'],['<circle cx="32" cy="25" r="6"/>','<rect x="30.7" y="16.5" width="2.6" height="3.4" rx="1.3"/>','<rect x="30.7" y="30.1" width="2.6" height="3.4" rx="1.3"/>','<rect x="23.5" y="23.7" width="3.4" height="2.6" rx="1.3"/>','<rect x="37.1" y="23.7" width="3.4" height="2.6" rx="1.3"/>'],['<circle cx="32" cy="25" r="2.6"/>']),
 S("md5-dn-10","Trang bị điện cơ bản","Điện lõi","#EF5350","Điện",['<rect x="26" y="8" width="4" height="9" rx="2"/>','<rect x="34" y="8" width="4" height="9" rx="2"/>','<path d="M22 17h20v8a10 10 0 0 1-20 0z"/>','<path fill="none" stroke-width="5" d="M32 35v3c0 5-7 5-7 10"/>','<path fill="none" stroke-width="4" d="M42 26a12 12 0 0 1 0 16M47 22a17 17 0 0 1 0 24"/>'],[],['<path d="M26 46l-4 6h3.5l-2 6 4-6h-3.5z"/>']),
@@ -22198,6 +22255,7 @@ window.SUBJECT_LOGOS = Object.fromEntries(SUBJECTS.map((s) => [s.code, iconSVG(s
       </div>
 
       <div id="listMeta" class="result-meta" hidden></div>
+      <p class="bk-hint">Giữ lâu thẻ môn rồi kéo để sắp xếp</p>
       <div id="subjectList" class="subject-list"></div>
     `;
 
@@ -22207,9 +22265,20 @@ window.SUBJECT_LOGOS = Object.fromEntries(SUBJECTS.map((s) => [s.code, iconSVG(s
 
     const renderList = () => {
       const q = norm(input.value.trim());
-      const list = !q
+      let list = !q
         ? state.subjects
         : state.subjects.filter((s) => norm(s.name).includes(q) || norm(s.code).includes(q));
+      if (!q) {
+        const storedIds = bkStoredOrder("whindel_subject_order");
+        if (storedIds && storedIds.length) {
+          const pos = new Map(storedIds.map((id, k) => [id, k]));
+          list = [...list].sort((a, b) => {
+            const pa = pos.has(a.id) ? pos.get(a.id) : 100000;
+            const pb = pos.has(b.id) ? pos.get(b.id) : 100000;
+            return pa - pb;
+          });
+        }
+      }
 
       if (q) {
         meta.hidden = false;
@@ -22225,6 +22294,9 @@ window.SUBJECT_LOGOS = Object.fromEntries(SUBJECTS.map((s) => [s.code, iconSVG(s
 
     input.addEventListener("input", renderList);
     renderList();
+    /* v254 — Giu lau the mon roi keo de sap xep man hinh chinh (luoi 2 chieu),
+       dung co che keo da dung cho Bach Khoa; tat tim kiem thi khong sap xep. */
+    attachBkDragReorder(listBox, ".subject-tile", "whindel_subject_order", () => !input.value.trim(), "swap");
   }
 
   const SUBJ_THEME = {
@@ -22308,10 +22380,28 @@ window.SUBJECT_LOGOS = Object.fromEntries(SUBJECTS.map((s) => [s.code, iconSVG(s
     const nameStyle = nameLen > 36 ? "font-size:11px" : nameLen >= 31 ? "font-size:11.5px" : "";
     const th = SUBJ_THEME[s.id] || {};
     const logo = (window.SUBJECT_LOGOS && window.SUBJECT_LOGOS[s.id]) || colorIcon(SUBJ_ICONS[s.id] || "stack");
+    /* v264/v266 — Ngat dong co dinh tren the mon theo yeu cau nguoi dung (chi anh
+       huong hien thi the o man hinh chinh). Moi muc co the kem co chu rieng (fs)
+       de dong dau du so chu khong bi vo them: PLC nang cao dong dau 3 chu,
+       Thuc tap/Tieng Anh chuyen nganh/Truyen thong moi dong 2 chu, so 1/2 cua
+       Cung cap dien canh giua o dong thu hai. */
+    const NAME_LINES = {
+      "md6-dn-08": { h: "THỰC TẬP<br>DOANH NGHIỆP", fs: "10.5px" },
+      "md6-dn-05": { h: "LẬP TRÌNH PLC<br>NÂNG CAO", fs: "10px" },
+      "mh5-dn-05": { h: "CUNG CẤP ĐIỆN<br>1", fs: "10.5px" },
+      "mh6-dn-02": { h: "CUNG CẤP ĐIỆN<br>2", fs: "10.5px" },
+      "mh6-05": { h: "GIÁO DỤC<br>QUỐC PHÒNG<br>AN NINH" },
+      "mh5-dn-01": { h: "TIẾNG ANH<br>CHUYÊN NGÀNH", fs: "11px" },
+      "md6-dn-10": { h: "TRUYỀN THÔNG<br>VÀ ROBOT<br>CÔNG NGHIỆP", fs: "10.5px" },
+      "md6-dn-04": { h: "TRANG BỊ ĐIỆN<br>NÂNG CAO", fs: "10.5px" },
+    };
+    const nl = NAME_LINES[s.id];
+    const nameHtml = nl ? nl.h : esc(s.name);
+    const effNameStyle = nl && nl.fs ? `font-size:${nl.fs}` : nameStyle;
     return `
-      <a class="subject-tile${hasDocs ? " has-docs" : ""}" data-id="${s.id}" style="--acc:${th.accent || "#0f766e"};--outer:${th.outer || "#ece3d5"};--inner:${th.inner || "#fffdf8"}" href="#/subject/${encodeURIComponent(s.id)}">
+      <a class="subject-tile${hasDocs ? " has-docs" : ""}" data-id="${s.id}" data-idx="${s.id}" style="--acc:${th.accent || "#0f766e"};--outer:${th.outer || "#ece3d5"};--inner:${th.inner || "#fffdf8"}" href="#/subject/${encodeURIComponent(s.id)}">
         <span class="st-preview">${logo}</span>
-        <span class="st-strip"><span class="st-strip-text"><span class="st-name"${nameStyle ? ` style="${nameStyle}"` : ""}>${esc(s.name)}</span><span class="st-code">${esc(s.code)}</span></span></span>
+        <span class="st-strip"><span class="st-strip-text"><span class="st-name"${effNameStyle ? ` style="${effNameStyle}"` : ""}>${nameHtml}</span><span class="st-code">${esc(s.code)}</span></span></span>
       </a>`;
   }
 
@@ -22339,7 +22429,16 @@ window.SUBJECT_LOGOS = Object.fromEntries(SUBJECTS.map((s) => [s.code, iconSVG(s
       const arr = Array.isArray(d[t.key]) ? d[t.key] : [];
       counts[t.key] =
         t.key === "giao_trinh"
-          ? arr.reduce((n, it) => n + (Array.isArray(it.units) && it.units.length ? it.units.length : 1), 0)
+          ? s.id === "mh6-01"
+            ? arr.reduce(
+                (n, it) =>
+                  n +
+                  (Array.isArray(it.units)
+                    ? it.units.filter((u) => String(u.code || "").startsWith("Unit")).length
+                    : 1),
+                0
+              )
+            : arr.reduce((n, it) => n + (Array.isArray(it.units) && it.units.length ? it.units.length : 1), 0)
           : t.key === "bai_tap"
             ? arr.reduce((n, it) => n + (Array.isArray(it.items) ? it.items.length : 1), 0)
             : arr.length;
@@ -22395,6 +22494,57 @@ window.SUBJECT_LOGOS = Object.fromEntries(SUBJECTS.map((s) => [s.code, iconSVG(s
     });
   }
 
+  /* v244 — Tieng Anh (mh6-01): bo doc giao trinh trong app theo yeu cau nguoi dung,
+     thay bang muc tai file giao trinh ve may. File .txt sinh tu du lieu catalog
+     (18 unit, 2235 dong) ngay tren trinh duyet nen chay duoc ca khi offline,
+     khong can them file PDF goc vao ban dong goi. */
+  function englishUnitText(unit) {
+    const lines = [`${unit.code ? unit.code + " — " : ""}${unit.title || ""}`.trim()];
+    for (const sec of unit.sections || []) {
+      lines.push("", sec.h || "");
+      for (const ln of sec.lines || []) lines.push(String(ln));
+    }
+    return lines.join("\n");
+  }
+
+  function englishBookText(book) {
+    const head = [book.title, book.source ? `Nguồn: ${book.source}` : "", book.summary || "", book.note || ""]
+      .filter(Boolean)
+      .join("\n");
+    const body = (book.units || []).map((u) => englishUnitText(u)).join("\n\n---\n\n");
+    return head + "\n\n=====\n\n" + body + "\n";
+  }
+
+  function downloadTextFile(filename, text) {
+    const blob = new Blob(["\ufeff" + text], { type: "text/plain;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+
+  function renderEnglishDownloads(items, s) {
+    const book = items[0] || {};
+    const units = Array.isArray(book.units) ? book.units : [];
+    const totalLines = units.reduce(
+      (n, u) => n + (u.sections || []).reduce((m, sec) => m + (sec.lines || []).length, 0),
+      0
+    );
+    return `
+      <div class="dl-book">
+        <h3>${esc(book.title || "Giáo trình Tiếng Anh")}</h3>
+        ${book.summary ? `<p>${esc(book.summary)}</p>` : ""}
+        ${book.note ? `<p>${esc(book.note)}</p>` : ""}
+        <p class="dl-meta">${units.filter((u) => String(u.code || "").startsWith("Unit")).length} unit + ${units.length - units.filter((u) => String(u.code || "").startsWith("Unit")).length} bài ôn tập · ${totalLines} dòng nội dung — bấm tải để lưu file về máy.</p>
+        <a class="dl-btn dl-btn-all" href="tieng-anh-giao-trinh.doc" download>Tải giáo trình gốc (.doc)</a>
+        <button type="button" class="dl-btn dl-btn-all" data-dl-all data-subject="${esc(s.id)}">Tải toàn bộ nội dung (.txt)</button>
+      </div>`;
+  }
+
   function renderTabContent(s, d, key, opts) {
     const box = document.getElementById("tabContent");
     if (!box) return;
@@ -22419,7 +22569,9 @@ window.SUBJECT_LOGOS = Object.fromEntries(SUBJECTS.map((s) => [s.code, iconSVG(s
     box.innerHTML =
       key === "bai_tap"
         ? renderExercisesTab(items, s)
-        : items.length
+        : key === "giao_trinh" && s.id === "mh6-01"
+          ? renderEnglishDownloads(items, s)
+          : items.length
           ? renderItems(key, items, s)
           : emptyState(key);
     if (key === "bai_tap") {
@@ -22458,6 +22610,13 @@ window.SUBJECT_LOGOS = Object.fromEntries(SUBJECTS.map((s) => [s.code, iconSVG(s
     }
     if (silent && savedScroll !== null) {
       window.scrollTo(0, savedScroll);
+    }
+    if (key === "bach_khoa") {
+      attachBkDragReorder(
+        box.querySelector(".bk-topics"),
+        ".bk-topic",
+        `whindel_bk_topic_order_${s.id}`
+      );
     }
     if (!silent && box.animate && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       box.animate(
@@ -22870,13 +23029,332 @@ window.SUBJECT_LOGOS = Object.fromEntries(SUBJECTS.map((s) => [s.code, iconSVG(s
     if (panel) panel.innerHTML = renderSymbolPanel(items, diagram, conf.search);
   });
 
+  /* v244 — Nut tai giao trinh Tieng Anh: sinh file .txt tu catalog roi tai ve may. */
+  document.addEventListener("click", (e) => {
+    const btn = e.target.closest("[data-dl-all]");
+    if (!btn) return;
+    const sid = btn.dataset.subject || "mh6-01";
+    const book = (state.docs[sid]?.giao_trinh || [])[0];
+    if (!book) return;
+    if (btn.hasAttribute("data-dl-all")) {
+      downloadTextFile("tieng-anh-giao-trinh.txt", englishBookText(book));
+    }
+  });
+
   /* ---------- Bách Khoa ---------- */
+  /* v242 — Sap xep thu tu bang cach giu lau (long-press) roi keo tha: dung cho
+     danh sach chuyen de BACH KHOA va cac muc nho (bk-sec) trong tung chuyen de.
+     Thu tu luu localStorage theo khoa truyen vao; cham thuong, cuon trang khong
+     bi anh huong (keo qua 10px la huy lenh giu). */
+  let bkDragEndAt = 0;
+  function bkStoredOrder(key) {
+    try {
+      const v = JSON.parse(localStorage.getItem(key));
+      return Array.isArray(v) ? v : null;
+    } catch (_) {
+      return null;
+    }
+  }
+  function bkSaveOrder(key, arr) {
+    try {
+      localStorage.setItem(key, JSON.stringify(arr));
+    } catch (_) {}
+  }
+  function bkOrderByIndices(list, order) {
+    const wrapped = list.map((x, i) => ({ x, i }));
+    if (!order || !order.length) return wrapped;
+    const pos = new Map(order.map((v, i) => [Number(v), i]));
+    return wrapped.sort((a, b) => {
+      const pa = pos.has(a.i) ? pos.get(a.i) : 100000 + a.i;
+      const pb = pos.has(b.i) ? pos.get(b.i) : 100000 + b.i;
+      return pa - pb || a.i - b.i;
+    });
+  }
+  function attachBkDragReorder(container, itemSelector, storageKey, enabledFn, mode) {
+    if (!container || container.dataset.bkDragBound) return;
+    container.dataset.bkDragBound = "1";
+    let timer = null, dragEl = null, items = [], origins = [], startIdx = 0, curIdx = 0;
+    let downX = 0, downY = 0, pointerId = null, pressingEl = null;
+    let scrollY0 = 0, lastX = 0, lastY = 0, rafId = 0, contRect0 = null;
+    const clearVisual = () => {
+      items.forEach((el) => {
+        el.style.transform = "";
+        el.style.transition = "";
+        el.style.touchAction = "";
+        el.classList.remove("bk-dragging");
+        el.classList.remove("bk-drop-target");
+      });
+    };
+    const stopAutoScroll = () => {
+      if (rafId) cancelAnimationFrame(rafId);
+      rafId = 0;
+    };
+    const endDrag = (commit) => {
+      if (pressingEl) pressingEl.classList.remove("bk-pressing");
+      pressingEl = null;
+      clearTimeout(timer);
+      timer = null;
+      stopAutoScroll();
+      if (!dragEl) return;
+      const el = dragEl, from = startIdx, to = curIdx;
+      dragEl = null;
+      if (commit && to !== from) {
+        if (mode === "swap") {
+          /* v257 — Luoi mon: hoan vi 1-1 voi the dich, cac the con lai dung yen. */
+          const targetEl = items[to];
+          const elNext = el.nextSibling;
+          targetEl.before(el);
+          if (elNext) el.parentNode.insertBefore(targetEl, elNext);
+          else el.parentNode.appendChild(targetEl);
+        } else if (to > from) items[to].after(el);
+        else items[to].before(el);
+        bkDragEndAt = Date.now();
+        if (navigator.vibrate) navigator.vibrate(25);
+        if (storageKey) {
+          const ids = Array.from(container.querySelectorAll(":scope > " + itemSelector)).map((n) =>
+            n.dataset.idx !== undefined ? n.dataset.idx : n.dataset.title || n.dataset.id
+          );
+          bkSaveOrder(storageKey, ids);
+        }
+      }
+      clearVisual();
+      items = [];
+      origins = [];
+    };
+    const updateDrag = () => {
+      if (!dragEl) return;
+      const scrolled = window.scrollY - scrollY0;
+      const dx = lastX - downX;
+      const dy = lastY - downY;
+      /* v257 — Kep the dang keo luon trong vung chua: keo tran ra ngoai mep
+         truoc day lam tran ngang ca trang va the nhu "mat" khoi luoi. */
+      let tdx = dx;
+      let tdy = dy + scrolled;
+      if (contRect0) {
+        const o0 = origins[startIdx];
+        tdx = Math.max(contRect0.left - o0.l, Math.min(tdx, contRect0.right - (o0.l + o0.w)));
+        const contTopLayout = contRect0.top + scrollY0;
+        const contBotLayout = contRect0.bottom + scrollY0;
+        const itemTopLayout = o0.t + scrollY0;
+        tdy = Math.max(
+          contTopLayout - itemTopLayout,
+          Math.min(tdy, contBotLayout - (itemTopLayout + o0.h))
+        );
+      }
+      dragEl.style.transform = `translate(${tdx}px, ${tdy}px) scale(1.03)`;
+      const cx = origins[startIdx].cx + tdx;
+      const cy = origins[startIdx].cy + (tdy - scrolled);
+      /* v259 — O dich tinh theo dien tich chong lap lon nhat giua the dang keo
+         va tung the con lai (nhin truc quan dung cam giac "dang keo len the nao"),
+         thay vi diem tam truoc day de lam lech o dich khi the dang keo nam giua
+         hai o. Khong chong lap o nao thi chon tam gan nhat tam the dang keo. */
+      let target = -1;
+      if (mode === "swap") {
+        /* v259 — Luoi mon: o dich tinh bang hinh chu nhat THAT tren man hinh cua
+           the dang keo (da gom transform) va tung the khac, khong qua phep bu
+           toa do cua toan do goc — het lech o dich khi dang tu truot trang. */
+        const dr = dragEl.getBoundingClientRect();
+        const dcx = dr.left + dr.width / 2;
+        const dcy = dr.top + dr.height / 2;
+        /* v263 — O dich luoi mon chi "nhan" khi the dang keo chiem it nhat 25%
+           dien tich cua the kia; chua du 25% thi van la o nha (tha tay quay ve
+           cho cu, khong hien noi bat). Trong so cac o duoc chiem, chon muc chiem cao nhat. */
+        let bestRatio = 0;
+        target = startIdx;
+        items.forEach((el, i) => {
+          if (el === dragEl) return;
+          const r = el.getBoundingClientRect();
+          const ow = Math.min(dr.right, r.right) - Math.max(dr.left, r.left);
+          const oh = Math.min(dr.bottom, r.bottom) - Math.max(dr.top, r.top);
+          const area = ow > 0 && oh > 0 ? ow * oh : 0;
+          const ratio = area / Math.max(1, r.width * r.height);
+          if (ratio >= 0.25 && ratio > bestRatio) {
+            bestRatio = ratio;
+            target = i;
+          }
+        });
+      } else {
+        let bestArea = 0;
+        let nearest = -1;
+        let bestDist = Infinity;
+        const dragL = origins[startIdx].l + tdx;
+        const dragT = origins[startIdx].t + tdy - scrolled;
+        const dragR = dragL + origins[startIdx].w;
+        const dragB = dragT + origins[startIdx].h;
+        origins.forEach((o, i) => {
+          if (i === startIdx) return;
+          const top = o.t - scrolled;
+          const ow = Math.min(dragR, o.l + o.w) - Math.max(dragL, o.l);
+          const oh = Math.min(dragB, top + o.h) - Math.max(dragT, top);
+          const area = ow > 0 && oh > 0 ? ow * oh : 0;
+          if (area > bestArea) {
+            bestArea = area;
+            target = i;
+          }
+          if (!area) {
+            const d = (o.cx - cx) ** 2 + (o.cy - scrolled - cy) ** 2;
+            if (d < bestDist) {
+              bestDist = d;
+              nearest = i;
+            }
+          }
+        });
+        if (bestArea <= 0) {
+          const home = origins[startIdx];
+          const homeTop = home.t - scrolled;
+          const homeInside =
+            cx >= home.l && cx <= home.l + home.w && cy >= homeTop && cy <= homeTop + home.h;
+          target = homeInside ? startIdx : nearest;
+        }
+      }
+      if (target < 0 || target === curIdx) return;
+      curIdx = target;
+      /* v256 — Cham rung nhe moi khi doi o dich de cam nhan vi tri bang tay,
+         va danh dau noi bat o sap bi thay cho (ven net dut) de nhin ro se roi xuong dau. */
+      if (navigator.vibrate) navigator.vibrate(8);
+      items.forEach((el) => el.classList.remove("bk-drop-target"));
+      if (target !== startIdx) items[target].classList.add("bk-drop-target");
+      items.forEach((el, i) => {
+        if (el === dragEl) return;
+        let shiftX = 0, shiftY = 0;
+        if (mode === "swap") {
+          /* v258 — Luoi mon: cac the con lai dung yen hoan toan khi keo;
+             chi the dang keo di chuyen, the dich duoc danh dau bang vien
+             bk-drop-target (them o tren). */
+          shiftX = 0;
+          shiftY = 0;
+        } else if (target > startIdx && i > startIdx && i <= target) {
+          shiftX = origins[i - 1].l - origins[i].l;
+          shiftY = origins[i - 1].t - origins[i].t;
+        } else if (target < startIdx && i >= target && i < startIdx) {
+          shiftX = origins[i + 1].l - origins[i].l;
+          shiftY = origins[i + 1].t - origins[i].t;
+        }
+        el.style.transition = "transform .12s ease";
+        el.style.transform = shiftX || shiftY ? `translate(${shiftX}px, ${shiftY}px)` : "";
+      });
+    };
+    /* v255 — Tu truot man hinh khi keo giu o mep tren/duoi: giu o day duoi de
+       trang tu truot xuong cac muc phia duoi (va nguoc lai), toc do tang dan
+       theo do gan mep; toa do keo duoc bu theo luong da cuon de the van bam tay. */
+    const autoScrollTick = () => {
+      if (!dragEl) return;
+      const margin = 90;
+      const vh = window.innerHeight || 0;
+      let speed = 0;
+      if (lastY > vh - margin) speed = 4 + ((lastY - (vh - margin)) / margin) * 12;
+      else if (lastY < margin) speed = -(4 + ((margin - lastY) / margin) * 12);
+      if (speed) window.scrollBy(0, speed);
+      updateDrag();
+      rafId = requestAnimationFrame(autoScrollTick);
+    };
+    container.addEventListener("contextmenu", (e) => e.preventDefault());
+    container.addEventListener(
+      "touchmove",
+      (e) => {
+        if (dragEl) e.preventDefault();
+      },
+      { passive: false }
+    );
+    container.addEventListener("pointerdown", (e) => {
+      if (enabledFn && !enabledFn()) return;
+      const item = e.target.closest(itemSelector);
+      if (!item || (e.button !== undefined && e.button !== 0)) return;
+      pressingEl = item;
+      item.classList.add("bk-pressing");
+      clearTimeout(timer);
+      downX = e.clientX;
+      downY = e.clientY;
+      pointerId = e.pointerId;
+      timer = setTimeout(() => {
+        timer = null;
+        items = Array.from(container.querySelectorAll(":scope > " + itemSelector));
+        if (items.length < 2) return;
+        dragEl = item;
+        startIdx = items.indexOf(item);
+        curIdx = startIdx;
+        scrollY0 = window.scrollY;
+        lastX = downX;
+        lastY = downY;
+        origins = items.map((el) => {
+          const r = el.getBoundingClientRect();
+          return { l: r.left, t: r.top, w: r.width, h: r.height, cx: r.left + r.width / 2, cy: r.top + r.height / 2 };
+        });
+        contRect0 = container.getBoundingClientRect();
+        item.classList.add("bk-dragging");
+        item.style.transition = "none";
+        item.style.touchAction = "none";
+        try {
+          container.setPointerCapture(e.pointerId);
+        } catch (_) {}
+        if (navigator.vibrate) navigator.vibrate(12);
+        stopAutoScroll();
+        rafId = requestAnimationFrame(autoScrollTick);
+      }, 350);
+    });
+    container.addEventListener("pointermove", (e) => {
+      if (!dragEl) {
+        if (timer && (Math.abs(e.clientX - downX) > 10 || Math.abs(e.clientY - downY) > 10)) {
+          clearTimeout(timer);
+          timer = null;
+          if (pressingEl) pressingEl.classList.remove("bk-pressing");
+          pressingEl = null;
+        }
+        return;
+      }
+      if (e.pointerId !== pointerId) return;
+      lastX = e.clientX;
+      lastY = e.clientY;
+      updateDrag();
+    });
+    container.addEventListener("pointerup", (e) => {
+      if (!dragEl && timer) {
+        clearTimeout(timer);
+        timer = null;
+        if (pressingEl) pressingEl.classList.remove("bk-pressing");
+        pressingEl = null;
+      }
+      if (dragEl && e.pointerId === pointerId) endDrag(true);
+    });
+    container.addEventListener("pointercancel", (e) => {
+      if (pressingEl) pressingEl.classList.remove("bk-pressing");
+      pressingEl = null;
+      if (dragEl && e.pointerId === pointerId) endDrag(false);
+      else {
+        clearTimeout(timer);
+        timer = null;
+      }
+    });
+    container.addEventListener(
+      "click",
+      (e) => {
+        if (Date.now() - bkDragEndAt < 450) {
+          e.preventDefault();
+          e.stopPropagation();
+        }
+      },
+      true
+    );
+  }
+
+
+
   function renderBkList(topics, s) {
+    const storedTitles = bkStoredOrder(`whindel_bk_topic_order_${s.id}`);
+    let orderedTopics = topics.map((t, i) => ({ t, i }));
+    if (storedTitles && storedTitles.length) {
+      const pos = new Map(storedTitles.map((title, k) => [title, k]));
+      orderedTopics.sort((a, b) => {
+        const pa = pos.has(a.t.title) ? pos.get(a.t.title) : 100000 + a.i;
+        const pb = pos.has(b.t.title) ? pos.get(b.t.title) : 100000 + b.i;
+        return pa - pb || a.i - b.i;
+      });
+    }
     return `
-      <p class="bk-hint">${topics.length} chuyên đề · Chạm để đọc</p>
+      <p class="bk-hint">${topics.length} chuyên đề · Chạm để đọc · Giữ lâu để sắp xếp</p>
       <div class="bk-topics${topics.length <= 3 ? " bk-topics-fill" : ""}">
-        ${topics
-          .map((t, i) => {
+        ${orderedTopics
+          .map(({ t, i }) => {
             const iconHtml = t.appIcon
               ? `<span class="app-badge">${appBadge(t.appIcon)}</span>`
               : `<span class="bk-ring"><span aria-hidden="true">${colorIcon(t.icon)}</span></span>`;
@@ -22884,7 +23362,7 @@ window.SUBJECT_LOGOS = Object.fromEntries(SUBJECTS.map((s) => [s.code, iconSVG(s
               ? ` style="background:${t.accSoft};border-color:${t.accent || "#0f766e"}40"`
               : "";
             return `
-          <a class="bk-topic" href="#/subject/${encodeURIComponent(s.id)}/bach-khoa/${i}"${styleAttr}>
+          <a class="bk-topic" href="#/subject/${encodeURIComponent(s.id)}/bach-khoa/${i}" data-idx="${i}" data-title="${esc(t.title)}"${styleAttr}>
             ${iconHtml}
             <span class="bk-name">${esc(t.title)}</span>
             <span class="chev" aria-hidden="true">${icon("chevron")}</span>
@@ -22931,7 +23409,7 @@ window.SUBJECT_LOGOS = Object.fromEntries(SUBJECTS.map((s) => [s.code, iconSVG(s
       { solid: "#4f46e5", soft: "#ececfb" },
       { solid: "#9333ea", soft: "#f6eafd" },
     ];
-    const secHtml = (sec, idAttr = "", grp = null) => {
+    const secHtml = (sec, idAttr = "", grp = null, idx = null) => {
       const liHtml = (x) => {
         if (!grp) return `<li>${fmtBkText(x)}</li>`;
         const ci = String(x).indexOf(":");
@@ -22943,7 +23421,7 @@ window.SUBJECT_LOGOS = Object.fromEntries(SUBJECTS.map((s) => [s.code, iconSVG(s
         ? `<div class="bk-seccard-head"><h2>${esc(sec.h)}</h2><span class="bk-sectag" style="color:${grp.color};background:${grp.bg}">${esc(grp.label)}</span></div>`
         : `<h2>${esc(sec.h)}</h2>`;
       return `
-          <section class="bk-sec${grp ? " bk-seccard" : ""}"${idAttr ? ` id="${idAttr}"` : ""}>
+          <section class="bk-sec${grp ? " bk-seccard" : ""}"${idAttr ? ` id="${idAttr}"` : ""}${idx !== null && idx !== undefined ? ` data-idx="${idx}"` : ""}>
             ${headHtml}
             ${paras(sec.p).map((p) => (grp ? `<p class="bk-sec-lead">${fmtBkText(p)}</p>` : `<p>${fmtBkText(p)}</p>`)).join("")}
             ${Array.isArray(sec.ul) && sec.ul.length
@@ -22954,7 +23432,12 @@ window.SUBJECT_LOGOS = Object.fromEntries(SUBJECTS.map((s) => [s.code, iconSVG(s
               : ""}
           </section>`;
     };
-    const detailSectionsHtml = sections.map((sec) => secHtml(sec)).join("");
+    const detailSectionsHtml = bkOrderByIndices(
+      sections,
+      bkStoredOrder(`whindel_bk_sec_${s.id}_${index}`)
+    )
+      .map(({ x: sec, i }) => secHtml(sec, "", null, i))
+      .join("");
     const groups = (Array.isArray(t.groups) ? t.groups : []).filter(
       (g) => g && Array.isArray(g.sections) && g.sections.length
     );
@@ -22968,7 +23451,7 @@ window.SUBJECT_LOGOS = Object.fromEntries(SUBJECTS.map((s) => [s.code, iconSVG(s
     const subPanelsHtml = groups.length
       ? groups
           .map(
-            (g, i) => `<div class="bk-subpanel" data-panel="${i}"${i === 0 ? "" : " hidden"}>${g.sections.map((sec, si) => secHtml(sec, `bk-sec-${i}-${si}`, { label: g.label, color: RAINBOW[i % 7].solid, bg: RAINBOW[i % 7].soft })).join("")}</div>`
+            (g, i) => `<div class="bk-subpanel" data-panel="${i}"${i === 0 ? "" : " hidden"}>${bkOrderByIndices(g.sections, bkStoredOrder(`whindel_bk_sec_${s.id}_${index}_g${i}`)).map(({ x: sec, i: si }) => secHtml(sec, `bk-sec-${i}-${si}`, { label: g.label, color: RAINBOW[i % 7].solid, bg: RAINBOW[i % 7].soft }, si)).join("")}</div>`
           )
           .join("")
       : "";
@@ -23056,6 +23539,24 @@ window.SUBJECT_LOGOS = Object.fromEntries(SUBJECTS.map((s) => [s.code, iconSVG(s
     }
     if (subBtns && subBtns.length) {
       subBtns.forEach((btn) => btn.addEventListener("click", () => activateGroup(btn.dataset.group)));
+    }
+
+    /* v242 — Giu lau roi keo de sap xep cac muc nho trong chuyen de
+       (detail: trong .bk-body-card; co nhom: trong tung .bk-subpanel). */
+    if (groups.length) {
+      view.querySelectorAll(".bk-subpanel").forEach((panel) => {
+        attachBkDragReorder(
+          panel,
+          ".bk-sec[data-idx]",
+          `whindel_bk_sec_${s.id}_${index}_g${panel.dataset.panel}`
+        );
+      });
+    } else {
+      attachBkDragReorder(
+        view.querySelector(".bk-body-card"),
+        ".bk-sec[data-idx]",
+        `whindel_bk_sec_${s.id}_${index}`
+      );
     }
 
     if (groups.length) {
@@ -23659,11 +24160,20 @@ window.SUBJECT_LOGOS = Object.fromEntries(SUBJECTS.map((s) => [s.code, iconSVG(s
       headCls = "bad";
     }
     const ansLine =
-      isChoice || (good && !reveal)
+      isChoice || isBlank || (good && !reveal)
         ? ""
         : `<span class="exfb-a">${esc(right)}${avHtml}</span>`;
     const whyHtml = why ? `<span class="exfb-why">- Giải thích: ${esc(why)}</span>` : "";
-    fb.className = "exfb" + (isBlank ? " is-blank" : "");
+    /* v268 — Cau chua lam (blank khi kiem tra): khong hien dap an dung hay loi giai,
+       chi nhac chua lam va chi ro nut "Dap an" de xem het dap an. Muon xem dap an
+       cua cau chua lam phai bam Dap an (exReveal) nhu yeu cau nguoi dung. */
+    if (isBlank) {
+      fb.className = "exfb is-blank";
+      fb.innerHTML = `<b>Chưa làm</b><span class="exfb-why">Hãy làm câu này trước, hoặc bấm “Đáp án” ở thanh trên để xem đáp án.</span>`;
+      fb.hidden = false;
+      return;
+    }
+    fb.className = "exfb";
     fb.innerHTML = `${head ? `<b class="${headCls}">${head}</b>` : ""}${ansLine}${whyHtml}`;
     // Không hiện hộp phản hồi rỗng (câu không có lời giải + không có dòng đáp án): ẩn hẳn thay vì khung trống.
     fb.hidden = !fb.innerHTML.trim();
@@ -23688,11 +24198,13 @@ window.SUBJECT_LOGOS = Object.fromEntries(SUBJECTS.map((s) => [s.code, iconSVG(s
         good =
           picked.length === correct.length && picked.every((p) => correct.includes(p));
         blank = picked.length === 0;
-        item.querySelectorAll(".ex-opt").forEach((b) => {
-          const k = Number(b.dataset.opt);
-          b.classList.toggle("is-correct", correct.includes(k));
-          b.classList.toggle("is-wrong", picked.includes(k) && !correct.includes(k));
-        });
+        if (!blank) {
+          item.querySelectorAll(".ex-opt").forEach((b) => {
+            const k = Number(b.dataset.opt);
+            b.classList.toggle("is-correct", correct.includes(k));
+            b.classList.toggle("is-wrong", picked.includes(k) && !correct.includes(k));
+          });
+        }
         const right = correct
           .map((c) => {
             const el = item.querySelector(`.ex-opt[data-opt="${c}"] .ex-opt-text`);
