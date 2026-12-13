@@ -2935,7 +2935,7 @@ details.exercise .answer, .exg-desc, .exset-ins {
         <strong class="wordmark">wh indel</strong>
         <small>Study &amp; Lookup</small>
       </span>
-      <span class="app-version" title="Phiên bản ứng dụng">v304</span>
+      <span class="app-version" title="Phiên bản ứng dụng">v305</span>
     </a>
     <span class="school" aria-label="TRƯỜNG CĐKT-CN ĐỒNG NAI">TRƯỜNG CĐKT-CN ĐỒNG NAI</span>
   </header>
@@ -2957,7 +2957,7 @@ details.exercise .answer, .exg-desc, .exset-ins {
   </div>
   <script>
 /* TỰ SINH bởi build-data.mjs — đừng sửa tay.
-   Nguồn: data/curriculum.json + data/docs.json */
+   Nguồn: data/curriculum.json + data/mon/ (hoặc data/docs.json) */
 window.__DIEN_DATA__ = {
  "curriculum": {
   "meta": {
@@ -23718,14 +23718,34 @@ window.SUBJECT_LOGOS = Object.fromEntries(SUBJECTS.map((s) => [s.code, iconSVG(s
     }
     // Ưu tiên đọc JSON trực tiếp (luôn mới). Nếu mở bằng file:// hoặc mất mạng,
     // dùng bản đóng gói sẵn trong data/bundle.js.
+    // Nội dung tách theo môn ở data/mon/<mã môn>.json (mỗi môn một file) để hai máy
+    // sửa câu hỏi song song mà không đụng nhau; bản phát hành vẫn dùng data/docs.json
+    // đã gộp sẵn (không có data/mon/ thì tự rơi về docs.json).
     try {
-      const [curRes, docsRes] = await Promise.all([
+      const [curRes, monRes] = await Promise.all([
         fetch("data/curriculum.json", { cache: "no-cache" }),
-        fetch("data/docs.json", { cache: "no-cache" }),
+        fetch("data/mon/index.json", { cache: "no-cache" }),
       ]);
       if (!curRes.ok) throw new Error("Không tải được curriculum.json");
       const curriculum = await curRes.json();
-      const docs = docsRes.ok ? await docsRes.json() : {};
+      let docs = {};
+      if (monRes.ok) {
+        const ids = await monRes.json();
+        const parts = await Promise.all(
+          ids.map((id) =>
+            fetch(`data/mon/${id}.json`, { cache: "no-cache" })
+              .then((r) => (r.ok ? r.json() : null))
+              .catch(() => null)
+          )
+        );
+        ids.forEach((id, i) => {
+          if (parts[i]) docs[id] = parts[i];
+        });
+      }
+      if (!Object.keys(docs).length) {
+        const docsRes = await fetch("data/docs.json", { cache: "no-cache" });
+        docs = docsRes.ok ? await docsRes.json() : {};
+      }
       return { curriculum, docs };
     } catch (err) {
       if (embedded && embedded.curriculum) return embedded;

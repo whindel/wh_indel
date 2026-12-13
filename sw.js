@@ -3,27 +3,8 @@
    - App shell (html/css/js/icon): cache-first, cập nhật ngầm.
    - Dữ liệu JSON: network-first, rơi về cache khi offline.
 */
-const VERSION = "dntec-dien-v304";
-const SHELL = [
-  "./",
-  "./index.html",
-  "./styles.css",
-  "./symbols-base.js",
-  "./symbols-devices.js",
-  "./symbols-loads.js",
-  "./symbols-sld.js",
-  "./subject-logos.js",
-  "./app.js",
-  "./manifest.webmanifest",
-  "./assets/icon.svg",
-  "./assets/banner.jpg",
-  "./assets/banner-an-toan.jpg",
-  "./assets/banner-tieng-anh.svg",
-  "./assets/banner-tin-hoc.svg",
-  "./data/curriculum.json",
-  "./data/docs.json",
-  "./data/bundle.js",
-];
+const VERSION = "dntec-dien-v305";
+const SHELL = ["./", "./index.html"];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
