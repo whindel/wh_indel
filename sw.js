@@ -3,7 +3,7 @@
    - App shell (html/css/js/icon): cache-first, cập nhật ngầm.
    - Dữ liệu JSON: network-first, rơi về cache khi offline.
 */
-const VERSION = "dntec-dien-v316";
+const VERSION = "dntec-dien-v329";
 const SHELL = ["./", "./index.html"];
 
 self.addEventListener("install", (event) => {
@@ -47,16 +47,23 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
-  // Mọi tài nguyên: ưu tiên mạng (tránh HTTP cache cũ khi test) để luôn thấy bản mới, mất mạng dùng cache.
+  // App shell (html/css/js/icon/ảnh/font): LẤY TỪ CACHE TRƯỚC để mở lại tức thì,
+  // đồng thời cập nhật ngầm bản mới (stale-while-revalidate).
+  // Trước đây chỗ này ưu tiên mạng cho MỌI tài nguyên nên mỗi lần mở lại là tải
+  // lại cả app ~3 MB -> chậm. Bản cũ chỉ bị thay khi bản mới tải xong, mất mạng
+  // vẫn chạy bình thường (không màn hình trắng).
   event.respondWith(
-    fetch(req, { cache: "no-cache" })
-      .then((res) => {
-        if (res && res.status === 200) {
-          const copy = res.clone();
-          caches.open(VERSION).then((c) => c.put(req, copy)).catch(() => {});
-        }
-        return res;
-      })
-      .catch(() => caches.match(req))
+    caches.match(req).then((cached) => {
+      const network = fetch(req)
+        .then((res) => {
+          if (res && res.status === 200) {
+            const copy = res.clone();
+            caches.open(VERSION).then((c) => c.put(req, copy)).catch(() => {});
+          }
+          return res;
+        })
+        .catch(() => cached);
+      return cached || network;
+    })
   );
 });
