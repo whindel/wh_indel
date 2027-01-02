@@ -1,5 +1,8 @@
 /* v338: đọc thời khóa biểu công khai của trường (không đăng nhập) → tệp JSON theo lớp cho app.
    node lay-tkb.mjs <thư mục ra> [--khoa DIEN] [--lop DN126CD1,DN126CD2]
+   v341: buổi học lấy ở trang THEO TUẦN (một lần gọi được cả khoa, đọc tới hết lịch trường đã xếp). Trang THEO LỚP
+   có lúc thiếu tuần cuối (buổi thi Vẽ điện tuần 23), nên chỉ dùng để lấy danh sách môn chưa xếp lịch, mỗi lần chạy
+   10 lớp xoay vòng vì trang này trả lời chậm (--day-du: đọc hết, khoảng 12 phút).
    Chạy tuần tự, có nghỉ giữa hai lần gọi để không làm nặng máy chủ trường.
    Lớp nào đọc lỗi thì giữ nguyên tệp cũ, không ghi đè bằng dữ liệu rỗng. */
 import fs from "node:fs";
@@ -7,7 +10,8 @@ import path from "node:path";
 import { pathToFileURL } from "node:url";
 
 export const TRANG = "https://dncet.phanmemdaotao.edu.vn/thoi-khoa-bieu-lop.html";
-const NGHI = 200;
+export const TRANG_TUAN = "https://dncet.phanmemdaotao.edu.vn/thoi-khoa-bieu-tuan.html";
+const NGHI = 200, LOP_CHINH = "DN126CD1";
 
 const dec = (s) => String(s).replace(/&nbsp;/g, " ").replace(/&#x([0-9a-f]+);/gi, (_, n) => String.fromCodePoint(parseInt(n, 16))).replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(+n)).replace(/&quot;/g, '"').replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&");
 const gon = (s) => dec(s.replace(/<[^>]+>/g, " ")).normalize("NFC").replace(/\s+/g, " ").trim();
@@ -146,6 +150,59 @@ export function docTrang(h, nam) {
   return kq;
 }
 
+/* Ô ở trang tuần: mỗi buổi một <div> (ô chỉ có một buổi thì không có div). Thứ tự dòng cố định:
+   môn / phòng (có thể để trống) / giáo viên… / giờ (4t) ghi chú. Dòng trống phải giữ chỗ để không lấy nhầm tên giáo viên làm phòng. */
+export function docOTuan(html, tiet) {
+  const phan = /<div/.test(html) ? [...html.matchAll(/<div[^>]*>([\s\S]*?)<\/div>/g)].map((m) => m[1]) : [html];
+  return phan.map((h) => {
+    const x = {}, ghi = [];
+    let s = h;
+    if (/\(BÁO NGHỈ\)/i.test(s)) { x.tt = "nghi"; s = s.replace(/\(BÁO NGHỈ\)/gi, ""); }
+    if (/\(Dạy bù\)/i.test(s)) { x.tt = "bu"; s = s.replace(/\(Dạy bù\)/gi, ""); }
+    const dong = s.split(/<br\s*\/?>/i).map(gon), o = { m: dong[0].replace(/^\*\s*/, "") }, n = o.m.match(/^\((?:Nhóm )?(\d+)\)\s*/i);
+    if (n) { o.nh = +n[1]; o.m = o.m.slice(n[0].length); }
+    const gv = [];
+    let het = false;
+    dong.slice(1).forEach((d, i) => {
+      if (het) return d && ghi.push(d);
+      if (THI.test(d)) { x.thi = 1; d = d.replace(THI, ""); het = true; }
+      const c = d.match(HET);
+      if (c) { ghi.push(d.slice(c.index + c[0].length)); d = d.slice(0, c.index); het = true; }
+      const t = d.match(/(\d{1,2}:\d{2})\s*-\s*(\d{1,2}:\d{2})/);
+      if (t) { x.gio = gio24(t[1], tiet) + "-" + gio24(t[2], tiet); d = d.replace(t[0], ""); }
+      d = d.replace(/^[\s,]+|[\s,]+$/g, "");
+      if (d) { if (i === 0) o.p = d; else gv.push(d); }
+    });
+    if (gv.length) o.gv = gv.join(", ");
+    const k = ghi.map((z) => z.replace(/^[\s,;]+|[\s,;]+$/g, "")).filter(Boolean).join("; "); if (k) o.ghi = k;
+    return Object.assign(o, x);
+  }).filter((o) => o.m);
+}
+const xep = (ds) => { const k = (b) => [b.d, String(b.t).padStart(2, "0"), b.m, b.nh || 0, b.p || "", b.gv || ""].join("|"); return ds.sort((a, b) => (k(a) < k(b) ? -1 : 1)); };
+
+/* Trang tuần → { w, bd, lop: Map(tên lớp → buổi) }; một trang có mọi lớp của khoa */
+export function docTuan(h) {
+  const td = gon((h.match(/THỜI KHOÁ BIỂU TUẦN[\s\S]{0,400}?đến ngày/) || [""])[0]).match(/TUẦN (\d+) _ Học kì \d _ Niên học (\d{4}) - \d{4}.*?Từ ngày (\d{2})\/(\d{2})\/(\d{4})/);
+  if (!td) throw new Error("Không thấy tiêu đề tuần");
+  const kq = { w: +td[1], bd: iso(+td[5], +td[4], +td[3]), lop: new Map() };
+  if (new Date(kq.bd + "T00:00:00Z").getUTCDay() !== 1) throw new Error("Ngày đầu tuần " + kq.w + " không phải thứ Hai: " + kq.bd);
+  const i = h.indexOf("<table", h.indexOf("THỜI KHOÁ BIỂU TUẦN")), j = h.indexOf("</table>", i);
+  if (i < 0 || j < 0) throw new Error("Tuần " + kq.w + " không có bảng");
+  const L = luoi(h.slice(i, j)), dau = (L[0] || []).map((o) => gon(o.html)).join("|");
+  if (dau !== "Tên lớp|Buổi|Tiết|Thứ 2|Thứ 3|Thứ 4|Thứ 5|Thứ 6|Thứ 7|Chủ nhật") throw new Error("Trang trường đổi cấu trúc bảng tuần: " + dau);
+  const co = new Set();
+  L.slice(1).forEach((R) => {
+    const ten = gon(R[0].html), tiet = +gon(R[2].html);
+    if (!ten || !tiet) throw new Error("Không đọc được dòng lớp/tiết: " + ten + "/" + gon(R[2].html));
+    if (!kq.lop.has(ten)) kq.lop.set(ten, []);
+    for (let c = 3; c < 10; c++) {
+      const o = R[c]; if (!o || co.has(o)) continue; co.add(o);
+      docOTuan(o.html, tiet).forEach((x) => kq.lop.get(ten).push(Object.assign({ d: cong(kq.bd, c - 3), w: kq.w, t: tiet, n: o.rs }, x)));
+    }
+  });
+  return kq;
+}
+
 /* Khóa còn học: năm vào trong 3 năm học gần nhất, bỏ lớp ảo và lớp học lại */
 export function khoaConHoc(ma, nam) {
   if (/ao|^HL|lại/i.test(ma)) return false;
@@ -158,51 +215,100 @@ async function chay() {
   if (!ra) throw new Error("Thiếu thư mục ra");
   const khoaHoc = co("--khoa") || "DIEN", chi = co("--lop") ? co("--lop").split(",") : null;
   fs.mkdirSync(ra, { recursive: true });
-  let ck = "", dem = 0;
-  const goi = async (body) => {
-    for (let lan = 1; ; lan++) {
-      try {
-        dem++;
-        const r = await fetch(TRANG, { method: body ? "POST" : "GET", body, headers: { cookie: ck, "user-agent": "tkb-reader/1.0", ...(body ? { "content-type": "application/x-www-form-urlencoded" } : {}) }, signal: AbortSignal.timeout(40000) });
-        if (!r.ok) throw new Error("HTTP " + r.status);
-        const sc = r.headers.getSetCookie().map((c) => c.split(";")[0]); if (sc.length) ck = sc.join("; ");
-        const h = await r.text();
-        await new Promise((x) => setTimeout(x, NGHI));
-        return h;
-      } catch (e) { if (lan >= 3) throw e; await new Promise((x) => setTimeout(x, 3000 * lan)); }
-    }
+  const docTep = (t) => { const p = path.join(ra, t); return fs.existsSync(p) ? JSON.parse(fs.readFileSync(p, "utf8")) : null; };
+  let dem = 0;
+  const phien = (trang) => {
+    let ck = "";
+    const goi = async (body) => {
+      for (let lan = 1; ; lan++) {
+        try {
+          dem++;
+          const r = await fetch(trang, { method: body ? "POST" : "GET", body, headers: { cookie: ck, "user-agent": "tkb-reader/1.0", ...(body ? { "content-type": "application/x-www-form-urlencoded" } : {}) }, signal: AbortSignal.timeout(40000) });
+          if (!r.ok) throw new Error("HTTP " + r.status);
+          const sc = r.headers.getSetCookie().map((c) => c.split(";")[0]); if (sc.length) ck = sc.join("; ");
+          const h = await r.text();
+          await new Promise((x) => setTimeout(x, NGHI));
+          return h;
+        } catch (e) { if (lan >= 3) throw e; await new Promise((x) => setTimeout(x, 3000 * lan)); }
+      }
+    };
+    return { goi, doi: (h, k, v) => { const f = bieuMau(h), n = chon(h, k).ten; f[n] = v; f.__EVENTTARGET = n; f.__EVENTARGUMENT = ""; return goi(new URLSearchParams(f)); } };
   };
-  const doi = (h, k, v) => { const f = bieuMau(h), n = chon(h, k).ten; f[n] = v; f.__EVENTTARGET = n; f.__EVENTARGUMENT = ""; return goi(new URLSearchParams(f)); };
-  const h0 = await goi(), nam = +chon(h0, "ddlYearID").chon;
-  const h1 = await doi(h0, "ddlScienceID", khoaHoc);
-  const ds = [], loi = []; let doiMoi = 0;
-  for (const k of chon(h1, "ddlCourseID").muc.filter((x) => khoaConHoc(x.v, nam))) {
-    const h2 = await doi(h1, "ddlCourseID", k.v);
-    for (const l of chon(h2, "ddlClassID").muc.filter((x) => x.v && x.v !== "-1" && (!chi || chi.includes(x.v)))) {
-      const tep = path.join(ra, tenTep(l.v) + ".json");
-      const cu = fs.existsSync(tep) ? JSON.parse(fs.readFileSync(tep, "utf8")) : null;
+  const tim = (P, h, o) => { const f = bieuMau(h); for (const k in o) f[chon(h, k).ten] = o[k]; f[dec(h.match(/name="([^"]*btnSearch)"/)[1])] = "Tìm kiếm"; f.__EVENTTARGET = ""; return P.goi(new URLSearchParams(f)); };
+  const loi = [], phu = []; // phu: lỗi khi đọc môn chưa xếp lịch, không ảnh hưởng buổi học
+
+  /* 1. Mọi tuần trường đã mở, gộp ô chọn tuần của hai học kì */
+  const T = phien(TRANG_TUAN), t0 = await T.goi(), nam = +chon(t0, "ddlYearID").chon, hk = +chon(t0, "ddlSemester").chon;
+  const trang = {}, cacTuan = new Map();
+  for (const k of [hk, hk === 1 ? 2 : 1]) {
+    trang[k] = await T.doi(k === hk ? t0 : await T.doi(t0, "ddlSemester", String(k)), "ddlScienceID", khoaHoc);
+    chon(trang[k], "ddlWeek").muc.forEach((x) => { const m = x.t.match(/^(\d+) \(/); if (m && !cacTuan.has(+m[1])) cacTuan.set(+m[1], [k, x.v]); });
+  }
+  if (!cacTuan.size) throw new Error("Trang trường không có tuần nào");
+  const tuan = [], theoLop = new Map(), hong = new Set(), homNay = new Date(Date.now() + 7 * 36e5).toISOString().slice(0, 10); let trong = 0;
+  for (const [w, [k, v]] of [...cacTuan].sort((a, b) => a[0] - b[0])) {
+    try {
+      const q = docTuan(await tim(T, trang[k], { ddlWeek: v }));
+      if (q.w !== w) throw new Error("trang trả về tuần " + q.w);
+      tuan.push([w, q.bd]);
+      trong = q.lop.size ? 0 : trong + 1;
+      if (trong >= 4 && q.bd > homNay) break; // bốn tuần liền cả khoa không có lịch (nghỉ Tết chỉ hai tuần): trường mới xếp đến đây
+      q.lop.forEach((ds, l) => theoLop.set(l, (theoLop.get(l) || []).concat(ds)));
+    } catch (e) { hong.add(w); loi.push("tuần " + w + ": " + e.message); if (hong.size > 5) throw new Error("Quá nhiều tuần lỗi, giữ nguyên bản cũ: " + loi[0]); }
+  }
+
+  /* 2. Danh sách lớp; môn chưa xếp lịch đọc xoay vòng, lớp lâu chưa đọc thì đọc trước */
+  const mucCu = docTep("index.json") || {}, docCu = mucCu.chua && typeof mucCu.chua === "object" ? mucCu.chua : {}, bayGio = new Date().toISOString();
+  const P = phien(TRANG), h0 = await P.goi(), goc = {};
+  for (const k of [hk, hk === 1 ? 2 : 1]) goc[k] = await P.doi(String(k) === chon(h0, "ddlSemester").chon ? h0 : await P.doi(h0, "ddlSemester", String(k)), "ddlScienceID", khoaHoc);
+  const ds = [], cacLop = []; let doiMoi = 0, lech = 0;
+  for (const kh of chon(goc[hk], "ddlCourseID").muc.filter((x) => khoaConHoc(x.v, nam))) {
+    const h = await P.doi(goc[hk], "ddlCourseID", kh.v);
+    chon(h, "ddlClassID").muc.filter((x) => x.v && x.v !== "-1" && (!chi || chi.includes(x.v))).forEach((l) => cacLop.push({ kh, l, h }));
+  }
+  const coLich = cacLop.filter(({ l }) => theoLop.has(l.t) || theoLop.has(l.v)), luot = new Set(coLich.map((x) => x.l.v).sort((a, b) => ((docCu[a] || "") < (docCu[b] || "") ? -1 : (docCu[a] || "") > (docCu[b] || "") ? 1 : 0)).slice(0, ts.includes("--day-du") ? 1e9 : 10));
+  if (coLich.some((x) => x.l.v === LOP_CHINH)) luot.add(LOP_CHINH); // lớp của người học: lần nào cũng đọc
+  const trangKhac = new Map(), chuaLuc = {}; // trang khóa của học kì kia: tải một lần cho cả khóa
+  {
+    for (const { kh, l, h } of cacLop) {
+      const docChua = luot.has(l.v);
+      chuaLuc[l.v] = docChua ? bayGio : docCu[l.v] || "";
+      const cu = docTep(tenTep(l.v) + ".json"), cuOk = cu && cu.nien === nam + "-" + (nam + 1) ? cu : null;
       try {
-        const f = bieuMau(h2);
-        f[chon(h2, "ddlClassID").ten] = l.v;
-        const tu = chon(h2, "ddlFromWeek"), den = chon(h2, "ddlToWeek"), so = (s) => s.muc.map((x) => +x.v).filter((x) => x >= 0);
-        f[tu.ten] = String(Math.min(...so(tu))); f[den.ten] = String(Math.max(...so(den)));
-        f[dec(h2.match(/name="([^"]*btnSearch)"/)[1])] = "Tìm kiếm"; f.__EVENTTARGET = "";
-        const kq = docTrang(await goi(new URLSearchParams(f)), nam);
-        if (![l.v, l.t].includes(kq.lop)) throw new Error("trang trả về lớp " + kq.lop);
-        if (!kq.buoi.length && cu && cu.buoi.length) throw new Error("trang trả về lịch trống, giữ bản cũ");
-        kq.lop = l.v; kq.ten = l.t; kq.khoa = k.t;
-        const chuoi = JSON.stringify(kq);
-        if (!cu || chuoi !== JSON.stringify(Object.assign({}, cu, { doi: undefined }))) { doiMoi++; kq.doi = new Date().toISOString(); fs.writeFileSync(tep, JSON.stringify(kq)); }
-        if (kq.buoi.length) ds.push([l.v, l.t, k.t, kq.buoi.length, tenTep(l.v)]);
+        let buoi = theoLop.get(l.t) || theoLop.get(l.v) || [];
+        if (cuOk && hong.size) buoi = buoi.concat(cuOk.buoi.filter((b) => hong.has(b.w))); // tuần đọc lỗi: giữ buổi cũ
+        buoi = xep(noi(buoi)); // trường đảo thứ tự nhóm mỗi lần trả lời: xếp cố định để không báo đổi lịch nhầm
+        if (!buoi.length && cuOk && cuOk.buoi.length) throw new Error("trang trả về lịch trống, giữ bản cũ");
+        let chua = (cuOk && cuOk.chuaHk) || (cuOk ? { [cuOk.hk]: cuOk.chua } : {});
+        if (docChua) {
+          try {
+            const moi = {};
+            const k2 = hk === 1 ? 2 : 1; if (!trangKhac.has(kh.v)) trangKhac.set(kh.v, await P.doi(goc[k2], "ddlCourseID", kh.v));
+            const hs = { [hk]: h, [k2]: trangKhac.get(kh.v) };
+            for (const k in hs) {
+              const so = (s) => s.muc.map((x) => +x.v).filter((x) => x >= 0), tu = so(chon(hs[k], "ddlFromWeek")), den = so(chon(hs[k], "ddlToWeek"));
+              const q = docTrang(await tim(P, hs[k], { ddlClassID: l.v, ddlFromWeek: String(Math.min(...tu)), ddlToWeek: String(Math.max(...den)) }), nam);
+              if (![l.v, l.t].includes(q.lop)) throw new Error("trang trả về lớp " + q.lop);
+              moi[k] = q.chua;
+              const thieu = q.buoi.filter((b) => !hong.has(b.w) && !buoi.some((c) => c.d === b.d && c.t < b.t + b.n && b.t < c.t + c.n)); // hai trang ghi chữ khác nhau nên chỉ so ngày và tiết
+              if (thieu.length) { lech += thieu.length; console.log(`  lệch ${l.v}: trang lớp có mà trang tuần không có ${thieu.length} buổi, vd`, JSON.stringify(thieu[0])); }
+            }
+            chua = moi;
+          } catch (e) { phu.push(l.v + " (môn chưa xếp): " + e.message); }
+        }
+        const dau = buoi.length ? buoi[0].w : 0, cuoi = buoi.length ? buoi[buoi.length - 1].w : 0, tuanCu = cuOk ? cuOk.tuan.filter((x) => hong.has(x[0])) : [];
+        const kq = { lop: l.v, hk, nien: nam + "-" + (nam + 1), tuan: buoi.length ? tuan.concat(tuanCu).filter((x) => x[0] >= dau && x[0] <= cuoi).sort((a, b) => a[0] - b[0]) : [], buoi, chua: chua[hk] || [], chuaHk: chua, ten: l.t, khoa: kh.t };
+        if (!cu || JSON.stringify(kq) !== JSON.stringify(Object.assign({}, cu, { doi: undefined }))) { doiMoi++; kq.doi = new Date().toISOString(); fs.writeFileSync(path.join(ra, tenTep(l.v) + ".json"), JSON.stringify(kq)); }
+        if (buoi.length) ds.push([l.v, l.t, kh.t, buoi.length, tenTep(l.v)]);
       } catch (e) {
         loi.push(l.v + ": " + e.message);
-        if (cu && cu.buoi.length) ds.push([l.v, cu.ten, k.t, cu.buoi.length, tenTep(l.v)]);
+        if (cu && cu.buoi.length) ds.push([l.v, cu.ten, kh.t, cu.buoi.length, tenTep(l.v)]);
       }
     }
   }
-  console.log(`${ds.length} lớp có lịch, ${doiMoi} lớp đổi, ${loi.length} lỗi, ${dem} lượt gọi`);
-  loi.slice(0, 10).forEach((x) => console.log("  lỗi", x));
+  console.log(`${tuan.length} tuần (${tuan[0][0]} đến ${tuan[tuan.length - 1][0]}), ${ds.length} lớp có lịch, ${doiMoi} lớp đổi, ${loi.length} lỗi, ${phu.length} lỗi phụ, ${lech} buổi lệch, ${dem} lượt gọi`);
+  loi.concat(phu).slice(0, 10).forEach((x) => console.log("  lỗi", x));
   if (!ds.length || loi.length > ds.length / 2) throw new Error("Quá nhiều lỗi, không ghi mục lục");
-  fs.writeFileSync(path.join(ra, "index.json"), JSON.stringify({ luc: new Date().toISOString(), nien: nam + "-" + (nam + 1), hk: +chon(h1, "ddlSemester").chon, khoa: khoaHoc, nguon: TRANG, loi: loi.length, lop: ds }));
+  fs.writeFileSync(path.join(ra, "index.json"), JSON.stringify({ luc: new Date().toISOString(), nien: nam + "-" + (nam + 1), hk, khoa: khoaHoc, nguon: TRANG_TUAN, loi: loi.length, chua: chuaLuc, lop: ds }));
 }
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) chay().catch((e) => { console.error("HỎNG:", e.message); process.exit(1); });

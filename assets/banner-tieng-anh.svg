@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#8a63f0"/>
+      <stop offset="1" stop-color="#5b3ac0"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="300" fill="url(#bg)"/>
+
+  <!-- vòng tròn mờ trang trí giống style app -->
+  <g fill="none" stroke="#ffffff" stroke-opacity=".14" stroke-width="2">
+    <circle cx="1000" cy="30" r="190"/>
+    <circle cx="1080" cy="270" r="130"/>
+  </g>
+
+  <!-- quả địa cầu nét mảnh -->
+  <g fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="3" stroke-linecap="round">
+    <circle cx="985" cy="150" r="86"/>
+    <ellipse cx="985" cy="150" rx="34" ry="86"/>
+    <path d="M899 150h172"/>
+    <path d="M911 106h148M911 194h148"/>
+  </g>
+
+  <!-- bong bóng chính: Hello! -->
+  <path d="M700 84h150a24 24 0 0 1 24 24v56a24 24 0 0 1-24 24h-96l-34 30v-30h-20a24 24 0 0 1-24-24v-56a24 24 0 0 1 24-24z" fill="#fff" fill-opacity=".95"/>
+  <text x="799" y="146" font-family="Arial, 'Helvetica Neue', sans-serif" font-size="34" font-weight="700" fill="#5b3ac0" text-anchor="middle">Hello!</text>
+
+  <!-- bong bóng phụ: Xin chào -->
+  <path d="M640 196h110a16 16 0 0 1 16 16v34a16 16 0 0 1-16 16h-6v20l-22-20h-82a16 16 0 0 1-16-16v-34a16 16 0 0 1 16-16z" fill="#fff" fill-opacity=".22" stroke="#fff" stroke-opacity=".75" stroke-width="2"/>
+  <text x="703" y="234" font-family="Arial, 'Helvetica Neue', sans-serif" font-size="24" font-weight="600" fill="#fff" text-anchor="middle">Xin chào</text>
+
+  <!-- máy bay giấy + vệt bay nét đứt -->
+  <path d="M600 140c30 18 40-22 60-26" fill="none" stroke="#fff" stroke-opacity=".8" stroke-width="3" stroke-linecap="round" stroke-dasharray="2 12"/>
+  <path d="M700 60l-56 22 24 8 6 20 10-16 34-14z" fill="#fff" fill-opacity=".9"/>
+
+  <!-- chữ cái trôi nổi -->
+  <g font-family="Georgia, 'Times New Roman', serif" font-style="italic" fill="#fff" fill-opacity=".45">
+    <text x="1100" y="115" font-size="44">A</text>
+    <text x="1136" y="180" font-size="36">B</text>
+    <text x="1082" y="232" font-size="40">C</text>
+  </g>
+
+  <!-- tia lấp lánh -->
+  <g fill="#fff" fill-opacity=".8">
+    <path d="M560 52l3 8 8 3-8 3-3 8-3-8-8-3 8-3z"/>
+    <path d="M900 44l2.5 6.5 6.5 2.5-6.5 2.5-2.5 6.5-2.5-6.5-6.5-2.5 6.5-2.5z"/>
+    <path d="M1120 250l2.5 6.5 6.5 2.5-6.5 2.5-2.5 6.5-6.5-2.5 6.5-2.5z"/>
+    <path d="M620 262l2.5 6.5 6.5 2.5-6.5 2.5-2.5 6.5-2.5-6.5-6.5-2.5 6.5-2.5z"/>
+  </g>
+</svg>

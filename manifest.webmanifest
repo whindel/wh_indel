@@ -1,0 +1,27 @@
+{
+  "name": "wh indel — Study & Lookup",
+  "short_name": "wh indel",
+  "description": "Ứng dụng học tập ngành Điện Công nghiệp — TRƯỜNG CĐKT-CN ĐỒNG NAI.",
+  "lang": "vi",
+  "dir": "ltr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f5fbfa",
+  "theme_color": "#f5fbfa",
+  "icons": [
+    {
+      "src": "assets/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    }
+  ]
+}
